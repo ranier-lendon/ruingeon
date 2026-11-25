@@ -1,0 +1,1316 @@
+[gd_scene format=3 uid="uid://c3xnvkusflyea"]
+
+[ext_resource type="Script" uid="uid://6uv0hmpty8o5" path="res://scripts/UI/shop.gd" id="1_35m4p"]
+[ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="1_ykm3o"]
+[ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="2_28t5h"]
+[ext_resource type="Texture2D" uid="uid://b3k43p1mogq1x" path="res://assets/Potions/health-vial-potion.jpg" id="3_kme1j"]
+[ext_resource type="Texture2D" uid="uid://qsiuyus438s0" path="res://assets/coin.png" id="4_3gj0a"]
+[ext_resource type="Texture2D" uid="uid://j2w4735o8014" path="res://assets/Potions/speed-vial-potion.jpg" id="5_6570y"]
+[ext_resource type="Texture2D" uid="uid://cood88n80tk72" path="res://assets/Potions/defense-vial-potion.jpg" id="6_35m4p"]
+[ext_resource type="Texture2D" uid="uid://coq2b3cf1ce0h" path="res://assets/Potions/damage-vial-potion.jpg" id="7_eybr2"]
+[ext_resource type="Texture2D" uid="uid://pobmigd55gpc" path="res://assets/Potions/health-flask-potion.jpg" id="8_jltju"]
+[ext_resource type="Texture2D" uid="uid://dkxo5l4odhu4i" path="res://assets/Potions/speed-flask-potion.jpg" id="9_dlaes"]
+[ext_resource type="Texture2D" uid="uid://cqfy8ievtg14v" path="res://assets/Potions/defense-flask-potion.jpg" id="10_88a86"]
+[ext_resource type="Texture2D" uid="uid://c17dn4lix0wyw" path="res://assets/Potions/damage-flask-potion.jpg" id="11_ykm3o"]
+[ext_resource type="Texture2D" uid="uid://d3itr2j8aufv8" path="res://assets/Potions/health-grand-potion.jpg" id="12_28t5h"]
+[ext_resource type="Texture2D" uid="uid://c7mw8yntafqg7" path="res://assets/Potions/speed-grand-potion.jpg" id="13_kme1j"]
+[ext_resource type="Texture2D" uid="uid://7kx3eo2gwrqw" path="res://assets/Potions/defense-grand-potion.jpg" id="14_1qofo"]
+[ext_resource type="Texture2D" uid="uid://7ef2nyt2rtsf" path="res://assets/Potions/damage-grand-potion.jpg" id="15_ishye"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqtai"]
+bg_color = Color(0.0705882, 0.0784314, 0.101961, 0.968627)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.678431, 0.552941, 0.352941, 0.85098)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.705882)
+shadow_size = 10
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dujqo"]
+font = ExtResource("1_ykm3o")
+font_size = 28
+font_color = Color(0.960784, 0.878431, 0.717647, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q0k2q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d6f2c"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.121569, 0.137255, 0.176471, 0.85098)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.352941, 0.321569, 0.278431, 0.701961)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dynl3"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.258824, 0.219608, 0.160784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.921569, 0.780392, 0.478431, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1hcur"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.196078, 0.219608, 0.278431, 0.952941)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.819608, 0.701961, 0.45098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtly5"]
+bg_color = Color(0.121569, 0.137255, 0.176471, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.352941, 0.301961, 0.701961)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2mc0v"]
+bg_color = Color(0.352941, 0.14902, 0.14902, 0.901961)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.901961, 0.45098, 0.4, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_bmygk"]
+color = Color(0.678431, 0.552941, 0.352941, 0.4)
+grow_begin = -4.0
+grow_end = -4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_normal"]
+bg_color = Color(0.105882, 0.117647, 0.14902, 0.882353)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.270588, 0.282353, 0.329412, 0.65098)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qyjd6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_hover"]
+bg_color = Color(0.152941, 0.172549, 0.219608, 0.952941)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.784314, 0.647059, 0.4, 0.952941)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.784314, 0.647059, 0.4, 0.12)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_pressed"]
+bg_color = Color(0.0823529, 0.0901961, 0.117647, 0.980392)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.921569, 0.780392, 0.478431, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_panel"]
+bg_color = Color(0.0588235, 0.0666667, 0.0862745, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.360784, 0.298039, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_grabber"]
+bg_color = Color(0.54902, 0.45098, 0.301961, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_grabber_hl"]
+bg_color = Color(0.74902, 0.619608, 0.419608, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_scroll_trough"]
+bg_color = Color(0.0470588, 0.054902, 0.0705882, 0.5)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Theme" id="Theme_desb4"]
+Button/styles/disabled = SubResource("StyleBoxFlat_card_normal")
+Button/styles/focus = SubResource("StyleBoxEmpty_qyjd6")
+Button/styles/hover = SubResource("StyleBoxFlat_card_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_card_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_card_pressed")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_slot_panel")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_scroll_grabber")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_scroll_grabber_hl")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_scroll_grabber_hl")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_trough")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qyjd6"]
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_wh6lr"]
+line_spacing = 0.1
+font = ExtResource("1_ykm3o")
+font_size = 17
+font_color = Color(0.94902, 0.917647, 0.847059, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dc83e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ykm3o"]
+font = ExtResource("2_28t5h")
+font_size = 14
+font_color = Color(0.819608, 0.8, 0.741176, 1)
+shadow_color = Color(0, 0, 0, 0.6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b047t"]
+font = ExtResource("1_ykm3o")
+font_size = 20
+font_color = Color(0.95, 0.75, 0.3, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.75)
+
+[node name="Shop" type="Control" unique_id=1725902412]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_35m4p")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=907312316]
+custom_minimum_size = Vector2(620, 540)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -270.0
+offset_right = 310.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kqtai")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=68069463]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=734160711]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1734440394]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=682097186]
+layout_mode = 2
+text = "SHOP"
+label_settings = SubResource("LabelSettings_dujqo")
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=628838261]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_q0k2q")
+
+[node name="Filters" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=531801529]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="All" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters" unique_id=432940152]
+custom_minimum_size = Vector2(52, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_28t5h")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6f2c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dynl3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hcur")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "All"
+
+[node name="Health" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters" unique_id=20302222]
+custom_minimum_size = Vector2(60, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_28t5h")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6f2c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dynl3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hcur")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "Health"
+
+[node name="Speed" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters" unique_id=356700409]
+custom_minimum_size = Vector2(60, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_28t5h")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6f2c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dynl3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hcur")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "Speed"
+
+[node name="Defense" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters" unique_id=1966061513]
+custom_minimum_size = Vector2(60, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_28t5h")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6f2c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dynl3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hcur")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "Defense"
+
+[node name="Damage" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters" unique_id=1680206347]
+custom_minimum_size = Vector2(60, 28)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("2_28t5h")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_d6f2c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dynl3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1hcur")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "Damage"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=725294892]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("1_ykm3o")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtly5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2mc0v")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2mc0v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q0k2q")
+text = "✕"
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=846944246]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_bmygk")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1776824935]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_desb4")
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1239868424]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="HealthVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=642692686 groups=["Health"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial" unique_id=1987100888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer" unique_id=1065903077]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=1843489412]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1945570961]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1206421606]
+layout_mode = 2
+texture = ExtResource("3_kme1j")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=148134949]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Health Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=294885963]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=713681485]
+layout_mode = 2
+text = "HP: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=749686829]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/CostContainer" unique_id=2026550188]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1736884249]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=351370834 groups=["Speed"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial" unique_id=421159246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer" unique_id=461119339]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1440683625]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1091797714]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=55956927]
+layout_mode = 2
+texture = ExtResource("5_6570y")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=228552417]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Speed Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=133352532]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1591993141]
+layout_mode = 2
+text = "SPD: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1054305354]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/CostContainer" unique_id=124438832]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1688372282]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefenseVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=567771068 groups=["Defense"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial" unique_id=1839835028]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer" unique_id=1184483668]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1523529239]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1447689711]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2060840762]
+layout_mode = 2
+texture = ExtResource("6_35m4p")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=793160534]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Defense Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1076741069]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1713996952]
+layout_mode = 2
+text = "DEF: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=977188359]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1268896827]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1123856901]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=519760704 groups=["Damage"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial" unique_id=8282607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer" unique_id=1771219911]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1279554190]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=2099399347]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1578214857]
+layout_mode = 2
+texture = ExtResource("7_eybr2")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=960450402]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Damage Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1119182874]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=650925006]
+layout_mode = 2
+text = "ATK: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1724998349]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1646805217]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/CostContainer" unique_id=958064685]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1428112211 groups=["Health"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion" unique_id=1167114068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer" unique_id=1900002039]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=1590177613]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=380872988]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1274800663]
+layout_mode = 2
+texture = ExtResource("8_jltju")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=381477861]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Health Potion"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=510288170]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=1564619672]
+layout_mode = 2
+text = "HP: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=2061883907]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1521549692]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602630248]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=835796374 groups=["Speed"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion" unique_id=131890322]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer" unique_id=1917424963]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=840954386]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=153701270]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2117051897]
+layout_mode = 2
+texture = ExtResource("9_dlaes")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1025395596]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Speed Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=1318798433]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=90201835]
+layout_mode = 2
+text = "SPD: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=1137941011]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=2029137896]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602932368]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefensePotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1817352074 groups=["Defense"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion" unique_id=41037635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer" unique_id=852177795]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=2003991974]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=739107645]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=124349430]
+layout_mode = 2
+texture = ExtResource("10_88a86")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=17325227]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Defense Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=1166284962]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=1111520424]
+layout_mode = 2
+text = "DEF: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=608170577]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1487443876]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1876986954]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamagePotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1800194939 groups=["Damage"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion" unique_id=756022087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer" unique_id=2055842450]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=1502318202]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1258171948]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=205370917]
+layout_mode = 2
+texture = ExtResource("11_ykm3o")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1936012182]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Damage Vial"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=74695370]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=856994135]
+layout_mode = 2
+text = "ATK: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=1864137255]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1106050234]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1674529657]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HealthGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=49504062 groups=["Health"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion" unique_id=1425916844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer" unique_id=1421836737]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=1304191856]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1727419948]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1185587401]
+layout_mode = 2
+texture = ExtResource("12_28t5h")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1833508344]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Health Grand Potion"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=1402617485]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=411846791]
+layout_mode = 2
+text = "HP: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=2072954681]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1711491510]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=128010716]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1972707720 groups=["Speed"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion" unique_id=314238417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer" unique_id=576066130]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=1436504554]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=721882739]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=437735111]
+layout_mode = 2
+texture = ExtResource("13_kme1j")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1411623448]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Speed Grand Potion"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=1211940626]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=2093307666]
+layout_mode = 2
+text = "SPD: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=362066817]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=214378452]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=511200379]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefenseGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1680393369 groups=["Defense"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion" unique_id=1960788373]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer" unique_id=698231606]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=1021473201]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1106034905]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1251571408]
+layout_mode = 2
+texture = ExtResource("14_1qofo")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1194442812]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Defense Grand Potion"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=1499447319]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=154330413]
+layout_mode = 2
+text = "DEF: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=256673061]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1827486476]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=337714582]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2105767008 groups=["Damage"]]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+focus_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion" unique_id=835953943]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer" unique_id=1652435046]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=2086622010]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1794362364]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1099619482]
+layout_mode = 2
+texture = ExtResource("15_ishye")
+expand_mode = 2
+
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=297446671]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.04
+text = "Damage Grand Potion"
+label_settings = SubResource("LabelSettings_wh6lr")
+autowrap_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=893863745]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=1388332443]
+layout_mode = 2
+text = "ATK: +10"
+label_settings = SubResource("LabelSettings_ykm3o")
+
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=649268845]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=777436860]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_3gj0a")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=165253223]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_b047t")
+horizontal_alignment = 1
+vertical_alignment = 1
