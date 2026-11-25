@@ -32,6 +32,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     private Node3D _visuals;
     private CharacterBody3D _player;
     private AnimationPlayer _animationPlayer;
+    private CollisionShape3D _collisionShape;
     private string _currentAnimation = "";
     private bool _isAttacking = false;
     private float _attackCooldownTimer = 0f;
@@ -40,6 +41,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     {
         _visuals ??= GetNodeOrNull<Node3D>("Visuals");
         _animationPlayer ??= GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+        _collisionShape ??= GetNodeOrNull<CollisionShape3D>("Collision");
     }
 
     public override void _Ready()
@@ -83,6 +85,16 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         MoveAndSlide();
 
         UpdateAnimation();
+    }
+
+    public void MakeElite()
+    {
+        EnsureReferences();
+
+        Scale = new Vector3(5f, 5f, 5f);
+        _collisionShape.Scale = new Vector3(5f, 5f, 5f);
+
+        // Gawin mo yung stats dapat lumakas
     }
 
     public void AddModel(string uid)
