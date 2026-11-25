@@ -6,11 +6,12 @@ using GameGlobals;
 public partial class SpawnManager : Node3D
 {
     [Export] public string CurrentDungeon;
+    [Export] public int Floor = 1;
     [Export] public WaveType WaveType;
 
     private List<Marker3D> _spawnPoints = new();
     private DungeonSpawnData _spawnData;
-    private Array<PackedScene> _mobList;
+    private Array<string> _mobList;
 
     public override void _Ready()
     {
@@ -24,7 +25,8 @@ public partial class SpawnManager : Node3D
             return;
         }
 
-        _mobList = _spawnData.GetEnemies(WaveType);
+        // Kukuhain yung listahan ng mobs
+        _mobList = _spawnData.GetEnemies(Floor);
 
         if (_mobList == null || _mobList.Count == 0)
         {
@@ -67,12 +69,16 @@ public partial class SpawnManager : Node3D
                 spawnIndex = 0;
             }
 
+            // Choose a random mob
             int randomMobIndex  = GD.RandRange(0, _mobList.Count - 1);
+            // Chose spawn point
             Marker3D spawnPoint = shuffledPoints[spawnIndex];
-            PackedScene mobScene = _mobList[randomMobIndex];
+            Enemy mob = EnemySystem.Create(_mobList[randomMobIndex]);
+            if (mob == null)
+                continue;
+
             spawnIndex++;
 
-            Enemy mob = mobScene.Instantiate<Enemy>();
             GetParent().AddChild(mob);
             mob.GlobalPosition = spawnPoint.GlobalPosition;
             spawned.Add(mob);
