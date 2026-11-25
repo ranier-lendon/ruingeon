@@ -17,14 +17,17 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     [Export] public float AttackCooldown { get; set; } = 1.0f;
 
     [ExportGroup("Animation")]
-    [Export] public string WalkAnimation = "UAL2_Standard/Zombie_Walk_Fwd";
-    [Export] public string IdleAnimation = "UAL2_Standard/Zombie_Idle";
-    [Export] public string AttackAnimation = "UAL1_Standard/Sword_Attack";
+    private string WalkAnimation = "UAL2_Standard/Zombie_Walk_Fwd";
+    private string IdleAnimation = "UAL2_Standard/Zombie_Idle";
+    private string AttackAnimation = "UAL1_Standard/Sword_Attack";
     [Export] public float WalkAnimationSpeed = 1.0f;
     [Export] public float AttackAnimationSpeed = 1.0f;
     [Export] public float AnimationBlendTime = 0.2f;
 
-    public float Health { get; private set; } = 100f;
+    [ExportGroup("Visuals")]
+    [Export] public string MeshPath = "uid://1fcdgc0qx33c";
+
+    public float Health { get; set; } = 100f;
 
     private Node3D _visuals;
     private CharacterBody3D _player;
@@ -33,11 +36,16 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     private bool _isAttacking = false;
     private float _attackCooldownTimer = 0f;
 
+    private void EnsureReferences()
+    {
+        _visuals ??= GetNodeOrNull<Node3D>("Visuals");
+        _animationPlayer ??= GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+    }
+
     public override void _Ready()
     {
-        _visuals = GetNode<Node3D>("Visuals");
+        EnsureReferences();
         _player  = FindPlayer();
-        _animationPlayer = GetNodeOrNull<AnimationPlayer>("Visuals/Puglin/AnimationPlayer");
 
         if (_animationPlayer != null)
         {
@@ -75,6 +83,38 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         MoveAndSlide();
 
         UpdateAnimation();
+    }
+
+    public void AddModel(string uid)
+    {
+        EnsureReferences();
+        if (_visuals == null)
+        {
+            GD.PrintErr("Enemy.AddModel: 'Visuals' node not found.");
+            return;
+        }
+
+        // Delete everything inside _visuals
+        foreach (var child in _visuals.GetChildren())
+        {
+            _visuals.RemoveChild(child);
+            child.QueueFree();
+        }
+
+        PackedScene scene = GD.Load<PackedScene>(uid);
+        if (scene == null)
+        {
+            GD.PrintErr($"Enemy.AddModel: Failed to load model scene from UID '{uid}'.");
+            return;
+        }
+
+        Node3D mesh = scene.Instantiate<Node3D>();
+        _visuals.AddChild(mesh);
+
+        if (_animationPlayer != null)
+        {
+            _animationPlayer.RootNode = _animationPlayer.GetPathTo(mesh);
+        }
     }
 
     public void TakeDamage(float amount)
