@@ -17,9 +17,9 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     [Export] public float AttackCooldown { get; set; } = 1.0f;
 
     [ExportGroup("Animation")]
-    [Export] public string WalkAnimation = "Walk";
-    [Export] public string IdleAnimation = "Idle";
-    [Export] public string AttackAnimation = "Sword_Attack";
+    [Export] public string WalkAnimation = "UAL2_Standard/Zombie_Walk_Fwd";
+    [Export] public string IdleAnimation = "UAL2_Standard/Zombie_Idle";
+    [Export] public string AttackAnimation = "UAL1_Standard/Sword_Attack";
     [Export] public float WalkAnimationSpeed = 1.0f;
     [Export] public float AttackAnimationSpeed = 1.0f;
     [Export] public float AnimationBlendTime = 0.2f;
