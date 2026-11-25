@@ -1,24 +1,43 @@
 using Godot;
 using Godot.Collections;
-using GameGlobals;
 
 [GlobalClass]
 public partial class DungeonSpawnData : Resource
 {
-    [Export] public Array<PackedScene> Normal;
-    [Export] public Array<PackedScene> Elite;
-    [Export] public Array<PackedScene> Boss;
+    [Export] public Array<string> Floor1 = new();
+    [Export] public Array<string> Floor2 = new();
+    [Export] public Array<string> Floor3 = new();
+    [Export] public Array<string> Floor4 = new();
 
-    public Array<PackedScene> GetEnemies(WaveType waveType)
+    public Array<string> GetEnemies(int floor)
     {
-        switch (waveType)
+        Array<string> allEnemies = new();
+        
+        for (int i=0; i<=floor; i++)
         {
-            case WaveType.Normal: return Normal;
-            case WaveType.Elite: return Elite;
-            case WaveType.Boss: return Boss;
-            default:
-                GD.PrintErr($"Error: No wave type '{waveType}'!");
-                return null;
+            if (floor == 4)
+            {
+                allEnemies.AddRange(Floor4);
+                break;
+            }
+
+            switch (i)
+            {
+                case 1:
+                    allEnemies.AddRange(Floor1);
+                    break;
+                case 2:
+                    allEnemies.AddRange(Floor2);
+                    break;
+                case 3:
+                    allEnemies.AddRange(Floor3);
+                    break;
+                default:
+                    GD.PrintErr($"Error: No floor '{floor}'!");
+                    break;
+            }
         }
+
+        return allEnemies;
     }
 }
