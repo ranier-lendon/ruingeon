@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DungeonSpawnData" format=3 uid="uid://cy0nweb3i3bor"]
+
+[ext_resource type="Script" uid="uid://cn32q6bnnylqo" path="res://scripts/Dungeon/DungeonSpawnData.cs" id="1_obyxv"]
+
+[resource]
+script = ExtResource("1_obyxv")
+Floor1 = Array[String](["PuglinBurned", "GoblinBurned"])
+Floor2 = Array[String](["SkeletonSwordsmanBurned", "SkeletonAxemanBurned"])
+Floor3 = Array[String](["DemonKnightBurned"])
+Floor4 = Array[String](["BehemothBurned"])
