@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://pwnbuu27gba"]
+
+[ext_resource type="PackedScene" uid="uid://nbx1m6xue7x5" path="res://assets/Models/Player_NPC/Universal Base Characters[Standard]/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="1_qr7pa"]
+[ext_resource type="Script" uid="uid://bbjd33j0rdjdd" path="res://scripts/npc_idle.gd" id="2_es8as"]
+[ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="3_moaph"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qyjd6"]
+
+[node name="Shop" type="CharacterBody3D" unique_id=2088466620]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1145157616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94584155, 0)
+shape = SubResource("CapsuleShape3D_qyjd6")
+
+[node name="Superhero_Male_FullBody" parent="." unique_id=2077677086 instance=ExtResource("1_qr7pa")]
+script = ExtResource("2_es8as")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1163941672]
+root_node = NodePath("../Superhero_Male_FullBody")
+libraries/UAL1_Standard = ExtResource("3_moaph")

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b8uumg5foftye"]
 
 [ext_resource type="PackedScene" uid="uid://nbx1m6xue7x5" path="res://assets/Models/Player_NPC/Universal Base Characters[Standard]/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="1_0x8sa"]
+[ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="2_ahe3x"]
+[ext_resource type="Script" uid="uid://bbjd33j0rdjdd" path="res://scripts/npc_idle.gd" id="2_rn3un"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qyjd6"]
 
@@ -11,3 +13,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94584155, 0)
 shape = SubResource("CapsuleShape3D_qyjd6")
 
 [node name="Superhero_Male_FullBody" parent="." unique_id=2077677086 instance=ExtResource("1_0x8sa")]
+script = ExtResource("2_rn3un")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1163941672]
+root_node = NodePath("../Superhero_Male_FullBody")
+libraries/UAL1_Standard = ExtResource("2_ahe3x")
