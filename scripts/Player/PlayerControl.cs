@@ -31,8 +31,11 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
     [Export] public float DashDuration = 0.5f;
     [Export] public float DashCooldown = 2.0f;
     [Export] public string DashAnimation = "UAL1_Standard/Roll";
-    [Export] public string IdleAnimation = "Idle_Shield";
+    [Export] public string IdleAnimation = "UAL1_Idle";
     [Export] public float DashAnimationSpeed = 1.5f;
+
+    // Inventory UI
+    [Export] public Control InventoryUI = null;
 
     private Node3D _visuals;
     public Vector3 FacingDirection => _visuals != null ? _visuals.GlobalTransform.Basis.Z : GlobalTransform.Basis.Z;
@@ -56,7 +59,7 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
         _visuals = GetNode<Node3D>("Visuals");
         _camera = GetViewport().GetCamera3D();
         _weapon = GetNode<Node3D>("Visuals/Weapon").GetChild(0) as Weapon;
-        _animationPlayer = GetNodeOrNull<AnimationPlayer>("Visuals/UAL2_Standard/Anim");
+        _animationPlayer = GetNodeOrNull<AnimationPlayer>("Visuals/AnimationPlayer");
         if (_animationPlayer != null)
         {
             _animationPlayer.AnimationFinished += OnAnimationFinished;
@@ -105,6 +108,12 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
             _dashCooldownTimer = DashCooldown;
 
             PlayDashAnimation();
+        }
+
+        // Inventory UI
+        if (@event.IsActionPressed("inventory"))
+        {
+            InventoryUI.Visible = !InventoryUI.Visible;
         }
     }
 
