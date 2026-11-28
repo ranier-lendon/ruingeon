@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://idkede1mcx4u"]
 
+[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="1_jds5s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6sw03"]
+size = Vector3(20, 1, 20)
+
 [node name="Heal" type="CSGCombiner3D" unique_id=118526844]
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=540336836]
+visible = false
 size = Vector3(20, 1, 20)
 
 [node name="Label3D" type="Label3D" parent="Floor" unique_id=1614357519]
@@ -12,3 +18,15 @@ modulate = Color(1, 0, 0, 1)
 text = "Heal"
 font_size = 512
 outline_size = 5
+
+[node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("1_jds5s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1391736618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_6sw03")
+
+[editable path="normal_floor"]
