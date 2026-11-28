@@ -56,7 +56,7 @@ public partial class MapBuilder : Node3D
 
     public void BuildMap(int x, int y, char room)
     {
-        Vector3 position = new Vector3(x * 20 - (mapSize/2) * 20, 0, y * 20 - (mapSize/2) * 20);
+        Vector3 position = new Vector3(x * 20, 0, y * 20);
         switch(room)
         {
             case 's':
@@ -112,9 +112,9 @@ public partial class MapBuilder : Node3D
         var transformData = new Dictionary<Direction, Vector3[]>
         {
             { Direction.up, new Vector3[]{new Vector3(0, 3, 9.5f), new Vector3(0, 0, 0)} },
-            { Direction.down, new Vector3[]{new Vector3(0, 3, -9.5f), new Vector3(0, 0, 0)} },
+            { Direction.down, new Vector3[]{new Vector3(0, 3, -9.5f), new Vector3(0, 180, 0)} },
             { Direction.left, new Vector3[]{new Vector3(9.5f, 3, 0), new Vector3(0, 90, 0)} },
-            { Direction.right, new Vector3[]{new Vector3(-9.5f, 3, 0), new Vector3(0, 90, 0)} }
+            { Direction.right, new Vector3[]{new Vector3(-9.5f, 3, 0), new Vector3(0, 270, 0)} }
         };
         Direction[] bridgeDirections = GetAllBridgeRotation(x, y);
         
