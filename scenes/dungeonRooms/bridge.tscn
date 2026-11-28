@@ -1,15 +1,74 @@
 [gd_scene format=3 uid="uid://bloampnv8lwce"]
 
+[ext_resource type="PackedScene" uid="uid://b80bjkofduwfi" path="res://assets/Owned/Dungeon/normal_bridge.glb" id="1_oa1al"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qyjd6"]
+size = Vector3(20, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gtnjw"]
+size = Vector3(20, 1, 5)
+
 [node name="Bridge" type="CSGCombiner3D" unique_id=955709685]
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=687043977]
+visible = false
 size = Vector3(20, 1, 5)
 
 [node name="Wall" type="CSGBox3D" parent="." unique_id=1717177904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+visible = false
 size = Vector3(20, 6, 1)
 
 [node name="Wall2" type="CSGBox3D" parent="." unique_id=869311599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3)
+visible = false
 size = Vector3(20, 6, 1)
+
+[node name="normal_bridge" parent="." unique_id=1908579713 instance=ExtResource("1_oa1al")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Modular_Bridge_Normal" parent="normal_bridge" index="0" unique_id=52163136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="WallCollision" type="CollisionShape3D" parent="normal_bridge" unique_id=2131185999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 3)
+shape = SubResource("BoxShape3D_qyjd6")
+
+[node name="WallCollision2" type="CollisionShape3D" parent="normal_bridge" unique_id=140204343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3)
+shape = SubResource("BoxShape3D_qyjd6")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="normal_bridge" unique_id=1413060957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_gtnjw")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1570844434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5057251, 2.9282448, -1.909916)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.0
+omni_range = 8.5
+omni_attenuation = 1.4
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=867287669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.475672, 2.9282448, -1.909916)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.0
+omni_range = 8.5
+omni_attenuation = 1.4
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=29541197]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.4750195, 2.9282448, 1.8117112)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.0
+omni_range = 8.5
+omni_attenuation = 1.4
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=2120735476]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.516381, 2.9282448, 1.8117102)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.0
+omni_range = 8.5
+omni_attenuation = 1.4
+
+[editable path="normal_bridge"]
