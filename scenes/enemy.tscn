@@ -20,6 +20,16 @@ shape = SubResource("CapsuleShape3D_gtnjw")
 
 [node name="Puglin" parent="Visuals" unique_id=312627178 instance=ExtResource("2_5uy6h")]
 
+[node name="FrontLight" type="OmniLight3D" parent="Visuals" unique_id=449494008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95486647, 1.1364529)
+layers = 4
+light_cull_mask = 4294966276
+
+[node name="Backlight" type="OmniLight3D" parent="Visuals" unique_id=1069066179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95486647, -1.4934473)
+layers = 4
+light_cull_mask = 4294966276
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2134567890]
 path_desired_distance = 1.2
 target_desired_distance = 1.2
