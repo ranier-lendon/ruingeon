@@ -15,7 +15,7 @@ public partial class ItemDrop : RigidBody3D
         if (body.IsInGroup("player"))
         {
             GD.Print("ItemDrop: Body Entered");
-            GameManager.Instance.EmitSignal(GameManager.SignalName.DropCollect);
+            GameManager.Instance.EmitSignal(GameManager.SignalName.DropCollect, GetName());
             QueueFree();
         }
     }

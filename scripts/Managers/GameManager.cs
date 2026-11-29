@@ -5,7 +5,7 @@ public partial class GameManager : Node
 {
     public static GameManager Instance { get; private set; }
 
-    [Signal] public delegate void DropCollectEventHandler();
+    [Signal] public delegate void DropCollectEventHandler(string itemID);
 
     public PlayerProfile PlayerProfile { get; private set; }
     public PlayerRuntime PlayerRuntime { get; private set; }
@@ -39,9 +39,9 @@ public partial class GameManager : Node
         GD.Print("Game Manager: Player Died");
     }
 
-    private void OnDropCollect()
+    private void OnDropCollect(string itemID)
     {
-        GD.Print("Game Manager: Drop Collected");
-        DungeonRunState.AddItem()
+        GD.Print("Game Manager: Drop Collected: " + itemID);
+        DungoenRun.AddItem(itemID);
     }
 }

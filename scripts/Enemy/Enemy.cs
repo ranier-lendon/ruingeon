@@ -178,6 +178,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
                 string itemPath = ItemDatabase.ItemList[drop.ItemID].PathTrans;
                 RigidBody3D itemDrop = _itemDropScene.Instantiate<RigidBody3D>();
                 itemDrop.GetNode<Sprite3D>("Sprite3D").Texture = GD.Load<Texture2D>(itemPath);
+                itemDrop.Name = drop.ItemID;
                 (GetParent() ?? GetTree().CurrentScene).AddChild(itemDrop);
                 itemDrop.GlobalPosition = _lootSpawnPoint.GlobalPosition;
             }
