@@ -3,15 +3,21 @@ using System;
 
 public partial class GameManager : Node
 {
+    public static GameManager Instance { get; private set; }
+
+    [Signal] public delegate void DropCollectEventHandler();
+
     public PlayerProfile PlayerProfile { get; private set; }
     public PlayerRuntime PlayerRuntime { get; private set; }
     public DungeonRunState DungeonRun { get; private set; }
 
     public override void _Ready()
     {
+        Instance = this;
         InitializePlayer();
 
         PlayerRuntime.Died += OnPlayerDied;
+        DropCollect += OnDropCollect;
     }
 
     private void InitializePlayer()
@@ -31,5 +37,11 @@ public partial class GameManager : Node
     private void OnPlayerDied()
     {
         GD.Print("Game Manager: Player Died");
+    }
+
+    private void OnDropCollect()
+    {
+        GD.Print("Game Manager: Drop Collected");
+        DungeonRunState.AddItem()
     }
 }
