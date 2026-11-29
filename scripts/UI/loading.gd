@@ -1,6 +1,6 @@
 extends Control
 
-var next_scene_path = "res://scenes/lobby.tscn" 
+var next_scene_path = "uid://bijs4wx0exdv0" 
 
 var progress = []
 var load_status = 0
