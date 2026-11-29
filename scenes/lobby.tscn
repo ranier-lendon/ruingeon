@@ -224,7 +224,7 @@ shadow_blur = 1.5
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1384940003]
 stream = ExtResource("3_q60fs")
-volume_db = -10.0
+volume_db = -80.0
 autoplay = true
 playback_type = 1
 parameters/looping = true
@@ -3680,6 +3680,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 
 
 [node name="MainUI" parent="." unique_id=896236161 instance=ExtResource("65_4pkyx")]
 
+[node name="Inventory" parent="MainUI" index="3" unique_id=1990577417]
+visible = false
+
 [node name="NpcInteract" type="Label" parent="MainUI" unique_id=362328314]
 visible = false
 anchors_preset = 15
@@ -3693,9 +3696,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Press E to interact"
 label_settings = SubResource("LabelSettings_qyjd6")
-
-[node name="Inventory" parent="MainUI" index="4" unique_id=1990577417]
-visible = false
 
 [connection signal="body_entered" from="Blacksmith/ProximityPrompt" to="Blacksmith/ProximityPrompt" method="_on_body_entered"]
 [connection signal="body_exited" from="Blacksmith/ProximityPrompt" to="Blacksmith/ProximityPrompt" method="_on_body_exited"]

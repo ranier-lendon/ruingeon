@@ -54,7 +54,7 @@ namespace WeaponData
                 "Rusty Bow", new RangeInfo
                 {
                     Name = "Rusty Bow",
-                    Damage = 1.0f,
+                    Damage = 100.0f,
                     MaxDamage = 10.0f,
                     AttackSpeed = 100f,
                     CritChance = 0.1f,

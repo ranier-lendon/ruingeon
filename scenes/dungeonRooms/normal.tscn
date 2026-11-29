@@ -19,7 +19,7 @@ use_collision = true
 [node name="normal_floor" parent="." unique_id=1618536557 instance=ExtResource("1_6rmhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=567369316]
+[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1752956033]
@@ -74,7 +74,7 @@ size = Vector3(5, 0.5, 1)
 [node name="normal_gate" parent="Door" unique_id=940572719 instance=ExtResource("4_vde5m")]
 transform = Transform3D(1, 0, 0, 0, 0.13333333, 0, 0, 0, 0.99999994, 0, -0.5034458, 47.499992)
 
-[node name="Modular_Fence_Normal" parent="Door/normal_gate" index="0" unique_id=818404361]
+[node name="Modular_Fence_Normal" parent="Door/normal_gate" index="0" unique_id=1422232766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/normal_gate" unique_id=1873199493]
@@ -84,7 +84,7 @@ shape = SubResource("BoxShape3D_rcfou")
 [node name="normal_gate2" parent="Door" unique_id=183450885 instance=ExtResource("4_vde5m")]
 transform = Transform3D(1, 0, 0, 0, 0.13333331, 0, 0, 0, 0.9999998, 0, -0.503, -47.5)
 
-[node name="Modular_Fence_Normal" parent="Door/normal_gate2" index="0" unique_id=818404361]
+[node name="Modular_Fence_Normal" parent="Door/normal_gate2" index="0" unique_id=1422232766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/normal_gate2" unique_id=1583252327]
@@ -94,7 +94,7 @@ shape = SubResource("BoxShape3D_rcfou")
 [node name="normal_gate3" parent="Door" unique_id=1910593749 instance=ExtResource("4_vde5m")]
 transform = Transform3D(-2.1855695e-07, 0, 0.2, 0, 0.133, 0, -5, 0, -8.742278e-09, 9.5, -0.503, 0)
 
-[node name="Modular_Fence_Normal" parent="Door/normal_gate3" index="0" unique_id=818404361]
+[node name="Modular_Fence_Normal" parent="Door/normal_gate3" index="0" unique_id=1422232766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/normal_gate3" unique_id=1647571046]
@@ -104,7 +104,7 @@ shape = SubResource("BoxShape3D_rcfou")
 [node name="normal_gate4" parent="Door" unique_id=1028237463 instance=ExtResource("4_vde5m")]
 transform = Transform3D(-2.1855695e-07, 0, 0.2, 0, 0.133, 0, -5, 0, -8.742278e-09, -9.5, -0.503, 0)
 
-[node name="Modular_Fence_Normal" parent="Door/normal_gate4" index="0" unique_id=818404361]
+[node name="Modular_Fence_Normal" parent="Door/normal_gate4" index="0" unique_id=1422232766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door/normal_gate4" unique_id=1440563848]
