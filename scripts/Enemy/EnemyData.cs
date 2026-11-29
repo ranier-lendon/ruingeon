@@ -16,6 +16,14 @@ using System.Collections.Generic;
 
 namespace EnemyData 
 {
+    public class Drop
+    {
+        public string ItemID { get; set; }
+        public float DropChance { get; set; }
+        public int MinAmount { get; set; }
+        public int MaxAmount { get; set; }
+    }
+    
     public class EnemyInfo
     {
         public string Name { get; set; }
@@ -30,6 +38,7 @@ namespace EnemyData
         public float WalkAnimationSpeed { get; set; }
         public float AttackAnimationSpeed { get; set; }
         public float AnimationBlendTime { get; set; }
+        public Drop[] Drops { get; set; }
     }
     
     public static class EnemyDatabase
@@ -51,6 +60,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -68,6 +87,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -85,6 +114,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -102,6 +141,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -119,6 +168,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -136,6 +195,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -153,6 +222,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -170,6 +256,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Iced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -187,6 +290,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Burned Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -204,6 +324,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -221,6 +358,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Iced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -238,6 +392,23 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Burned Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -255,6 +426,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -272,6 +453,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -289,6 +480,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -306,6 +507,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -323,6 +534,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -340,6 +561,16 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -357,6 +588,37 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -374,6 +636,37 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Iced Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Iced String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Iced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Iced Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
             {
@@ -391,6 +684,37 @@ namespace EnemyData
                     WalkAnimationSpeed = 1.0f,
                     AttackAnimationSpeed = 1.0f,
                     AnimationBlendTime = 0.2f,
+                    Drops = new Drop[]
+                    {
+                        new Drop
+                        {
+                            ItemID = "Burned Wood",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Burned String",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Burned Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                        new Drop
+                        {
+                            ItemID = "Burned Reinforced Steel",
+                            DropChance = 1.0f,
+                            MinAmount = 1,
+                            MaxAmount = 5,
+                        },
+                    },
                 }
             },
         };

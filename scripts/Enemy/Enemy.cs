@@ -1,4 +1,6 @@
 using Godot;
+using EnemyData;
+using ItemData;
 
 // Enemy AI — chases the player directly. Requires player node in group "player".
 public partial class Enemy : CharacterBody3D, IGravity, IDamageable
@@ -36,6 +38,8 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     private string _currentAnimation = "";
     private bool _isAttacking = false;
     private float _attackCooldownTimer = 0f;
+    private Marker3D _lootSpawnPoint;
+    private PackedScene _itemDropScene;
 
     private void EnsureReferences()
     {
@@ -48,6 +52,8 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     {
         EnsureReferences();
         _player  = FindPlayer();
+        _lootSpawnPoint = GetNodeOrNull<Marker3D>("DropSpawn");
+        _itemDropScene = GD.Load<PackedScene>("uid://bvn0xp4xap2ae");
 
         if (_animationPlayer != null)
         {
@@ -139,8 +145,43 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 
     public void Die()
     {
+        DropLoot();
         EmitSignal(SignalName.Died);
         QueueFree();
+    }
+
+    public void DropLoot()
+    {
+        string enemyName = _visuals.GetChild(0).Name;
+
+        if (enemyName == null || enemyName == "")
+        {
+            GD.Print("Failed to fetch the name of enemy");
+            return;
+        }
+
+        if (_lootSpawnPoint == null)
+        {
+            GD.PrintErr("Loot Spawn Point is null");
+            return;
+        }
+
+        // Get All Drops
+        Drop[] drops = EnemyDatabase.EnemyList[enemyName].Drops;
+
+        foreach (Drop drop in drops)
+        {
+            float roll = GD.Randf();
+
+            if (roll <= drop.DropChance)
+            {
+                string itemPath = ItemDatabase.ItemList[drop.ItemID].PathTrans;
+                RigidBody3D itemDrop = _itemDropScene.Instantiate<RigidBody3D>();
+                itemDrop.GetNode<Sprite3D>("Sprite3D").Texture = GD.Load<Texture2D>(itemPath);
+                (GetParent() ?? GetTree().CurrentScene).AddChild(itemDrop);
+                itemDrop.GlobalPosition = _lootSpawnPoint.GlobalPosition;
+            }
+        }
     }
 
     public void Attack()
