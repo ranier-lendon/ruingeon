@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvn0xp4xap2ae"]
+
+[ext_resource type="Script" uid="uid://t5blqr3g2xbx" path="res://scripts/ItemDrop.cs" id="1_a4che"]
+[ext_resource type="Texture2D" uid="uid://bibb4jcko56vu" path="res://assets/Items/transparent/wood(transparent)).png" id="1_i8wxv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qyjd6"]
+size = Vector3(1.25, 1.25, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rcfou"]
+size = Vector3(2, 1.25, 2)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=2131111861 node_paths=PackedStringArray("area3D")]
+script = ExtResource("1_a4che")
+area3D = NodePath("Area3D")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=773352814]
+pixel_size = 0.001
+billboard = 2
+texture = ExtResource("1_i8wxv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=186509279]
+shape = SubResource("BoxShape3D_qyjd6")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=169859952]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1096444045]
+shape = SubResource("BoxShape3D_rcfou")
