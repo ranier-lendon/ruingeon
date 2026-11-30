@@ -69,4 +69,12 @@ public class PlayerProfile : ISaveable
                 Inventory.Add(key, loots.Items[key]);
         }
     }
+
+    public void AddItem(string itemName, int amount = 1)
+    {
+        if (Inventory.ContainsKey(itemName))
+            Inventory[itemName] += amount;
+        else
+            Inventory.Add(itemName, amount);
+    }
 }
