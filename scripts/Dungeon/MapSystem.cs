@@ -63,6 +63,8 @@ public static class MapSystem
             }
         }
 
+        baseRooms = new List<int[]>();
+
         // Add starter rooms
         int half = size/2;
         map[half, half] = 's';
