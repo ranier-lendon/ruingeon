@@ -1,8 +1,5 @@
 extends Control
 
-signal item_selected(item_name: String)
-signal close_requested
-
 @onready var items_container: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer
 @onready var filter_all: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/All
 @onready var filter_sword: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/Sword
@@ -27,7 +24,6 @@ func _ready() -> void:
 	set_filter("All")
 
 func close() -> void:
-	close_requested.emit()
 	hide()
 
 func set_filter(filter_name: String) -> void:
@@ -51,4 +47,4 @@ func _connect_item_buttons() -> void:
 			child.pressed.connect(func(): _on_item_pressed(child.name))
 
 func _on_item_pressed(item_name: String) -> void:
-	item_selected.emit(item_name)
+	GameManager.Craft.emit(item_name)
