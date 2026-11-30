@@ -1,11 +1,13 @@
 using Godot;
 using System;
+using CraftData;
 
 public partial class GameManager : Node
 {
     public static GameManager Instance { get; private set; }
 
     [Signal] public delegate void DropCollectEventHandler(string itemID);
+    [Signal] public delegate void CraftEventHandler(string itemID);
 
     public PlayerProfile PlayerProfile { get; private set; }
     public PlayerRuntime PlayerRuntime { get; private set; }
@@ -20,6 +22,7 @@ public partial class GameManager : Node
 
         PlayerRuntime.Died += OnPlayerDied;
         DropCollect += OnDropCollect;
+        Craft += OnCraft;
     }
 
     private void InitializePlayer()
@@ -52,5 +55,43 @@ public partial class GameManager : Node
     {
         GD.Print("Game Manager: Drop Collected: " + itemID);
         DungeonRun.AddItem(itemID, 1);
+    }
+
+    // CRAFTING
+    public void OnCraft(string itemID)
+    {
+        bool canCraft = true;
+
+        if (!CraftDatabase.CraftList.TryGetValue(itemID, out CraftInfo info))
+        {
+            GD.PrintErr("No item with that ID.");
+            return;
+        }
+
+        foreach (var item in info.Materials)
+        {
+            if (PlayerProfile.Inventory.TryGetValue(item.Key, out int playerStoredAmount))
+            {
+                if (playerStoredAmount >= item.Value)
+                {
+                    canCraft = canCraft && true;
+                }
+                else
+                {
+                    canCraft = canCraft && false;
+                }
+            }
+        }
+
+        if (canCraft)
+        {
+            foreach (var item in info.Materials)
+            {
+                PlayerProfile.Inventory[item.Key] -= item.Value;
+            }
+            PlayerProfile.AddItem(itemID, 1);
+            GD.Print("Successfully Bought: " + itemID);
+            GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
+        }
     }
 }
