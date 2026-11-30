@@ -19,14 +19,12 @@ public class PlayerProfile : ISaveable
         string name,
         int level,
         int experience,
-        int basicCoin,
-        int premiumCoin)
+        int basicCoin)
     {
         Name = name;
         Level = level;
         Experience = experience;
         BasicCoin = basicCoin;
-        PremiumCoin = premiumCoin;
     }
 
     public object CaptureState()
@@ -36,8 +34,7 @@ public class PlayerProfile : ISaveable
             {"name", Name},
             {"level", Level},
             {"experience", Experience},
-            {"basic_coin", BasicCoin},
-            {"premium_coin", PremiumCoin}
+            {"basic_coin", BasicCoin}
         };
     }
 
@@ -49,7 +46,6 @@ public class PlayerProfile : ISaveable
         Level = data["level"].GetInt32();
         Experience = data["experience"].GetInt32();
         BasicCoin = data["basic_coin"].GetInt32();
-        PremiumCoin = data["premium_coin"].GetInt32();
     }
 
     public void AddExp(int amount)
@@ -60,18 +56,17 @@ public class PlayerProfile : ISaveable
     public void AddLoot(DungeonRewards loots)
     {
         BasicCoin += loots.Gold;
-        PremiumCoin += loots.PremiumGold;
         Experience += loots.BonusExp;
 
         if (loots.Items == null)
             return;
 
-        foreach (var item in loots.Items)
+        foreach (string key in loots.Items.Keys)
         {
-            if (Inventory.ContainsKey(item.Id))
-                Inventory[item.Id] += item.Amount;
+            if (Inventory.ContainsKey(key))
+                Inventory[key] += loots.Items[key];
             else
-                Inventory.Add(item.Id, item.Amount);
+                Inventory.Add(key, loots.Items[key]);
         }
     }
 }
