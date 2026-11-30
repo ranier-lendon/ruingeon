@@ -172,15 +172,19 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         foreach (Drop drop in drops)
         {
             float roll = GD.Randf();
+            int amount = GD.RandRange(drop.MinAmount, drop.MaxAmount);
 
-            if (roll <= drop.DropChance)
+            for (int i=0; i<amount; i++)
             {
-                string itemPath = ItemDatabase.ItemList[drop.ItemID].PathTrans;
-                RigidBody3D itemDrop = _itemDropScene.Instantiate<RigidBody3D>();
-                itemDrop.GetNode<Sprite3D>("Sprite3D").Texture = GD.Load<Texture2D>(itemPath);
-                itemDrop.Name = drop.ItemID;
-                (GetParent() ?? GetTree().CurrentScene).AddChild(itemDrop);
-                itemDrop.GlobalPosition = _lootSpawnPoint.GlobalPosition;
+                if (roll <= drop.DropChance)
+                {
+                    string itemPath = ItemDatabase.ItemList[drop.ItemID].PathTrans;
+                    ItemDrop itemDrop = _itemDropScene.Instantiate<ItemDrop>();
+                    itemDrop.GetNode<Sprite3D>("Sprite3D").Texture = GD.Load<Texture2D>(itemPath);
+                    itemDrop.ItemID = drop.ItemID;
+                    (GetParent() ?? GetTree().CurrentScene).AddChild(itemDrop);
+                    itemDrop.GlobalPosition = _lootSpawnPoint.GlobalPosition;
+                }
             }
         }
     }
