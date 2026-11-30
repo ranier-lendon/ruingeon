@@ -1,43 +1,23 @@
 [gd_scene format=3 uid="uid://c8cv2eskkvaba"]
 
-[ext_resource type="Texture2D" uid="uid://b4tl6c34fdbgm" path="res://assets/Items/wood.jpg" id="1_5tv05"]
-[ext_resource type="Texture2D" uid="uid://c67fk1ojfkfsg" path="res://assets/Items/steel.jpg" id="2_hw7ue"]
-[ext_resource type="Texture2D" uid="uid://u3pnux5lcxx1" path="res://assets/Items/reinforced-steel.jpg" id="3_ym8oo"]
-[ext_resource type="Texture2D" uid="uid://ca7dif0aww0tm" path="res://assets/Items/iced-wood.jpg" id="4_ix48x"]
-[ext_resource type="Texture2D" uid="uid://dnu3hgsft3pil" path="res://assets/Items/string.jpg" id="4_mo88c"]
-[ext_resource type="Texture2D" uid="uid://ci0ppgt8poy6m" path="res://assets/Items/iced-steel.jpg" id="5_mo88c"]
-[ext_resource type="Texture2D" uid="uid://q4utpeqynfy6" path="res://assets/Items/iced-reinforced-steel.jpg" id="6_triyu"]
-[ext_resource type="Texture2D" uid="uid://bw7lf3oiq0q8d" path="res://assets/Items/burned-wood.jpg" id="7_vsh68"]
-[ext_resource type="Texture2D" uid="uid://dvyakvejjy6by" path="res://assets/Items/burned-steel.jpg" id="8_02e02"]
-[ext_resource type="Texture2D" uid="uid://b8v3juvqigk1v" path="res://assets/Items/iced-string.jpg" id="8_triyu"]
-[ext_resource type="Texture2D" uid="uid://cn4sljb3xds6a" path="res://assets/Items/burned-reinforced-steel.jpg" id="9_7qec4"]
-[ext_resource type="Texture2D" uid="uid://dpy2mst28qxin" path="res://assets/Items/burned-string.jpg" id="12_vsh68"]
+[ext_resource type="Texture2D" uid="uid://b4tl6c34fdbgm" path="res://assets/Items/with bg/wood.jpg" id="1_5tv05"]
+[ext_resource type="Texture2D" uid="uid://c67fk1ojfkfsg" path="res://assets/Items/with bg/steel.jpg" id="2_hw7ue"]
+[ext_resource type="StyleBox" uid="uid://b2ogldrktdciu" path="res://resources/main_panel.tres" id="2_pkqnk"]
+[ext_resource type="LabelSettings" uid="uid://cmjwbwweershs" path="res://resources/TitleText.tres" id="3_551la"]
+[ext_resource type="Texture2D" uid="uid://u3pnux5lcxx1" path="res://assets/Items/with bg/reinforced-steel.jpg" id="3_ym8oo"]
+[ext_resource type="Texture2D" uid="uid://ca7dif0aww0tm" path="res://assets/Items/with bg/iced-wood.jpg" id="4_ix48x"]
+[ext_resource type="Texture2D" uid="uid://dnu3hgsft3pil" path="res://assets/Items/with bg/string.jpg" id="4_mo88c"]
+[ext_resource type="LabelSettings" uid="uid://dx5h04pdot7g1" path="res://resources/MediumText.tres" id="5_m6t0r"]
+[ext_resource type="Texture2D" uid="uid://ci0ppgt8poy6m" path="res://assets/Items/with bg/iced-steel.jpg" id="5_mo88c"]
+[ext_resource type="Texture2D" uid="uid://q4utpeqynfy6" path="res://assets/Items/with bg/iced-reinforced-steel.jpg" id="6_triyu"]
+[ext_resource type="Texture2D" uid="uid://bw7lf3oiq0q8d" path="res://assets/Items/with bg/burned-wood.jpg" id="7_vsh68"]
+[ext_resource type="Texture2D" uid="uid://dvyakvejjy6by" path="res://assets/Items/with bg/burned-steel.jpg" id="8_02e02"]
+[ext_resource type="Texture2D" uid="uid://b8v3juvqigk1v" path="res://assets/Items/with bg/iced-string.jpg" id="8_triyu"]
+[ext_resource type="Texture2D" uid="uid://cn4sljb3xds6a" path="res://assets/Items/with bg/burned-reinforced-steel.jpg" id="9_7qec4"]
+[ext_resource type="Texture2D" uid="uid://dpy2mst28qxin" path="res://assets/Items/with bg/burned-string.jpg" id="12_vsh68"]
 [ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="13_font_bold"]
 [ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="14_font_semibold"]
 [ext_resource type="Script" uid="uid://c5t65u6km1txq" path="res://scripts/UI/craft.gd" id="15_script"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main_panel"]
-bg_color = Color(0.0705882, 0.0784314, 0.101961, 0.968627)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.678431, 0.552941, 0.352941, 0.85098)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-shadow_color = Color(0, 0, 0, 0.705882)
-shadow_size = 10
-shadow_offset = Vector2(0, 6)
-
-[sub_resource type="LabelSettings" id="LabelSettings_x6uve"]
-font = ExtResource("13_font_bold")
-font_size = 28
-font_color = Color(0.960784, 0.878431, 0.717647, 1)
-shadow_size = 4
-shadow_color = Color(0, 0, 0, 0.8)
-shadow_offset = Vector2(1, 2)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qyjd6"]
 
@@ -203,14 +183,6 @@ VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_trough")
 
 [sub_resource type="ImageTexture" id="ImageTexture_qyjd6"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_rcfou"]
-line_spacing = 0.1
-font = ExtResource("13_font_bold")
-font_size = 17
-font_color = Color(0.94902, 0.917647, 0.847059, 1)
-shadow_size = 2
-shadow_color = Color(0, 0, 0, 0.75)
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rcfou"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gtnjw"]
@@ -284,7 +256,7 @@ offset_right = 310.0
 offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_main_panel")
+theme_override_styles/panel = ExtResource("2_pkqnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=45252649]
 layout_mode = 2
@@ -304,7 +276,7 @@ theme_override_constants/separation = 12
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=717830150]
 layout_mode = 2
 text = "CRAFT"
-label_settings = SubResource("LabelSettings_x6uve")
+label_settings = ExtResource("3_551la")
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1089145630]
 layout_mode = 2
@@ -427,7 +399,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Wooden Sword"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenSword/MarginContainer/HBoxContainer" unique_id=1833046160]
@@ -525,7 +497,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Steel Sword"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SteelSword/MarginContainer/HBoxContainer" unique_id=510392366]
@@ -665,7 +637,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Longsword"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Longsword/MarginContainer/HBoxContainer" unique_id=1647883473]
@@ -805,7 +777,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Wooden Shield"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenShield/MarginContainer/HBoxContainer" unique_id=816721790]
@@ -923,7 +895,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Knights Shield"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/KnightsShield/MarginContainer/HBoxContainer" unique_id=744449567]
@@ -1041,7 +1013,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Spike Shield"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpikeShield/MarginContainer/HBoxContainer" unique_id=760843681]
@@ -1181,7 +1153,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Wooden Bow"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenBow/MarginContainer/HBoxContainer" unique_id=1154875713]
@@ -1321,7 +1293,7 @@ expand_mode = 2
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Reinforced Bow"
-label_settings = SubResource("LabelSettings_rcfou")
+label_settings = ExtResource("5_m6t0r")
 autowrap_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ReinforcedBow/MarginContainer/HBoxContainer" unique_id=1427579808]
