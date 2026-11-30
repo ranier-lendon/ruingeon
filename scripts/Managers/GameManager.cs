@@ -11,6 +11,8 @@ public partial class GameManager : Node
     public PlayerRuntime PlayerRuntime { get; private set; }
     public DungeonRunState DungeonRun { get; private set; }
 
+    private string _lobbyPath = "uid://bijs4wx0exdv0";
+
     public override void _Ready()
     {
         Instance = this;
@@ -23,15 +25,22 @@ public partial class GameManager : Node
     private void InitializePlayer()
     {
         PlayerProfile = new PlayerProfile(
-            "Adventurer", 1, 0, 0, 0
+            "Adventurer", 1, 0, 0
         );
 
-        PlayerRuntime = new PlayerRuntime(100, new string[]{"Rusty Sword", null}, null);
+        PlayerRuntime = new PlayerRuntime(
+            100, 
+            new string[]{"Rusty Sword", null}, 
+            null
+        );
+        DungeonRun = new DungeonRunState("Dungeon1", 1);
     }
 
     public void ExitDungeon()
     {
         PlayerProfile.AddLoot(DungeonRun.GetRewards());
+        GetTree().ChangeSceneToFile(_lobbyPath);
+        GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
     }
 
     private void OnPlayerDied()
@@ -42,6 +51,6 @@ public partial class GameManager : Node
     private void OnDropCollect(string itemID)
     {
         GD.Print("Game Manager: Drop Collected: " + itemID);
-        DungoenRun.AddItem(itemID);
+        DungeonRun.AddItem(itemID, 1);
     }
 }
