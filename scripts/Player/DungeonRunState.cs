@@ -6,13 +6,27 @@ public class DungeonRunState
 {
     public string CurrentDungeon { get; set; }
     public int CurrentFloor { get; set; }
-    public List<ItemStack> AcquiredItems { get; set; } = new List<ItemStack>();
+    public Dictionary<string, int> AcquiredItems { get; set; }
     public int AcquiredGold { get; set; }
+
+    public DungeonRunState(string currentDungeon, int currentFloor)
+    {
+        CurrentDungeon = currentDungeon;
+        CurrentFloor = currentFloor;
+        AcquiredItems = new Dictionary<string, int>();
+        AcquiredGold = 0;
+    }
 
     public void AddItem(string itemName, int amount)
     {
-        ItemStack stack = new ItemStack(itemName, amount);
-        AcquiredItems.Add(stack);
+        if (AcquiredItems.ContainsKey(itemName))
+        {
+            AcquiredItems[itemName] += amount;
+        }
+        else
+        {
+            AcquiredItems.Add(itemName, amount);
+        }
     }
 
     public void AddGold(int amount)
@@ -26,13 +40,14 @@ public class DungeonRunState
         {
             Items = AcquiredItems,
             Gold = AcquiredGold,
+            BonusExp = 0,
         };
     }
 }
 
 public class DungeonRewards
 {
-    public List<ItemStack> Items { get; set; } = new();
+    public Dictionary<string, int> Items { get; set; } = new();
     public int Gold { get; set; }
     public int BonusExp { get; set; }
 }
