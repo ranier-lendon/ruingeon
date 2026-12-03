@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ruingeon 2"
-run/main_scene="uid://blq0sxgkmlosh"
+run/main_scene="uid://bijs4wx0exdv0"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
