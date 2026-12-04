@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://utq6hs65sfd1"]
+
+[ext_resource type="Script" uid="uid://cet1hr1x1ypxl" path="res://scripts/DragAndDrop.cs" id="1_l3lhu"]
+[ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="2_i83bl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_panel"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0588235, 0.0666667, 0.0862745, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.341176, 0.282353, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_amount"]
+font = ExtResource("2_i83bl")
+font_size = 12
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
+[node name="ItemSlot" type="PanelContainer" unique_id=1352008140]
+show_behind_parent = true
+custom_minimum_size = Vector2(70, 70)
+offset_right = 70.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1417576000]
+layout_mode = 2
+mouse_filter = 0
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("1_l3lhu")
+
+[node name="Panel" type="Panel" parent="TextureRect" unique_id=1578655166]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1517611804]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=2011478747]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "0"
+label_settings = SubResource("LabelSettings_amount")
+horizontal_alignment = 2
+vertical_alignment = 2

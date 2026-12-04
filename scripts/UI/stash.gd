@@ -57,4 +57,3 @@ func _connect_slot_inputs() -> void:
 					slot_selected.emit(slot_idx)
 			)
 			idx += 1
-

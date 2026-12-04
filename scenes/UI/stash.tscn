@@ -3,6 +3,15 @@
 [ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="1_font_bold"]
 [ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="2_font_semibold"]
 [ext_resource type="Script" uid="uid://ybrf1bl4qp4y" path="res://scripts/UI/stash.gd" id="3_script"]
+[ext_resource type="Texture2D" uid="uid://qsiuyus438s0" path="res://assets/coin.png" id="4_12vyg"]
+[ext_resource type="PackedScene" uid="uid://nbx1m6xue7x5" path="res://assets/Models/Player_NPC/Universal Base Characters[Standard]/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="5_hb10h"]
+[ext_resource type="PackedScene" uid="uid://utq6hs65sfd1" path="res://scenes/UI/item_slot.tscn" id="5_pxvsy"]
+[ext_resource type="Texture2D" uid="uid://bd2sfks544nx6" path="res://assets/Items/transparent/burned-reinforced-steel(transparent).png" id="5_qb82e"]
+[ext_resource type="Script" uid="uid://b1cg0fsngtuk5" path="res://scripts/UI/inventory_character.gd" id="6_qb82e"]
+[ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="7_pxvsy"]
+[ext_resource type="StyleBox" uid="uid://dn657kfwy5q2q" path="res://resources/InventorySlot.tres" id="8_0lyiw"]
+[ext_resource type="Texture2D" uid="uid://dxqnh452wwrcf" path="res://assets/UI/icons/weapon_primary.svg" id="9_6bdru"]
+[ext_resource type="Texture2D" uid="uid://dsbnis3afpfvo" path="res://assets/UI/icons/potion_slot.svg" id="10_eu18a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main_panel"]
 bg_color = Color(0.0705882, 0.0784314, 0.101961, 0.968627)
@@ -28,6 +37,13 @@ shadow_color = Color(0, 0, 0, 0.8)
 shadow_offset = Vector2(1, 2)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_551la"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kbo2i"]
+font = ExtResource("1_font_bold")
+font_size = 20
+font_color = Color(0.95, 0.75, 0.3, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.75)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_close_normal"]
 bg_color = Color(0.121569, 0.137255, 0.176471, 0.8)
@@ -160,7 +176,81 @@ VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_scroll_grabber_h
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_scroll_grabber_hl")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_scroll_trough")
 
-[sub_resource type="LabelSettings" id="LabelSettings_amount"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjorn"]
+bg_color = Color(0.0705882, 0.0784314, 0.101961, 0.968627)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.678431, 0.552941, 0.352941, 0.85098)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.705882)
+shadow_size = 10
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n2emv"]
+font = ExtResource("1_font_bold")
+font_size = 28
+font_color = Color(0.960784, 0.878431, 0.717647, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_quly3"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_qohp3"]
+color = Color(0.678431, 0.552941, 0.352941, 0.4)
+grow_begin = -4.0
+grow_end = -4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqw08"]
+bg_color = Color(0.0431373, 0.0470588, 0.0627451, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.341176, 0.282353, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xejrt"]
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_3yrpa"]
+size = Vector3(6.519043, 7.313141, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydd1r"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ofygy"]
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p72us"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ymhw4"]
+color = Color(0.678431, 0.552941, 0.352941, 0.3)
+grow_begin = -2.0
+grow_end = -2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_h4jsv"]
+font = ExtResource("1_font_bold")
+font_size = 13
+font_color = Color(0.960784, 0.878431, 0.717647, 0.85)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tdh7f"]
 font = ExtResource("1_font_bold")
 font_size = 12
 outline_size = 3
@@ -175,49 +265,70 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_script")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=614134702]
-custom_minimum_size = Vector2(780, 560)
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2044957893]
+custom_minimum_size = Vector2(400, 560)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -390.0
+offset_left = -106.0
 offset_top = -280.0
-offset_right = 390.0
+offset_right = 488.0
 offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_main_panel")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=848707714]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=741263941]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/margin_left = 22
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 22
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1458003403]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=2007914762]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1023298571]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=920177402]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=205058717]
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1107062337]
 layout_mode = 2
 text = "STASH"
 label_settings = SubResource("LabelSettings_hagke")
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=803932821]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1049646220]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_551la")
 
-[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=987654321]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=377077680]
+layout_mode = 2
+theme_override_constants/separation = -1
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CostContainer" unique_id=1473327639]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_12vyg")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CostContainer" unique_id=296896456]
+layout_mode = 2
+text = "100"
+label_settings = SubResource("LabelSettings_kbo2i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1551380206]
 custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_vertical = 4
@@ -230,24 +341,24 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_close_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "✕"
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=778899002]
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1621891810]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_separator")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1196257697]
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1317261501]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1725443826]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1226157131]
 layout_mode = 2
 
-[node name="Filters" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=755122358]
+[node name="Filters" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer" unique_id=2121556007]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="All" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=314159266]
+[node name="All" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1831794180]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
@@ -259,7 +370,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_filter_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "All"
 
-[node name="Sword" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=927535249]
+[node name="Sword" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1039375650]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
@@ -271,7 +382,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_filter_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "Sword"
 
-[node name="Shield" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1647134352]
+[node name="Shield" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1309083280]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
@@ -283,7 +394,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_filter_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "Shield"
 
-[node name="Bow" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1473105155]
+[node name="Bow" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=296126890]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
@@ -295,7 +406,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_filter_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "Bow"
 
-[node name="Materials" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1752842658]
+[node name="Materials" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/MarginContainer/Filters" unique_id=1227021515]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 focus_mode = 0
@@ -307,1113 +418,440 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_filter_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_srfft")
 text = "Materials"
 
-[node name="VSeparator2" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=778899003]
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1394521580]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_v_separator")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1453366888]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1693377366]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_stash_list")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer" unique_id=788576297]
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer" unique_id=451343490]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
-columns = 7
+columns = 5
 
-[node name="InventorySlot" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1211277651]
-custom_minimum_size = Vector2(70, 70)
+[node name="ItemSlot" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1352008140 instance=ExtResource("5_pxvsy")]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot" unique_id=1792913755]
+[node name="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot" index="0" unique_id=1417576000]
+texture = ExtResource("5_qb82e")
+
+[node name="ItemSlot2" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1088675941 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot3" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=432707584 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot4" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1450922316 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot5" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1346663732 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot6" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1321512620 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot7" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2008182338 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot8" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=4841669 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot9" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1262779557 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot10" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1484144797 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=2136628300]
+custom_minimum_size = Vector2(150, 560)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -280.0
+offset_right = 414.0
+offset_bottom = 280.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pjorn")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2" unique_id=250374182]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/MarginContainer" unique_id=1459479534]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer" unique_id=1485101975]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1878299235]
+layout_mode = 2
+text = "INVENTORY"
+label_settings = SubResource("LabelSettings_n2emv")
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1038015218]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.5
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_quly3")
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer2/MarginContainer/VBoxContainer" unique_id=631358054]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_qohp3")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer" unique_id=1315727879]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1763391488]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=499008640]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_dqw08")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer" unique_id=664123595]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="InventoryCharacter" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer" unique_id=55902507]
+show_behind_parent = true
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xejrt")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter" unique_id=762843542]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer" unique_id=1697877406]
+handle_input_locally = false
+msaa_3d = 2
+size = Vector2i(262, 365)
+render_target_update_mode = 4
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport" unique_id=940232189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -379.98593)
+
+[node name="Camera3D" type="Camera3D" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport" unique_id=1289216481]
+transform = Transform3D(0.99405634, 0.0056976518, -0.10871766, 0, 0.9986295, 0.052335963, 0.108866856, -0.052024897, 0.992694, -0.072354436, 1.3063791, -379.11267)
+
+[node name="Superhero_Male_FullBody" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport" unique_id=924759750 instance=ExtResource("5_hb10h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -379.98593)
+script = ExtResource("6_qb82e")
+
+[node name="GeneralSkeleton" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody/Armature" parent_id_path=PackedInt32Array(924759750, 1644860253) index="0" unique_id=1453142479]
+bones/1/position = Vector3(0.0055048675, 0.9081753, -0.089551486)
+bones/1/rotation = Quaternion(-0.04628033, -0.11588846, -0.005405691, 0.9921687)
+bones/3/rotation = Quaternion(0.09260246, 0.000112654714, 0.00025388045, 0.99570316)
+bones/4/rotation = Quaternion(0.092602395, 0.00032065847, 0.00024720546, 0.9957031)
+bones/5/rotation = Quaternion(-0.09260248, -0.00021697924, -0.0002602538, 0.9957031)
+bones/6/rotation = Quaternion(0.07725409, 0.0957206, 0.007964551, 0.99237394)
+bones/7/rotation = Quaternion(0.48748106, 0.52661544, 0.52638143, -0.4560275)
+bones/8/rotation = Quaternion(-0.06222128, 0.8176802, -0.5722163, 0.00980104)
+bones/9/rotation = Quaternion(0.18998532, -0.651041, 0.18306458, 0.7117153)
+bones/10/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
+bones/11/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
+bones/12/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
+bones/13/rotation = Quaternion(0.62334144, -2.2351742e-07, -4.4703484e-06, 0.78194976)
+bones/15/rotation = Quaternion(0.6288943, -0.0297349, -4.470348e-06, 0.7769219)
+bones/16/rotation = Quaternion(0.6227327, -0.02755458, -4.410744e-06, 0.7819494)
+bones/17/rotation = Quaternion(0.6226684, -0.028961532, -4.4703493e-06, 0.78194976)
+bones/19/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
+bones/20/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
+bones/21/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
+bones/23/rotation = Quaternion(0.6291978, -0.022414071, -4.202128e-06, 0.77692205)
+bones/24/rotation = Quaternion(0.6229472, -0.022176376, -4.321337e-06, 0.78194946)
+bones/25/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.7819497)
+bones/27/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
+bones/28/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
+bones/29/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
+bones/30/scale = Vector3(1.0001454, 1.0004877, 1.0005833)
+bones/31/rotation = Quaternion(0.53972095, -0.47448963, -0.47470158, -0.5081529)
+bones/32/rotation = Quaternion(0.089077465, 0.82466066, -0.5584877, -0.009565941)
+bones/33/rotation = Quaternion(0.29214105, 0.54285806, -0.20492761, 0.760239)
+bones/34/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
+bones/35/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
+bones/36/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
+bones/37/rotation = Quaternion(0.62334156, 1.00582824e-07, 4.2319293e-06, 0.78194964)
+bones/38/rotation = Quaternion(4.7730278e-09, 1, 4.2840835e-08, -5.809124e-08)
+bones/39/rotation = Quaternion(0.6288947, 0.029734796, 4.351139e-06, 0.77692175)
+bones/40/rotation = Quaternion(0.62273216, 0.027554482, 4.5001507e-06, 0.78194976)
+bones/41/rotation = Quaternion(0.62266874, 0.028961398, 4.3213377e-06, 0.78194946)
+bones/42/rotation = Quaternion(-0.02323703, 0.99973005, 1.1175873e-08, -1.4707622e-07)
+bones/43/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
+bones/44/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
+bones/45/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
+bones/46/rotation = Quaternion(-0.033750083, 0.99943036, 4.842878e-08, -5.5530116e-08)
+bones/47/rotation = Quaternion(0.6291981, 0.022413792, 4.11272e-06, 0.7769218)
+bones/48/rotation = Quaternion(0.62294656, 0.022176204, 4.470349e-06, 0.7819501)
+bones/49/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
+bones/50/rotation = Quaternion(-0.018857837, 0.9998222, -1.6763805e-08, -2.3638128e-07)
+bones/51/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
+bones/52/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
+bones/53/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
+bones/54/scale = Vector3(1.0001454, 1.0004876, 1.0005835)
+bones/55/rotation = Quaternion(-0.00077796273, 0.12214074, 0.98626107, -0.11122178)
+bones/56/rotation = Quaternion(0.016344335, 0.98224515, -0.14901444, 0.11279213)
+bones/57/rotation = Quaternion(-0.09455208, 0.7292354, -0.67767, 0.006254539)
+bones/58/rotation = Quaternion(4.664862e-08, 1, 5.9604645e-08, 2.7766912e-08)
+bones/60/rotation = Quaternion(0.0008066073, -0.110076316, 0.9872104, 0.11531823)
+bones/61/rotation = Quaternion(-0.028729852, 0.92896134, -0.08071508, -0.36012587)
+bones/62/rotation = Quaternion(0.17156829, 0.646951, -0.74297434, -0.0027946231)
+bones/63/rotation = Quaternion(-6.703263e-08, 1, 8.940697e-08, 2.1454163e-09)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody" unique_id=1343677522]
+libraries/UAL1_Standard = ExtResource("7_pxvsy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport" unique_id=813132117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21899414, 0.82948303, -382.56274)
+mesh = SubResource("BoxMesh_3yrpa")
+surface_material_override/0 = SubResource("StandardMaterial3D_ydd1r")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer" unique_id=2048291210]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer" unique_id=53422846]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PrimaryWeapon" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=2002482023]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_0lyiw")
+
+[node name="InnerPanel" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/PrimaryWeapon" unique_id=1459783658]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofygy")
+
+[node name="Watermark" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/PrimaryWeapon/InnerPanel" unique_id=1635988467]
+modulate = Color(0.678431, 0.552941, 0.352941, 0.25)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("9_6bdru")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/PrimaryWeapon/InnerPanel" unique_id=381864024]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot" unique_id=415027601]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=1078344456]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxEmpty_p72us")
+
+[node name="SecondaryWeapon" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=333193260]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_0lyiw")
+
+[node name="InnerPanel" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/SecondaryWeapon" unique_id=1207236970]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofygy")
+
+[node name="Watermark" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/SecondaryWeapon/InnerPanel" unique_id=117630942]
+modulate = Color(0.678431, 0.552941, 0.352941, 0.25)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
+texture = ExtResource("9_6bdru")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot/MarginContainer" unique_id=1776270391]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot2" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1723817557]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot2" unique_id=1525204887]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/SecondaryWeapon/InnerPanel" unique_id=1006626539]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot2" unique_id=730418880]
+[node name="QuickslotsContainer" type="VBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1263292762]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderContainer" type="HBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer" unique_id=880981772]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HSeparator1" type="HSeparator" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/HeaderContainer" unique_id=1867307065]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxLine_ymhw4")
+
+[node name="Label" type="Label" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/HeaderContainer" unique_id=2095728198]
+layout_mode = 2
+text = "POTIONS"
+label_settings = SubResource("LabelSettings_h4jsv")
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/HeaderContainer" unique_id=505357464]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/separator = SubResource("StyleBoxLine_ymhw4")
+
+[node name="SlotsRow" type="HBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer" unique_id=1207605017]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PotionVBox1" type="VBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow" unique_id=1572435417]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="PotionSlot" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1" unique_id=1824938609]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_0lyiw")
+
+[node name="InnerPanel" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot" unique_id=2112815150]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofygy")
+
+[node name="Watermark" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel" unique_id=1747953953]
+modulate = Color(0.678431, 0.552941, 0.352941, 0.25)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
+texture = ExtResource("10_eu18a")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot2/MarginContainer" unique_id=549076777]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot3" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=747580880]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot3" unique_id=1041320924]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel" unique_id=455252057]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot3" unique_id=705612488]
+[node name="CountMargin" type="MarginContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot" unique_id=1893560370]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot3/MarginContainer" unique_id=1291373568]
+[node name="Count" type="Label" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/CountMargin" unique_id=1926457090]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_amount")
+label_settings = SubResource("LabelSettings_tdh7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="InventorySlot4" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=109511830]
-custom_minimum_size = Vector2(70, 70)
+[node name="PotionVBox2" type="VBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow" unique_id=523394211]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
+theme_override_constants/separation = 3
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot4" unique_id=1135815057]
+[node name="PotionSlot2" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2" unique_id=1266874727]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_0lyiw")
+
+[node name="InnerPanel" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2" unique_id=1629375680]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofygy")
+
+[node name="Watermark" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel" unique_id=230708184]
+modulate = Color(0.678431, 0.552941, 0.352941, 0.25)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_eu18a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel" unique_id=2086113903]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot4" unique_id=1082647294]
+[node name="CountMargin" type="MarginContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2" unique_id=389316335]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot4/MarginContainer" unique_id=708886548]
+[node name="Count" type="Label" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/CountMargin" unique_id=1259030571]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_amount")
+label_settings = SubResource("LabelSettings_tdh7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="InventorySlot5" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1026958472]
-custom_minimum_size = Vector2(70, 70)
+[node name="PotionVBox3" type="VBoxContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow" unique_id=1366244473]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
+theme_override_constants/separation = 3
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot5" unique_id=1135863990]
+[node name="PotionSlot3" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3" unique_id=485526486]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("8_0lyiw")
+
+[node name="InnerPanel" type="PanelContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3" unique_id=121262552]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ofygy")
+
+[node name="Watermark" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel" unique_id=1288097216]
+modulate = Color(0.678431, 0.552941, 0.352941, 0.25)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("10_eu18a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel" unique_id=1139642794]
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot5" unique_id=1242864868]
+[node name="CountMargin" type="MarginContainer" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3" unique_id=1653821826]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_right = 3
+theme_override_constants/margin_bottom = 1
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot5/MarginContainer" unique_id=645834178]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot6" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=397415410]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot6" unique_id=576772352]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot6" unique_id=1398912401]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot6/MarginContainer" unique_id=1117079185]
+[node name="Count" type="Label" parent="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/CountMargin" unique_id=668925010]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_amount")
+label_settings = SubResource("LabelSettings_tdh7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="InventorySlot7" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=92716055]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot7" unique_id=1507764830]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot7" unique_id=87245980]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot7/MarginContainer" unique_id=665982206]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot8" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1067451460]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot8" unique_id=1153267695]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot8" unique_id=2120080102]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot8/MarginContainer" unique_id=1152650358]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot9" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1754016430]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot9" unique_id=1928357353]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot9" unique_id=289087259]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot9/MarginContainer" unique_id=20922057]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot10" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1800099498]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot10" unique_id=1678411102]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot10" unique_id=661396931]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot10/MarginContainer" unique_id=156475613]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot11" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1093974014]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot11" unique_id=2060426567]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot11" unique_id=775048069]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot11/MarginContainer" unique_id=1900444940]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot12" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1587429469]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot12" unique_id=648888657]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot12" unique_id=1863234163]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot12/MarginContainer" unique_id=210322248]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot13" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=459303912]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot13" unique_id=393600254]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot13" unique_id=232041654]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot13/MarginContainer" unique_id=813455838]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot14" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2103888230]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot14" unique_id=378661301]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot14" unique_id=720065991]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot14/MarginContainer" unique_id=1082702858]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot15" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1729633704]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot15" unique_id=1052421698]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot15" unique_id=539319215]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot15/MarginContainer" unique_id=1431458403]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot16" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=195427826]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot16" unique_id=1818825133]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot16" unique_id=953409132]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot16/MarginContainer" unique_id=1676591334]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot17" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1978427486]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot17" unique_id=1534902118]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot17" unique_id=1673916780]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot17/MarginContainer" unique_id=570518579]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot18" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1603497647]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot18" unique_id=1564331107]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot18" unique_id=1572909945]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot18/MarginContainer" unique_id=427356159]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot19" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=996161007]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot19" unique_id=1040158120]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot19" unique_id=124696677]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot19/MarginContainer" unique_id=1258517002]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot20" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1389785854]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot20" unique_id=1208343305]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot20" unique_id=2104427869]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot20/MarginContainer" unique_id=334347974]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot21" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1829215674]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot21" unique_id=1728489815]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot21" unique_id=1487778651]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot21/MarginContainer" unique_id=649954189]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot22" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=306713208]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot22" unique_id=2022966734]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot22" unique_id=993366010]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot22/MarginContainer" unique_id=1996896555]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot23" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1950650749]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot23" unique_id=1743925049]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot23" unique_id=1700913656]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot23/MarginContainer" unique_id=1967700300]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot24" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1284290698]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot24" unique_id=1817010244]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot24" unique_id=476946187]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot24/MarginContainer" unique_id=1128187253]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot25" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=516036569]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot25" unique_id=126543399]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot25" unique_id=1050065084]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot25/MarginContainer" unique_id=356714118]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot26" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=487313232]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot26" unique_id=1244382064]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot26" unique_id=262657853]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot26/MarginContainer" unique_id=857876188]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot27" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1074746784]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot27" unique_id=745020755]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot27" unique_id=1264125331]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot27/MarginContainer" unique_id=1638572157]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot28" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1476994895]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot28" unique_id=629490055]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot28" unique_id=962063049]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot28/MarginContainer" unique_id=1400351069]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot29" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1128338843]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot29" unique_id=1035906038]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot29" unique_id=1027621990]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot29/MarginContainer" unique_id=39941022]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot30" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1760012764]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot30" unique_id=523593724]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot30" unique_id=483777534]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot30/MarginContainer" unique_id=1503308990]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot31" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1901209335]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot31" unique_id=1432927666]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot31" unique_id=574351371]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot31/MarginContainer" unique_id=665546243]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot32" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1842424537]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot32" unique_id=1405802435]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot32" unique_id=1719309976]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot32/MarginContainer" unique_id=1289363674]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot33" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=169765014]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot33" unique_id=2101825631]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot33" unique_id=593168674]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot33/MarginContainer" unique_id=2120071065]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot34" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1730670317]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot34" unique_id=1945937555]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot34" unique_id=1821169240]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot34/MarginContainer" unique_id=2112341960]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot35" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=628032264]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot35" unique_id=1246646863]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot35" unique_id=1526045821]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot35/MarginContainer" unique_id=670741756]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot36" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=121544842]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot36" unique_id=501756158]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot36" unique_id=1857080910]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot36/MarginContainer" unique_id=1891874230]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot37" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=328967915]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot37" unique_id=2109810935]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot37" unique_id=1137173607]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot37/MarginContainer" unique_id=736015529]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot38" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1901987394]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot38" unique_id=83483497]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot38" unique_id=220374081]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot38/MarginContainer" unique_id=489895980]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot39" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=738300774]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot39" unique_id=1022985804]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot39" unique_id=2137518370]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot39/MarginContainer" unique_id=443312728]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot40" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=412853457]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot40" unique_id=1674395634]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot40" unique_id=560097415]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot40/MarginContainer" unique_id=2103335274]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot41" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=870879669]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot41" unique_id=991751884]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot41" unique_id=350589745]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot41/MarginContainer" unique_id=1201408317]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
-
-[node name="InventorySlot42" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=482482602]
-custom_minimum_size = Vector2(70, 70)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot42" unique_id=907431308]
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot42" unique_id=1494096102]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_right = 2
-theme_override_constants/margin_bottom = 0
-
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/InventorySlot42/MarginContainer" unique_id=277683869]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "0"
-label_settings = SubResource("LabelSettings_amount")
-horizontal_alignment = 2
-vertical_alignment = 2
+[editable path="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot"]
+[editable path="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody"]

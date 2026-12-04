@@ -8,12 +8,9 @@
 [node name="MainUI" type="CanvasLayer" unique_id=896236161]
 
 [node name="Craft" parent="." unique_id=1162594058 instance=ExtResource("1_7dr7o")]
-visible = false
 
 [node name="Stash" parent="." unique_id=1722693723 instance=ExtResource("2_40uwi")]
-visible = false
 
 [node name="Shop" parent="." unique_id=1725902412 instance=ExtResource("3_gma5g")]
-visible = false
 
 [node name="Inventory" parent="." unique_id=1990577417 instance=ExtResource("4_mjobh")]
