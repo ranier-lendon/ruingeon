@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Godot.Collections;
 
 /*
     To-Do:
@@ -10,6 +11,11 @@ using System;
 public partial class DragAndDrop : TextureRect
 {
     private Texture2D _draggedTexture;
+    
+    [Export] private Texture2D _fallbackTexture = null;
+    [Export] private string _name = "Test";
+    [Export] private Label _qtyLabel;
+    [Export] private int _qty = 1;
 
     public override void _Notification(int what)
     {
@@ -20,13 +26,22 @@ public partial class DragAndDrop : TextureRect
         
         if (what == NotificationDragEnd && GetViewport().GuiIsDragSuccessful())
         {
-            _draggedTexture = null;
+            _draggedTexture = _fallbackTexture;
         }
     }
 
     public override Variant _GetDragData(Vector2 at)
     {
+        var Output = new Dictionary<string, Variant>
+        {
+            ["Texture"] = Texture,
+            ["Qty"] = _qty,
+            ["Name"] = _name,
+            ["Sender"] = this
+        };
+
         var PreviewTexture = new TextureRect();
+        GD.Print(Texture);
         PreviewTexture.Texture = Texture;
         PreviewTexture.ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize;
         PreviewTexture.CustomMinimumSize = new Vector2(48, 48);
@@ -36,9 +51,9 @@ public partial class DragAndDrop : TextureRect
 
         SetDragPreview(Preview);
         _draggedTexture = Texture;
-        Texture = null;
+        Texture = _fallbackTexture;
 
-        return _draggedTexture;
+        return Output;
     }
 
     public override bool _CanDropData(Vector2 at, Variant data)
@@ -48,6 +63,18 @@ public partial class DragAndDrop : TextureRect
 
     public override void _DropData(Vector2 at, Variant data)
     {
-        Texture = data.As<Texture2D>();
+        var dictData = data.As<Dictionary<string, Variant>>();
+        
+        // Sender Update
+        dictData["Sender"].As<DragAndDrop>().Texture = Texture;
+        dictData["Sender"].As<DragAndDrop>()._qty = _qty;
+        dictData["Sender"].As<DragAndDrop>()._name = _name;
+        dictData["Sender"].As<DragAndDrop>()._fallbackTexture = _fallbackTexture;
+
+        // Own Update
+        Texture = dictData["Texture"].As<Texture2D>();
+        _qty = dictData["Qty"].As<int>();
+        Name = dictData["Name"].As<string>();
+        _fallbackTexture = dictData["Texture"].As<Texture2D>();
     }
 }

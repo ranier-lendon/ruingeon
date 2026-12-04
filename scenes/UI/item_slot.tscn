@@ -35,12 +35,13 @@ offset_bottom = 70.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_slot_panel")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1417576000]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1417576000 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
 mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("1_l3lhu")
+_qtyLabel = NodePath("../MarginContainer/Label")
 
 [node name="Panel" type="Panel" parent="TextureRect" unique_id=1578655166]
 show_behind_parent = true
