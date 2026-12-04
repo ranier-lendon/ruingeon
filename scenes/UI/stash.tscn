@@ -474,6 +474,120 @@ layout_mode = 2
 [node name="ItemSlot10" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1484144797 instance=ExtResource("5_pxvsy")]
 layout_mode = 2
 
+[node name="ItemSlot11" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2083927713 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot12" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1968892502 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot13" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2046002082 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot14" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1110827591 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot15" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1146830442 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot16" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1103228648 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot17" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=533530456 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot18" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=694823257 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot19" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2088544953 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot20" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2020765229 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot21" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1762991914 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot22" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1345361797 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot23" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=415892942 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot24" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=241512195 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot25" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=124813900 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot26" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1792051339 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot27" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=333525505 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot28" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1794223854 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot29" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=938905999 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot30" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1129206224 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot31" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=192021041 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot32" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=755226375 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot33" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=2045575966 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot34" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=268931019 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot35" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=915952993 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot36" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=514433319 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot37" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=20477661 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot38" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=559262176 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot39" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1943592366 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot40" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1203943605 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot41" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1660582913 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot42" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1987727313 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot43" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1831227855 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot44" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=356146690 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot45" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1699892374 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot46" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=469343060 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot47" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=123692247 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
+[node name="ItemSlot48" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1022921797 instance=ExtResource("5_pxvsy")]
+layout_mode = 2
+
 [node name="PanelContainer2" type="PanelContainer" parent="." unique_id=2136628300]
 custom_minimum_size = Vector2(150, 560)
 layout_mode = 1

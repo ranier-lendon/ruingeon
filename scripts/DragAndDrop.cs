@@ -32,6 +32,7 @@ public partial class DragAndDrop : TextureRect
 
     public override Variant _GetDragData(Vector2 at)
     {
+        // Data to be passed when dragging
         var Output = new Dictionary<string, Variant>
         {
             ["Texture"] = Texture,
@@ -40,8 +41,8 @@ public partial class DragAndDrop : TextureRect
             ["Sender"] = this
         };
 
+        // Drag Preview
         var PreviewTexture = new TextureRect();
-        GD.Print(Texture);
         PreviewTexture.Texture = Texture;
         PreviewTexture.ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize;
         PreviewTexture.CustomMinimumSize = new Vector2(48, 48);
