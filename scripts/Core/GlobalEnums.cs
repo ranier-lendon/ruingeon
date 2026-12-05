@@ -29,6 +29,12 @@ namespace GameGlobals
         None
     }
 
+    public enum TextureType
+    {
+        Background,
+        Transparent,
+    }
+
     public enum Buff
     {
         WeaponDamage,           // Increased weapon damage

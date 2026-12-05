@@ -77,5 +77,8 @@ public partial class DragAndDrop : TextureRect
         _qty = dictData["Qty"].As<int>();
         Name = dictData["Name"].As<string>();
         _fallbackTexture = dictData["Texture"].As<Texture2D>();
+
+        // Update Visuals
+        
     }
 }
