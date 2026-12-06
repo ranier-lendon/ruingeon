@@ -3680,6 +3680,15 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 
 
 [node name="MainUI" parent="." unique_id=896236161 instance=ExtResource("65_4pkyx")]
 
+[node name="Craft" parent="MainUI" index="0" unique_id=1162594058]
+visible = false
+
+[node name="Stash" parent="MainUI" index="1" unique_id=1722693723]
+visible = false
+
+[node name="Shop" parent="MainUI" index="2" unique_id=1725902412]
+visible = false
+
 [node name="Inventory" parent="MainUI" index="3" unique_id=1990577417]
 visible = false
 

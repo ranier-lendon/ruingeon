@@ -6,7 +6,7 @@ using GameGlobals;
 public partial class SpawnManager : Node3D
 {
     [Export] public string CurrentDungeon;
-    [Export] public int Floor = 1;
+    [Export] public int Floor;
     [Export] public WaveType WaveType;
 
     private List<Marker3D> _spawnPoints = new();
@@ -15,6 +15,11 @@ public partial class SpawnManager : Node3D
 
     public override void _Ready()
     {
+        // Load Dungeon Data
+        CurrentDungeon = GameManager.Instance.DungeonRun.CurrentDungeon;
+        Floor = GameManager.Instance.DungeonRun.CurrentFloor;
+        WaveType = WaveType.Normal;
+
         // Load mobs for this dungeon
         string resourcePath = $"res://resources/{CurrentDungeon}MobList.tres";
         _spawnData = GD.Load<DungeonSpawnData>(resourcePath);

@@ -9,11 +9,15 @@ public partial class GameManager : Node
     [Signal] public delegate void DropCollectEventHandler(string itemID);
     [Signal] public delegate void CraftEventHandler(string itemID);
 
+    public event Action DropCollected;
+    public event Action StashUpdated;
+
     public PlayerProfile PlayerProfile { get; private set; }
     public PlayerRuntime PlayerRuntime { get; private set; }
     public DungeonRunState DungeonRun { get; private set; }
 
     private string _lobbyPath = "uid://bijs4wx0exdv0";
+    private string _dungeonPath = "uid://blq0sxgkmlosh";
 
     public override void _Ready()
     {
@@ -23,6 +27,8 @@ public partial class GameManager : Node
         PlayerRuntime.Died += OnPlayerDied;
         DropCollect += OnDropCollect;
         Craft += OnCraft;
+
+        LoadGame();
     }
 
     private void InitializePlayer()
@@ -39,11 +45,31 @@ public partial class GameManager : Node
         DungeonRun = new DungeonRunState("Dungeon1", 1);
     }
 
+    private void SaveGame()
+    {
+        SaveManager.Register(PlayerProfile);
+        SaveManager.Save();
+    }
+
+    private void LoadGame()
+    {
+        SaveManager.Register(PlayerProfile);
+        SaveManager.Load();
+    }
+
     public void ExitDungeon()
     {
         PlayerProfile.AddLoot(DungeonRun.GetRewards());
         GetTree().ChangeSceneToFile(_lobbyPath);
-        GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
+        SaveGame();
+        StashUpdated?.Invoke();
+        //GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
+    }
+
+    public void ContinueDungeon()
+    {
+        DungeonRun.CurrentFloor++;
+        GetTree().ChangeSceneToFile(_dungeonPath);
     }
 
     private void OnPlayerDied()
@@ -55,6 +81,7 @@ public partial class GameManager : Node
     {
         GD.Print("Game Manager: Drop Collected: " + itemID);
         DungeonRun.AddItem(itemID, 1);
+        DropCollected?.Invoke();
     }
 
     // CRAFTING
@@ -90,6 +117,7 @@ public partial class GameManager : Node
                 PlayerProfile.Inventory[item.Key] -= item.Value;
             }
             PlayerProfile.AddItem(itemID, 1);
+            StashUpdated?.Invoke();
             GD.Print("Successfully Bought: " + itemID);
             GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
         }

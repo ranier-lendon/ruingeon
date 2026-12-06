@@ -36,7 +36,7 @@ public partial class MapBuilder : Node3D
     
     public override void _Ready()
     {
-        map = MapSystem.GenerateMap(1);
+        map = MapSystem.GenerateMap(GameManager.Instance.DungeonRun.CurrentFloor);
 
         for (int y=0; y<mapSize; y++)
         {

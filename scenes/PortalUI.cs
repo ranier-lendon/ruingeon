@@ -18,7 +18,7 @@ public partial class PortalUI : Control
 
     private void OnContinueButtonPressed()
     {
-        GD.Print("Continue Button Pressed");
+        GameManager.Instance.ContinueDungeon();
     }
 
     private void OnExitButtonPressed()

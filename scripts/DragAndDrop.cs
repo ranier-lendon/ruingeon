@@ -4,8 +4,8 @@ using Godot.Collections;
 
 /*
     To-Do:
-    - Fuck
-    - Pass InventorySlot Reference
+    - Update Label
+    - Create tooltip
 */
 
 public partial class DragAndDrop : TextureRect
@@ -15,7 +15,6 @@ public partial class DragAndDrop : TextureRect
     [Export] private Texture2D _fallbackTexture = null;
     [Export] private string _name = "Test";
     [Export] private Label _qtyLabel;
-    [Export] private int _qty = 1;
 
     public override void _Notification(int what)
     {
@@ -36,7 +35,7 @@ public partial class DragAndDrop : TextureRect
         var Output = new Dictionary<string, Variant>
         {
             ["Texture"] = Texture,
-            ["Qty"] = _qty,
+            ["Qty"] = _qtyLabel.Text,
             ["Name"] = _name,
             ["Sender"] = this
         };
@@ -68,13 +67,13 @@ public partial class DragAndDrop : TextureRect
         
         // Sender Update
         dictData["Sender"].As<DragAndDrop>().Texture = Texture;
-        dictData["Sender"].As<DragAndDrop>()._qty = _qty;
+        dictData["Sender"].As<DragAndDrop>()._qtyLabel.Text = _qtyLabel.Text;
         dictData["Sender"].As<DragAndDrop>()._name = _name;
         dictData["Sender"].As<DragAndDrop>()._fallbackTexture = _fallbackTexture;
 
         // Own Update
         Texture = dictData["Texture"].As<Texture2D>();
-        _qty = dictData["Qty"].As<int>();
+        _qtyLabel.Text = dictData["Qty"].As<string>();
         Name = dictData["Name"].As<string>();
         _fallbackTexture = dictData["Texture"].As<Texture2D>();
 

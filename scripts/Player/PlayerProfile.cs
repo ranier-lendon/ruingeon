@@ -11,7 +11,6 @@ public class PlayerProfile : ISaveable
     public int Level { get; set; }
     public int Experience { get; set; }
     public int BasicCoin { get; set; }
-    public int PremiumCoin { get; set; }
     public Dictionary<string, int> Inventory { get; set; } = new Dictionary<string, int>();
     public string[] Equipments { get; set; } = new string[4];
 
@@ -34,7 +33,8 @@ public class PlayerProfile : ISaveable
             {"name", Name},
             {"level", Level},
             {"experience", Experience},
-            {"basic_coin", BasicCoin}
+            {"basic_coin", BasicCoin},
+            {"inventory", Inventory}
         };
     }
 
@@ -46,6 +46,7 @@ public class PlayerProfile : ISaveable
         Level = data["level"].GetInt32();
         Experience = data["experience"].GetInt32();
         BasicCoin = data["basic_coin"].GetInt32();
+        Inventory = JsonSerializer.Deserialize<Dictionary<string, int>>(data["inventory"].GetRawText());
     }
 
     public void AddExp(int amount)

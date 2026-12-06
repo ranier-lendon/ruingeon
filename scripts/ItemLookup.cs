@@ -65,7 +65,7 @@ public static class ItemLookup
                     return "";
                 }
                 break;
-            default:,.llllllllllllllllujh
+            default:
                 return "";
         }
 

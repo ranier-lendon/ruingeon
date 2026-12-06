@@ -6,9 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://qsiuyus438s0" path="res://assets/coin.png" id="4_12vyg"]
 [ext_resource type="PackedScene" uid="uid://nbx1m6xue7x5" path="res://assets/Models/Player_NPC/Universal Base Characters[Standard]/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="5_hb10h"]
 [ext_resource type="PackedScene" uid="uid://utq6hs65sfd1" path="res://scenes/UI/item_slot.tscn" id="5_pxvsy"]
-[ext_resource type="Texture2D" uid="uid://cn4sljb3xds6a" path="res://assets/Items/with bg/burned-reinforced-steel.jpg" id="6_pxvsy"]
+[ext_resource type="Script" uid="uid://dau21mwetrknn" path="res://scripts/InventoryLoader.cs" id="5_qb82e"]
 [ext_resource type="Script" uid="uid://b1cg0fsngtuk5" path="res://scripts/UI/inventory_character.gd" id="6_qb82e"]
-[ext_resource type="Texture2D" uid="uid://dpy2mst28qxin" path="res://assets/Items/with bg/burned-string.jpg" id="7_0lyiw"]
 [ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="7_pxvsy"]
 [ext_resource type="StyleBox" uid="uid://dn657kfwy5q2q" path="res://resources/InventorySlot.tres" id="8_0lyiw"]
 [ext_resource type="Texture2D" uid="uid://dxqnh452wwrcf" path="res://assets/UI/icons/weapon_primary.svg" id="9_6bdru"]
@@ -437,18 +436,14 @@ size_flags_horizontal = 3
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 5
+script = ExtResource("5_qb82e")
+Source = 1
 
 [node name="ItemSlot" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1352008140 instance=ExtResource("5_pxvsy")]
 layout_mode = 2
 
-[node name="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot" index="0" unique_id=1417576000]
-texture = ExtResource("6_pxvsy")
-
 [node name="ItemSlot2" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=1088675941 instance=ExtResource("5_pxvsy")]
 layout_mode = 2
-
-[node name="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot2" index="0" unique_id=1417576000]
-texture = ExtResource("7_0lyiw")
 
 [node name="ItemSlot3" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer" unique_id=432707584 instance=ExtResource("5_pxvsy")]
 layout_mode = 2
@@ -971,6 +966,4 @@ label_settings = SubResource("LabelSettings_tdh7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[editable path="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot"]
-[editable path="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/ScrollContainer/GridContainer/ItemSlot2"]
 [editable path="PanelContainer2/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody"]

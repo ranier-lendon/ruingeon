@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://blq0sxgkmlosh"]
 
 [ext_resource type="Script" uid="uid://s7i2iukejihr" path="res://scripts/Dungeon/MapBuilder.cs" id="1_ubp1v"]
+[ext_resource type="PackedScene" uid="uid://ch70rvnlyqfl4" path="res://scenes/UI/inventory.tscn" id="2_c4wp1"]
 
 [node name="MapBuilder" type="Node3D" unique_id=469557585]
 script = ExtResource("1_ubp1v")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1192347478]
-transform = Transform3D(1, 0, 0, 0, 0.17364824, 0.9848078, 0, -0.9848078, 0.17364824, 0, 12.531197, 0)
-light_color = Color(0.22799826, 0.23320398, 0.35867628, 1)
-light_energy = 0.25
-sky_mode = 1
+[node name="Inventory" parent="." unique_id=1990577417 instance=ExtResource("2_c4wp1")]
