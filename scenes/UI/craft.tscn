@@ -1,23 +1,35 @@
 [gd_scene format=3 uid="uid://c8cv2eskkvaba"]
 
-[ext_resource type="Texture2D" uid="uid://b4tl6c34fdbgm" path="res://assets/Items/with bg/wood.jpg" id="1_5tv05"]
-[ext_resource type="Texture2D" uid="uid://c67fk1ojfkfsg" path="res://assets/Items/with bg/steel.jpg" id="2_hw7ue"]
+[ext_resource type="Texture2D" uid="uid://b4tl6c34fdbgm" path="res://assets/Items/with bg/Materials/wood.jpg" id="1_5tv05"]
+[ext_resource type="Texture2D" uid="uid://c67fk1ojfkfsg" path="res://assets/Items/with bg/Materials/steel.jpg" id="2_hw7ue"]
 [ext_resource type="StyleBox" uid="uid://b2ogldrktdciu" path="res://resources/main_panel.tres" id="2_pkqnk"]
 [ext_resource type="LabelSettings" uid="uid://cmjwbwweershs" path="res://resources/TitleText.tres" id="3_551la"]
-[ext_resource type="Texture2D" uid="uid://u3pnux5lcxx1" path="res://assets/Items/with bg/reinforced-steel.jpg" id="3_ym8oo"]
-[ext_resource type="Texture2D" uid="uid://ca7dif0aww0tm" path="res://assets/Items/with bg/iced-wood.jpg" id="4_ix48x"]
-[ext_resource type="Texture2D" uid="uid://dnu3hgsft3pil" path="res://assets/Items/with bg/string.jpg" id="4_mo88c"]
+[ext_resource type="Texture2D" uid="uid://u3pnux5lcxx1" path="res://assets/Items/with bg/Materials/reinforced-steel.jpg" id="3_ym8oo"]
+[ext_resource type="Texture2D" uid="uid://ca7dif0aww0tm" path="res://assets/Items/with bg/Materials/iced-wood.jpg" id="4_ix48x"]
+[ext_resource type="Texture2D" uid="uid://dnu3hgsft3pil" path="res://assets/Items/with bg/Materials/string.jpg" id="4_mo88c"]
 [ext_resource type="LabelSettings" uid="uid://dx5h04pdot7g1" path="res://resources/MediumText.tres" id="5_m6t0r"]
-[ext_resource type="Texture2D" uid="uid://ci0ppgt8poy6m" path="res://assets/Items/with bg/iced-steel.jpg" id="5_mo88c"]
-[ext_resource type="Texture2D" uid="uid://q4utpeqynfy6" path="res://assets/Items/with bg/iced-reinforced-steel.jpg" id="6_triyu"]
-[ext_resource type="Texture2D" uid="uid://bw7lf3oiq0q8d" path="res://assets/Items/with bg/burned-wood.jpg" id="7_vsh68"]
-[ext_resource type="Texture2D" uid="uid://dvyakvejjy6by" path="res://assets/Items/with bg/burned-steel.jpg" id="8_02e02"]
-[ext_resource type="Texture2D" uid="uid://b8v3juvqigk1v" path="res://assets/Items/with bg/iced-string.jpg" id="8_triyu"]
-[ext_resource type="Texture2D" uid="uid://cn4sljb3xds6a" path="res://assets/Items/with bg/burned-reinforced-steel.jpg" id="9_7qec4"]
-[ext_resource type="Texture2D" uid="uid://dpy2mst28qxin" path="res://assets/Items/with bg/burned-string.jpg" id="12_vsh68"]
+[ext_resource type="Texture2D" uid="uid://ci0ppgt8poy6m" path="res://assets/Items/with bg/Materials/iced-steel.jpg" id="5_mo88c"]
+[ext_resource type="Texture2D" uid="uid://q4utpeqynfy6" path="res://assets/Items/with bg/Materials/iced-reinforced-steel.jpg" id="6_triyu"]
+[ext_resource type="Texture2D" uid="uid://bw7lf3oiq0q8d" path="res://assets/Items/with bg/Materials/burned-wood.jpg" id="7_vsh68"]
+[ext_resource type="Texture2D" uid="uid://dvyakvejjy6by" path="res://assets/Items/with bg/Materials/burned-steel.jpg" id="8_02e02"]
+[ext_resource type="Texture2D" uid="uid://b8v3juvqigk1v" path="res://assets/Items/with bg/Materials/iced-string.jpg" id="8_triyu"]
+[ext_resource type="Texture2D" uid="uid://cn4sljb3xds6a" path="res://assets/Items/with bg/Materials/burned-reinforced-steel.jpg" id="9_7qec4"]
+[ext_resource type="Texture2D" uid="uid://24b4yo8r4q7s" path="res://assets/Items/with bg/Weapons/shield_A.jpg" id="10_68jwh"]
+[ext_resource type="Texture2D" uid="uid://c5xq1b7nqd3j6" path="res://assets/Items/with bg/Weapons/shield_B.jpg" id="11_45g2j"]
+[ext_resource type="Texture2D" uid="uid://b77dl6xi0h5yp" path="res://assets/Items/with bg/Weapons/bow_A.jpg" id="12_24mdf"]
+[ext_resource type="Texture2D" uid="uid://dpy2mst28qxin" path="res://assets/Items/with bg/Materials/burned-string.jpg" id="12_vsh68"]
 [ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="13_font_bold"]
+[ext_resource type="Texture2D" uid="uid://b1hngovfvt8fd" path="res://assets/Items/with bg/Weapons/bow_B.jpg" id="14_6spcy"]
 [ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="14_font_semibold"]
 [ext_resource type="Script" uid="uid://c5t65u6km1txq" path="res://scripts/UI/craft.gd" id="15_script"]
+[ext_resource type="Texture2D" uid="uid://dg6si58qdfg56" path="res://assets/Items/with bg/Weapons/shield_A_iced.jpg" id="18_5mnla"]
+[ext_resource type="Texture2D" uid="uid://vvorx2qufkki" path="res://assets/Items/with bg/Weapons/shield_B_iced.jpg" id="19_6hd4m"]
+[ext_resource type="Texture2D" uid="uid://db2e2bi45tibp" path="res://assets/Items/with bg/Weapons/bow_A_iced.jpg" id="20_rnhow"]
+[ext_resource type="Texture2D" uid="uid://bsm5i6igox63v" path="res://assets/Items/with bg/Weapons/bow_B_iced.jpg" id="22_clye1"]
+[ext_resource type="Texture2D" uid="uid://bcmo028fjybpd" path="res://assets/Items/with bg/Weapons/shield_A_burned.jpg" id="26_aplv5"]
+[ext_resource type="Texture2D" uid="uid://b63slwb24sqgr" path="res://assets/Items/with bg/Weapons/shield_B_burned.jpg" id="27_gaueg"]
+[ext_resource type="Texture2D" uid="uid://ct3em3glx5fpw" path="res://assets/Items/with bg/Weapons/bow_A_burned.jpg" id="28_jw0qx"]
+[ext_resource type="Texture2D" uid="uid://csg8mpbka7xcq" path="res://assets/Items/with bg/Weapons/bow_B_burned.jpg" id="30_u4mme"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qyjd6"]
 
@@ -359,6 +371,7 @@ theme_override_styles/separator = SubResource("StyleBoxLine_separator")
 layout_mode = 2
 size_flags_vertical = 3
 theme = SubResource("Theme_craft_list")
+scroll_vertical = 1663
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
@@ -770,7 +783,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenShield/MarginContainer/HBoxContainer" unique_id=120284302]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("10_68jwh")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenShield/MarginContainer/HBoxContainer" unique_id=995227842]
@@ -888,7 +901,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/KnightsShield/MarginContainer/HBoxContainer" unique_id=511097637]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("11_45g2j")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/KnightsShield/MarginContainer/HBoxContainer" unique_id=1466913272]
@@ -1146,7 +1159,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenBow/MarginContainer/HBoxContainer" unique_id=212888386]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("12_24mdf")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/WoodenBow/MarginContainer/HBoxContainer" unique_id=232368872]
@@ -1286,7 +1299,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ReinforcedBow/MarginContainer/HBoxContainer" unique_id=2126389442]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("14_6spcy")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/ReinforcedBow/MarginContainer/HBoxContainer" unique_id=2073411415]
@@ -1824,7 +1837,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedWoodenShield/MarginContainer/HBoxContainer" unique_id=1794105453]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("18_5mnla")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedWoodenShield/MarginContainer/HBoxContainer" unique_id=544631604]
@@ -1942,7 +1955,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedKnightsShield/MarginContainer/HBoxContainer" unique_id=74712636]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("19_6hd4m")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedKnightsShield/MarginContainer/HBoxContainer" unique_id=374842482]
@@ -2200,7 +2213,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedWoodenBow/MarginContainer/HBoxContainer" unique_id=1878861976]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("20_rnhow")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedWoodenBow/MarginContainer/HBoxContainer" unique_id=670543746]
@@ -2340,7 +2353,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedReinforcedBow/MarginContainer/HBoxContainer" unique_id=1656447855]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("22_clye1")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/IcedReinforcedBow/MarginContainer/HBoxContainer" unique_id=187954753]
@@ -2878,7 +2891,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedWoodenShield/MarginContainer/HBoxContainer" unique_id=500267754]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("26_aplv5")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedWoodenShield/MarginContainer/HBoxContainer" unique_id=708864963]
@@ -2996,7 +3009,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedKnightsShield/MarginContainer/HBoxContainer" unique_id=1389373375]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("27_gaueg")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedKnightsShield/MarginContainer/HBoxContainer" unique_id=1563438348]
@@ -3254,7 +3267,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedWoodenBow/MarginContainer/HBoxContainer" unique_id=40946820]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("28_jw0qx")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedWoodenBow/MarginContainer/HBoxContainer" unique_id=1099769703]
@@ -3394,7 +3407,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedReinforcedBow/MarginContainer/HBoxContainer" unique_id=1786446555]
 layout_mode = 2
-texture = SubResource("ImageTexture_qyjd6")
+texture = ExtResource("30_u4mme")
 expand_mode = 2
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/BurnedReinforcedBow/MarginContainer/HBoxContainer" unique_id=1637558420]
