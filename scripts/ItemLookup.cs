@@ -18,9 +18,9 @@ public static class ItemLookup
             return "Materials";
         }
 
-        if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo data))
+        if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo weaponData))
         {
-            switch (data.Type)
+            switch (weaponData.Type)
             {
                 case WeaponType.Melee:
                     return "Sword";
@@ -44,28 +44,28 @@ public static class ItemLookup
         switch (type)
         {
             case TextureType.Transparent:
-                if (ItemDatabase.ItemList.TryGetValue(name, out ItemInfo data))
+                if (ItemDatabase.ItemList.TryGetValue(name, out ItemInfo itemTransData))
                 {
-                    return data.PathTrans;
+                    return itemTransData.PathTrans;
                 }
 
-                if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo data))
+                if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo weaponTransData))
                 {
                     return "";
                 }
                 break;
             case TextureType.Background:
-                if (ItemDatabase.ItemList.TryGetValue(name, out ItemInfo data))
+                if (ItemDatabase.ItemList.TryGetValue(name, out ItemInfo itemBGData))
                 {
-                    return data.PathBg;
+                    return itemBGData.PathBG;
                 }
 
-                if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo data))
+                if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo weaponBGData))
                 {
                     return "";
                 }
                 break;
-            default:
+            default:,.llllllllllllllllujh
                 return "";
         }
 
