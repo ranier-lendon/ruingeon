@@ -13,7 +13,7 @@ public partial class InventoryLoader : GridContainer
     }
 
     [Export] private InventorySource Source;
-
+    
     public override void _ExitTree()
     {
         if (Source == InventorySource.Inventory)
@@ -28,8 +28,14 @@ public partial class InventoryLoader : GridContainer
 
     public override void _Ready()
     {
-        GameManager.Instance.DropCollected += RefreshInventory;
-        GameManager.Instance.StashUpdated += RefreshInventory;
+        if (Source == InventorySource.Inventory)
+        {
+            GameManager.Instance.DropCollected += RefreshInventory;
+        }
+        else if (Source == InventorySource.Stash)
+        {
+            GameManager.Instance.StashUpdated += RefreshInventory;
+        }
 
         RefreshInventory();
     }
