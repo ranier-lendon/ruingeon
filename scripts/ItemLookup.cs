@@ -51,7 +51,7 @@ public static class ItemLookup
 
                 if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo weaponTransData))
                 {
-                    return "";
+                    return weaponTransData.PathTrans;
                 }
                 break;
             case TextureType.Background:
@@ -62,7 +62,7 @@ public static class ItemLookup
 
                 if (WeaponDatabase.WeaponList.TryGetValue(name, out WeaponInfo weaponBGData))
                 {
-                    return "";
+                    return weaponBGData.PathBG;
                 }
                 break;
             default:
