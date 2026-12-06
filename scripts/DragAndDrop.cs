@@ -11,8 +11,10 @@ using Godot.Collections;
 public partial class DragAndDrop : TextureRect
 {
     private Texture2D _draggedTexture;
+
+    public event Action<PanelContainer, PanelContainer> ItemSwapped;
     
-    [Export] private Texture2D _fallbackTexture = null;
+    [Export] public Texture2D _fallbackTexture = null;
     [Export] private string _name = "Test";
     [Export] private Label _qtyLabel;
 
@@ -31,6 +33,11 @@ public partial class DragAndDrop : TextureRect
 
     public override Variant _GetDragData(Vector2 at)
     {
+        if (Texture == _fallbackTexture)
+        {
+            return default;
+        }
+
         // Data to be passed when dragging
         var Output = new Dictionary<string, Variant>
         {
@@ -58,26 +65,51 @@ public partial class DragAndDrop : TextureRect
 
     public override bool _CanDropData(Vector2 at, Variant data)
     {
-        return true;
+        if (data.VariantType != Variant.Type.Dictionary) return false;
+
+        var dictData = data.As<Dictionary<string, Variant>>();
+        if (!dictData.ContainsKey("Sender")) return false;
+
+        var sender = dictData["Sender"].As<DragAndDrop>();
+        return sender != null && sender != this;
     }
 
     public override void _DropData(Vector2 at, Variant data)
     {
         var dictData = data.As<Dictionary<string, Variant>>();
-        
+        var sender = dictData["Sender"].As<DragAndDrop>();
+        if (sender == null || sender == this) return;
+
         // Sender Update
-        dictData["Sender"].As<DragAndDrop>().Texture = Texture;
-        dictData["Sender"].As<DragAndDrop>()._qtyLabel.Text = _qtyLabel.Text;
-        dictData["Sender"].As<DragAndDrop>()._name = _name;
-        dictData["Sender"].As<DragAndDrop>()._fallbackTexture = _fallbackTexture;
+        sender.Texture = Texture;
+        sender._qtyLabel.Text = _qtyLabel.Text;
+        sender._name = _name;
 
         // Own Update
         Texture = dictData["Texture"].As<Texture2D>();
         _qtyLabel.Text = dictData["Qty"].As<string>();
-        Name = dictData["Name"].As<string>();
-        _fallbackTexture = dictData["Texture"].As<Texture2D>();
+        _name = dictData["Name"].As<string>();
 
-        // Update Visuals
-        
+        ItemSwapped?.Invoke(GetParent() as PanelContainer, sender.GetParent() as PanelContainer);
+    }
+
+    public void SetItem(Texture2D texture, string name, int qty)
+    {
+        Texture = texture;
+        _name = name;
+        _qtyLabel.Text = qty.ToString();
+    }
+
+    public void ClearItem()
+    {
+        Texture = _fallbackTexture;
+        _draggedTexture = _fallbackTexture;
+        _name = "";
+        _qtyLabel.Text = "";
+    }
+
+    public void UpdateLabel(int amount)
+    {
+        _qtyLabel.Text = amount.ToString();
     }
 }
