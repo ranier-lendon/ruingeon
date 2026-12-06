@@ -7,3 +7,4 @@
 script = ExtResource("1_ubp1v")
 
 [node name="Inventory" parent="." unique_id=1990577417 instance=ExtResource("2_c4wp1")]
+visible = false
