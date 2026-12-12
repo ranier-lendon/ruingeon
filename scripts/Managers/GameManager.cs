@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using CraftData;
+using PotionData;
 
 public partial class GameManager : Node
 {
@@ -8,9 +9,15 @@ public partial class GameManager : Node
 
     [Signal] public delegate void DropCollectEventHandler(string itemID);
     [Signal] public delegate void CraftEventHandler(string itemID);
+    [Signal] public delegate void PlayerDiedEventHandler();
+    [Signal] public delegate void BossDiedEventHandler();
+    [Signal] public delegate void DungeonCompleteEventHandler();
+    [Signal] public delegate void ShopEventHandler(string itemID);
 
     public event Action DropCollected;
     public event Action StashUpdated;
+    public event Action PlayerGoldUpdated;
+    public event Action DungeonRunGoldUpdated;
 
     public PlayerProfile PlayerProfile { get; private set; }
     public PlayerRuntime PlayerRuntime { get; private set; }
@@ -27,6 +34,8 @@ public partial class GameManager : Node
         PlayerRuntime.Died += OnPlayerDied;
         DropCollect += OnDropCollect;
         Craft += OnCraft;
+        BossDied += OnBossDied;
+        Shop += OnShop;
 
         LoadGame();
     }
@@ -39,8 +48,8 @@ public partial class GameManager : Node
 
         PlayerRuntime = new PlayerRuntime(
             100, 
-            new string[]{"Rusty Sword", null}, 
-            null
+            new string[]{"Wooden Sword", "Wooden Bow"},
+            new string[]{null, null, null}
         );
         DungeonRun = new DungeonRunState("Dungeon1", 1);
     }
@@ -55,15 +64,19 @@ public partial class GameManager : Node
     {
         SaveManager.Register(PlayerProfile);
         SaveManager.Load();
+        PlayerGoldUpdated?.Invoke();
     }
 
     public void ExitDungeon()
     {
         PlayerProfile.AddLoot(DungeonRun.GetRewards());
-        GetTree().ChangeSceneToFile(_lobbyPath);
-        SaveGame();
+        DungeonRun = new DungeonRunState("Dungeon1", 4);
+        
+        PlayerGoldUpdated?.Invoke();
         StashUpdated?.Invoke();
-        //GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
+        SaveGame();
+        
+        GetTree().ChangeSceneToFile(_lobbyPath);
     }
 
     public void ContinueDungeon()
@@ -75,11 +88,18 @@ public partial class GameManager : Node
     private void OnPlayerDied()
     {
         GD.Print("Game Manager: Player Died");
+        DungeonRun = new DungeonRunState("Dungeon1", 1);
+        EmitSignal(SignalName.PlayerDied);
+    }
+
+    public void ResetDungeonRun()
+    {
+        DungeonRun = new DungeonRunState("Dungeon1", 1);
+        PlayerRuntime?.ResetHealth();
     }
 
     private void OnDropCollect(string itemID)
     {
-        GD.Print("Game Manager: Drop Collected: " + itemID);
         DungeonRun.AddItem(itemID, 1);
         DropCollected?.Invoke();
     }
@@ -89,25 +109,27 @@ public partial class GameManager : Node
     {
         bool canCraft = true;
 
-        if (!CraftDatabase.CraftList.TryGetValue(itemID, out CraftInfo info))
+        if (CraftDatabase.CraftList.TryGetValue(itemID, out CraftInfo info))
         {
-            GD.PrintErr("No item with that ID.");
-            return;
-        }
-
-        foreach (var item in info.Materials)
-        {
-            if (PlayerProfile.Inventory.TryGetValue(item.Key, out int playerStoredAmount))
+            foreach (var item in info.Materials)
             {
-                if (playerStoredAmount >= item.Value)
+                if (PlayerProfile.Inventory.TryGetValue(item.Key, out int playerStoredAmount))
                 {
-                    canCraft = canCraft && true;
-                }
-                else
-                {
-                    canCraft = canCraft && false;
+                    if (playerStoredAmount >= item.Value)
+                    {
+                        canCraft = canCraft && true;
+                    }
+                    else
+                    {
+                        canCraft = false;
+                    }
                 }
             }
+        }
+        else
+        {
+            GD.PrintErr("GameManager: No item with that ID.");
+            return;
         }
 
         if (canCraft)
@@ -121,5 +143,43 @@ public partial class GameManager : Node
             GD.Print("Successfully Bought: " + itemID);
             GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
         }
+    }
+
+    public void OnShop(string itemID)
+    {
+        if (PotionDatabase.PotionList.TryGetValue(itemID, out PotionInfo info))
+        {
+            if (PlayerProfile.BasicCoin >= info.Cost)
+            {
+                PlayerProfile.BasicCoin -= info.Cost;
+                PlayerProfile.AddItem(itemID, 1);
+                StashUpdated?.Invoke();
+                PlayerGoldUpdated?.Invoke();
+                GD.Print("Successfully Bought: " + itemID);
+                GD.Print("Game Manager: Inventory: " + string.Join(", ", PlayerProfile.Inventory));
+            }
+        }
+    }
+
+    private void OnBossDied()
+    {
+        EmitSignal(SignalName.DungeonComplete);
+    }
+
+    public void ResetHealth()
+    {
+        PlayerRuntime.ResetHealth();
+    }
+
+    public void AddExp(int amount)
+    {
+        PlayerProfile.AddExp(amount);
+    }
+
+    public void DungeonAddGold(int amount)
+    {
+        DungeonRun.AddGold(amount); // Unahin ito
+        DungeonRunGoldUpdated?.Invoke(); // Bago mag-update ng UI
+        GD.Print("Game Manager: Dungeon Gold: " + DungeonRun.AcquiredGold);
     }
 }
