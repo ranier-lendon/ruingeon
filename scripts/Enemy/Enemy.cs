@@ -10,6 +10,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     [Export] public float MoveSpeed = 4.0f;
     [Export] public float StopDistance = 1.2f;
     [Export] public float DetectionRange = 20.0f;
+    [Export] public bool StartDormant = false;
 
     [Export] public float GravityScale { get; set; } = 1.0f;
 
@@ -29,14 +30,40 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     [ExportGroup("Visuals")]
     [Export] public string MeshPath = "uid://1fcdgc0qx33c";
 
-    public float Health { get; set; } = 100f;
+    private float _maxHealth = 100f;
+    private float _health = 100f;
+
+    public float MaxHealth
+    {
+        get => _maxHealth;
+        set
+        {
+            _maxHealth = Mathf.Max(1f, value);
+            UpdateHealthBar();
+        }
+    }
+
+    public float Health
+    {
+        get => _health;
+        set
+        {
+            _health = value;
+            if (_health > _maxHealth) _maxHealth = _health;
+            UpdateHealthBar();
+        }
+    }
 
     private Node3D _visuals;
     private CharacterBody3D _player;
     private AnimationPlayer _animationPlayer;
     private CollisionShape3D _collisionShape;
+    private ProgressBar _healthBar;
+    private Sprite3D _healthBarSprite;
+    private SubViewport _healthViewport;
     private string _currentAnimation = "";
     private bool _isAttacking = false;
+    private bool _isAwake = true;
     private float _attackCooldownTimer = 0f;
     private Marker3D _lootSpawnPoint;
     private PackedScene _itemDropScene;
@@ -45,13 +72,21 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     {
         _visuals ??= GetNodeOrNull<Node3D>("Visuals");
         _animationPlayer ??= GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-        _collisionShape ??= GetNodeOrNull<CollisionShape3D>("Collision");
+        _collisionShape ??= GetNodeOrNull<CollisionShape3D>("Collision") ?? GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+        _healthViewport ??= GetNodeOrNull<SubViewport>("HealthViewport");
+        _healthBar ??= GetNodeOrNull<ProgressBar>("HealthViewport/HealthBar");
+        _healthBarSprite ??= GetNodeOrNull<Sprite3D>("HealthBarSprite");
+        if (_healthBarSprite != null && _healthViewport != null)
+        {
+            _healthBarSprite.Texture = _healthViewport.GetTexture();
+        }
     }
 
     public override void _Ready()
     {
         EnsureReferences();
-        _player  = FindPlayer();
+        _isAwake = !StartDormant;
+        _player = FindPlayer();
         _lootSpawnPoint = GetNodeOrNull<Marker3D>("DropSpawn");
         _itemDropScene = GD.Load<PackedScene>("uid://bvn0xp4xap2ae");
 
@@ -65,12 +100,30 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         EnsureAnimationLoop(AttackAnimation, loop: false);
 
         PlayAnimation(IdleAnimation, loop: true);
+        UpdateHealthBar();
+    }
+
+    private void UpdateHealthBar()
+    {
+        if (_healthBar == null) return;
+
+        _healthBar.MaxValue = Mathf.Max(1f, _maxHealth);
+        _healthBar.Value = Mathf.Clamp(_health, 0f, _healthBar.MaxValue);
     }
 
     public override void _PhysicsProcess(double delta)
     {
         float fDelta = (float)delta;
         GravityComponent.ApplyGravity(this, delta);
+
+        // Kapag tulog pa (hindi pa nakakapasok sa room ang player), stay idle
+        if (!_isAwake)
+        {
+            BrakeHorizontal();
+            MoveAndSlide();
+            PlayAnimation(IdleAnimation, 1.0f, loop: true);
+            return;
+        }
 
         if (_attackCooldownTimer > 0f)
             _attackCooldownTimer -= fDelta;
@@ -93,14 +146,47 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         UpdateAnimation();
     }
 
+    public void WakeUp()
+    {
+        if (_isAwake) return;
+        _isAwake = true;
+        GD.Print("Boss woke up!");
+    }
+
     public void MakeElite()
     {
         EnsureReferences();
+        ApplyScaleMultiplier(1.5f);
+        MaxHealth *= 2f;
+        Health = MaxHealth;
+        Damage *= 1.5f;
+        MoveSpeed *= 1.1f;
+        AttackCooldown *= 0.85f;
+    }
 
-        Scale = new Vector3(5f, 5f, 5f);
-        _collisionShape.Scale = new Vector3(5f, 5f, 5f);
+    public void MakeBoss()
+    {
+        EnsureReferences();
+        ApplyScaleMultiplier(2f);
+        MaxHealth *= 5f;
+        Health = MaxHealth;
+        Damage *= 2f;
 
-        // Gawin mo yung stats dapat lumakas
+        StartDormant = true;
+        _isAwake = false;
+    }
+
+    private void ApplyScaleMultiplier(float multiplier)
+    {
+        if (_visuals != null)
+        {
+            _visuals.Scale = Vector3.One * multiplier;
+        }
+
+        if (_collisionShape != null)
+        {
+            _collisionShape.Scale = Vector3.One * multiplier;
+        }
     }
 
     public void AddModel(string uid)
@@ -145,6 +231,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 
     public void Die()
     {
+        GameManager.Instance.AddExp(5);
         DropLoot();
         EmitSignal(SignalName.Died);
         QueueFree();
@@ -174,7 +261,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
             float roll = GD.Randf();
             int amount = GD.RandRange(drop.MinAmount, drop.MaxAmount);
 
-            for (int i=0; i<amount; i++)
+            for (int i = 0; i < amount; i++)
             {
                 if (roll <= drop.DropChance)
                 {
@@ -240,12 +327,12 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 
         Vector3 toPlayer = _player.GlobalPosition - GlobalPosition;
         toPlayer.Y = 0f;
-        toPlayer   = toPlayer.Normalized();
+        toPlayer = toPlayer.Normalized();
 
         Vector3 velocity = Velocity;
         velocity.X = Mathf.MoveToward(velocity.X, toPlayer.X * MoveSpeed, MoveSpeed * 10f * delta);
         velocity.Z = Mathf.MoveToward(velocity.Z, toPlayer.Z * MoveSpeed, MoveSpeed * 10f * delta);
-        Velocity   = velocity;
+        Velocity = velocity;
 
         FacePlayer();
     }
@@ -253,8 +340,8 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     private void BrakeHorizontal()
     {
         Vector3 vel = Velocity;
-        vel.X  = 0f;
-        vel.Z  = 0f;
+        vel.X = 0f;
+        vel.Z = 0f;
         Velocity = vel;
     }
 
