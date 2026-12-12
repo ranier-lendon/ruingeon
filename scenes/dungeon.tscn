@@ -2,9 +2,18 @@
 
 [ext_resource type="Script" uid="uid://s7i2iukejihr" path="res://scripts/Dungeon/MapBuilder.cs" id="1_ubp1v"]
 [ext_resource type="PackedScene" uid="uid://ch70rvnlyqfl4" path="res://scenes/UI/inventory.tscn" id="2_c4wp1"]
+[ext_resource type="PackedScene" uid="uid://k4ndjedp31rp" path="res://game_over_ui.tscn" id="3_fpimf"]
+[ext_resource type="PackedScene" uid="uid://bvv8vcm43j451" path="res://player_stats_ui.tscn" id="4_0wj4k"]
 
 [node name="MapBuilder" type="Node3D" unique_id=469557585]
 script = ExtResource("1_ubp1v")
 
 [node name="Inventory" parent="." unique_id=1990577417 instance=ExtResource("2_c4wp1")]
 visible = false
+
+[node name="GameOverUI" parent="." unique_id=355387498 instance=ExtResource("3_fpimf")]
+visible = false
+z_index = 10
+
+[node name="PlayerStatsUI" parent="." unique_id=1127169279 instance=ExtResource("4_0wj4k")]
+z_index = -1
