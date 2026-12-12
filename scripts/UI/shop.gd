@@ -31,7 +31,7 @@ func _ready() -> void:
 	set_filter("All")
 
 func _on_potion_pressed(potion_name: String) -> void:
-	item_selected.emit(potion_name)
+	GameManager.emit_signal("Shop", potion_name)
 
 func set_filter(filter_name: String) -> void:
 	for btn in filter_buttons:
