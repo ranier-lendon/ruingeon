@@ -7,6 +7,8 @@ public class PlayerProfile : ISaveable
 {
     public string ID => "player_profile";
     
+    public event Action<int> ExperienceChanged;
+
     public string Name { get; set; }
     public int Level { get; set; }
     public int Experience { get; set; }
@@ -47,17 +49,22 @@ public class PlayerProfile : ISaveable
         Experience = data["experience"].GetInt32();
         BasicCoin = data["basic_coin"].GetInt32();
         Inventory = JsonSerializer.Deserialize<Dictionary<string, int>>(data["inventory"].GetRawText());
+        ExperienceChanged?.Invoke(Experience);
     }
 
     public void AddExp(int amount)
     {
         Experience += amount;
+        Level = (Experience / 100) + 1;
+
+        ExperienceChanged?.Invoke(Experience);
     }
 
     public void AddLoot(DungeonRewards loots)
     {
         BasicCoin += loots.Gold;
         Experience += loots.BonusExp;
+        ExperienceChanged?.Invoke(Experience);
 
         if (loots.Items == null)
             return;
