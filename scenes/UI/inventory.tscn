@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://can5papf237dr" path="res://scripts/UI/inventory.gd" id="1_5nor7"]
 [ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="1_k43gh"]
+[ext_resource type="PackedScene" uid="uid://2u27uc4j3uji" path="res://scenes/UI/coin.tscn" id="3_5bw7c"]
 [ext_resource type="PackedScene" uid="uid://nbx1m6xue7x5" path="res://assets/Models/Player_NPC/Universal Base Characters[Standard]/Universal Base Characters[Standard]/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf" id="3_lvvmf"]
-[ext_resource type="Texture2D" uid="uid://qsiuyus438s0" path="res://assets/coin.png" id="4_4fywr"]
+[ext_resource type="Script" uid="uid://cro5bblb10or" path="res://scripts/UI/LoadoutSync.cs" id="4_5bw7c"]
 [ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="4_krngk"]
 [ext_resource type="Script" uid="uid://b1cg0fsngtuk5" path="res://scripts/UI/inventory_character.gd" id="4_qjyq4"]
 [ext_resource type="StyleBox" uid="uid://dn657kfwy5q2q" path="res://resources/InventorySlot.tres" id="5_kpdmy"]
 [ext_resource type="Texture2D" uid="uid://dxqnh452wwrcf" path="res://assets/UI/icons/weapon_primary.svg" id="6_weap1"]
 [ext_resource type="Texture2D" uid="uid://dsbnis3afpfvo" path="res://assets/UI/icons/potion_slot.svg" id="8_pot"]
+[ext_resource type="Script" uid="uid://cet1hr1x1ypxl" path="res://scripts/DragAndDrop.cs" id="10_e34f0"]
 [ext_resource type="Script" uid="uid://dau21mwetrknn" path="res://scripts/InventoryLoader.cs" id="10_l4saf"]
 [ext_resource type="PackedScene" uid="uid://utq6hs65sfd1" path="res://scenes/UI/item_slot.tscn" id="10_vftb6"]
 
@@ -36,13 +38,6 @@ shadow_color = Color(0, 0, 0, 0.8)
 shadow_offset = Vector2(1, 2)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vbe0l"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_egg3t"]
-font = ExtResource("1_k43gh")
-font_size = 20
-font_color = Color(0.95, 0.75, 0.3, 1)
-shadow_size = 2
-shadow_color = Color(0, 0, 0, 0.75)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wcln"]
 bg_color = Color(0.121569, 0.137255, 0.176471, 0.8)
@@ -103,6 +98,12 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_k43gh"]
+font = ExtResource("1_k43gh")
+font_size = 12
+outline_size = 3
+outline_color = Color(0, 0, 0, 0.95)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x6uve"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_subtle"]
@@ -116,12 +117,6 @@ font_size = 13
 font_color = Color(0.960784, 0.878431, 0.717647, 0.85)
 shadow_size = 2
 shadow_color = Color(0, 0, 0, 0.8)
-
-[sub_resource type="LabelSettings" id="LabelSettings_krngk"]
-font = ExtResource("1_k43gh")
-font_size = 12
-outline_size = 3
-outline_color = Color(0, 0, 0, 0.95)
 
 [node name="Inventory" type="Control" unique_id=1990577417]
 layout_mode = 3
@@ -181,20 +176,9 @@ size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CostContainer" unique_id=388233447]
-custom_minimum_size = Vector2(20, 20)
-custom_maximum_size = Vector2(70, 70)
+[node name="Coin" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CostContainer" unique_id=425494811 instance=ExtResource("3_5bw7c")]
 layout_mode = 2
-size_flags_vertical = 4
-texture = ExtResource("4_4fywr")
-expand_mode = 2
-
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CostContainer" unique_id=872866493]
-layout_mode = 2
-text = "100"
-label_settings = SubResource("LabelSettings_egg3t")
-horizontal_alignment = 1
-vertical_alignment = 1
+Source = 1
 
 [node name="CloseButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1675403962]
 custom_minimum_size = Vector2(28, 28)
@@ -218,9 +202,15 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 18
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=218848807]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=218848807 node_paths=PackedStringArray("_primaryWeaponSlot", "_secondaryWeaponSlot", "_potionSlot1", "_potionSlot2", "_potionSlot3")]
 layout_mode = 2
 size_flags_horizontal = 3
+script = ExtResource("4_5bw7c")
+_primaryWeaponSlot = NodePath("PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel/TextureRect")
+_secondaryWeaponSlot = NodePath("PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel/TextureRect")
+_potionSlot1 = NodePath("QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel/TextureRect")
+_potionSlot2 = NodePath("QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel/TextureRect")
+_potionSlot3 = NodePath("QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel/TextureRect")
 
 [node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=25878356]
 layout_mode = 2
@@ -247,6 +237,7 @@ size_flags_horizontal = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer" unique_id=39212053]
+own_world_3d = true
 handle_input_locally = false
 msaa_3d = 2
 size = Vector2i(246, 364)
@@ -263,64 +254,129 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -379.98593)
 script = ExtResource("4_qjyq4")
 
 [node name="GeneralSkeleton" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody/Armature" parent_id_path=PackedInt32Array(2125917228, 1644860253) index="0" unique_id=1453142479]
+bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/position = Vector3(0.0055048675, 0.9081753, -0.089551486)
 bones/1/rotation = Quaternion(-0.04628033, -0.11588846, -0.005405691, 0.9921687)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
 bones/3/rotation = Quaternion(0.09260246, 0.000112654714, 0.00025388045, 0.99570316)
+bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/rotation = Quaternion(0.092602395, 0.00032065847, 0.00024720546, 0.9957031)
+bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/rotation = Quaternion(-0.09260248, -0.00021697924, -0.0002602538, 0.9957031)
+bones/5/skin_scale = Vector3(1, 1, 1)
 bones/6/rotation = Quaternion(0.07725409, 0.0957206, 0.007964551, 0.99237394)
+bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/rotation = Quaternion(0.48748106, 0.52661544, 0.52638143, -0.4560275)
+bones/7/skin_scale = Vector3(1, 1, 1)
 bones/8/rotation = Quaternion(-0.06222128, 0.8176802, -0.5722163, 0.00980104)
+bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(0.18998532, -0.651041, 0.18306458, 0.7117153)
+bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
+bones/10/skin_scale = Vector3(1, 1, 1)
 bones/11/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
+bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
+bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/rotation = Quaternion(0.62334144, -2.2351742e-07, -4.4703484e-06, 0.78194976)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
 bones/15/rotation = Quaternion(0.6288943, -0.0297349, -4.470348e-06, 0.7769219)
+bones/15/skin_scale = Vector3(1, 1, 1)
 bones/16/rotation = Quaternion(0.6227327, -0.02755458, -4.410744e-06, 0.7819494)
+bones/16/skin_scale = Vector3(1, 1, 1)
 bones/17/rotation = Quaternion(0.6226684, -0.028961532, -4.4703493e-06, 0.78194976)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
 bones/19/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
+bones/19/skin_scale = Vector3(1, 1, 1)
 bones/20/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
+bones/20/skin_scale = Vector3(1, 1, 1)
 bones/21/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
 bones/23/rotation = Quaternion(0.6291978, -0.022414071, -4.202128e-06, 0.77692205)
+bones/23/skin_scale = Vector3(1, 1, 1)
 bones/24/rotation = Quaternion(0.6229472, -0.022176376, -4.321337e-06, 0.78194946)
+bones/24/skin_scale = Vector3(1, 1, 1)
 bones/25/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.7819497)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
 bones/27/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
+bones/27/skin_scale = Vector3(1, 1, 1)
 bones/28/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
+bones/28/skin_scale = Vector3(1, 1, 1)
 bones/29/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
+bones/29/skin_scale = Vector3(1, 1, 1)
 bones/30/scale = Vector3(1.0001454, 1.0004877, 1.0005833)
+bones/30/skin_scale = Vector3(1, 1, 1)
 bones/31/rotation = Quaternion(0.53972095, -0.47448963, -0.47470158, -0.5081529)
+bones/31/skin_scale = Vector3(1, 1, 1)
 bones/32/rotation = Quaternion(0.089077465, 0.82466066, -0.5584877, -0.009565941)
+bones/32/skin_scale = Vector3(1, 1, 1)
 bones/33/rotation = Quaternion(0.29214105, 0.54285806, -0.20492761, 0.760239)
+bones/33/skin_scale = Vector3(1, 1, 1)
 bones/34/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
+bones/34/skin_scale = Vector3(1, 1, 1)
 bones/35/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
+bones/35/skin_scale = Vector3(1, 1, 1)
 bones/36/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
+bones/36/skin_scale = Vector3(1, 1, 1)
 bones/37/rotation = Quaternion(0.62334156, 1.00582824e-07, 4.2319293e-06, 0.78194964)
+bones/37/skin_scale = Vector3(1, 1, 1)
 bones/38/rotation = Quaternion(4.7730278e-09, 1, 4.2840835e-08, -5.809124e-08)
+bones/38/skin_scale = Vector3(1, 1, 1)
 bones/39/rotation = Quaternion(0.6288947, 0.029734796, 4.351139e-06, 0.77692175)
+bones/39/skin_scale = Vector3(1, 1, 1)
 bones/40/rotation = Quaternion(0.62273216, 0.027554482, 4.5001507e-06, 0.78194976)
+bones/40/skin_scale = Vector3(1, 1, 1)
 bones/41/rotation = Quaternion(0.62266874, 0.028961398, 4.3213377e-06, 0.78194946)
+bones/41/skin_scale = Vector3(1, 1, 1)
 bones/42/rotation = Quaternion(-0.02323703, 0.99973005, 1.1175873e-08, -1.4707622e-07)
+bones/42/skin_scale = Vector3(1, 1, 1)
 bones/43/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
+bones/43/skin_scale = Vector3(1, 1, 1)
 bones/44/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
+bones/44/skin_scale = Vector3(1, 1, 1)
 bones/45/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
+bones/45/skin_scale = Vector3(1, 1, 1)
 bones/46/rotation = Quaternion(-0.033750083, 0.99943036, 4.842878e-08, -5.5530116e-08)
+bones/46/skin_scale = Vector3(1, 1, 1)
 bones/47/rotation = Quaternion(0.6291981, 0.022413792, 4.11272e-06, 0.7769218)
+bones/47/skin_scale = Vector3(1, 1, 1)
 bones/48/rotation = Quaternion(0.62294656, 0.022176204, 4.470349e-06, 0.7819501)
+bones/48/skin_scale = Vector3(1, 1, 1)
 bones/49/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
+bones/49/skin_scale = Vector3(1, 1, 1)
 bones/50/rotation = Quaternion(-0.018857837, 0.9998222, -1.6763805e-08, -2.3638128e-07)
+bones/50/skin_scale = Vector3(1, 1, 1)
 bones/51/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
+bones/51/skin_scale = Vector3(1, 1, 1)
 bones/52/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
+bones/52/skin_scale = Vector3(1, 1, 1)
 bones/53/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
+bones/53/skin_scale = Vector3(1, 1, 1)
 bones/54/scale = Vector3(1.0001454, 1.0004876, 1.0005835)
+bones/54/skin_scale = Vector3(1, 1, 1)
 bones/55/rotation = Quaternion(-0.00077796273, 0.12214074, 0.98626107, -0.11122178)
+bones/55/skin_scale = Vector3(1, 1, 1)
 bones/56/rotation = Quaternion(0.016344335, 0.98224515, -0.14901444, 0.11279213)
+bones/56/skin_scale = Vector3(1, 1, 1)
 bones/57/rotation = Quaternion(-0.09455208, 0.7292354, -0.67767, 0.006254539)
+bones/57/skin_scale = Vector3(1, 1, 1)
 bones/58/rotation = Quaternion(4.664862e-08, 1, 5.9604645e-08, 2.7766912e-08)
+bones/58/skin_scale = Vector3(1, 1, 1)
+bones/59/skin_scale = Vector3(1, 1, 1)
 bones/60/rotation = Quaternion(0.0008066073, -0.110076316, 0.9872104, 0.11531823)
+bones/60/skin_scale = Vector3(1, 1, 1)
 bones/61/rotation = Quaternion(-0.028729852, 0.92896134, -0.08071508, -0.36012587)
+bones/61/skin_scale = Vector3(1, 1, 1)
 bones/62/rotation = Quaternion(0.17156829, 0.646951, -0.74297434, -0.0027946231)
+bones/62/skin_scale = Vector3(1, 1, 1)
 bones/63/rotation = Quaternion(-6.703263e-08, 1, 8.940697e-08, 2.1454163e-09)
+bones/63/skin_scale = Vector3(1, 1, 1)
+bones/64/skin_scale = Vector3(1, 1, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/InventoryCharacter/SubViewportContainer/SubViewport/Superhero_Male_FullBody" unique_id=1854311763]
 libraries/UAL1_Standard = ExtResource("4_krngk")
@@ -359,11 +415,37 @@ texture = ExtResource("6_weap1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel" unique_id=1187165064]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel" unique_id=794258884 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("10_e34f0")
+_qtyLabel = NodePath("../MarginContainer/Label")
+_itemSlotType = 0
+
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel/TextureRect" unique_id=1312559654]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel" unique_id=221544216]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot/InnerPanel/MarginContainer" unique_id=2113458174]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "0"
+label_settings = SubResource("LabelSettings_k43gh")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer" unique_id=1230162897]
 layout_mode = 2
@@ -388,11 +470,37 @@ texture = ExtResource("6_weap1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel" unique_id=1313969958]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel" unique_id=462353387 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("10_e34f0")
+_qtyLabel = NodePath("../MarginContainer/Label")
+_itemSlotType = 0
+
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel/TextureRect" unique_id=483557256]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel" unique_id=1318831672]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/PanelContainer/MarginContainer/MarginContainer/HBoxContainer/WeaponSlot2/InnerPanel/MarginContainer" unique_id=1031939557]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "0"
+label_settings = SubResource("LabelSettings_k43gh")
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="QuickslotsContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1102892501]
 layout_mode = 2
@@ -445,24 +553,34 @@ texture = ExtResource("8_pot")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel" unique_id=843152409]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel" unique_id=1224428939 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("10_e34f0")
+_qtyLabel = NodePath("../MarginContainer/Label")
+_itemSlotType = 1
 
-[node name="CountMargin" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot" unique_id=821362805]
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel/TextureRect" unique_id=547713928]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel" unique_id=2009337469]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
 
-[node name="Count" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/CountMargin" unique_id=130740400]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox1/PotionSlot/InnerPanel/MarginContainer" unique_id=333956235]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_krngk")
+label_settings = SubResource("LabelSettings_k43gh")
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -488,24 +606,34 @@ texture = ExtResource("8_pot")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel" unique_id=1169883308]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel" unique_id=1314960567 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("10_e34f0")
+_qtyLabel = NodePath("../MarginContainer/Label")
+_itemSlotType = 1
 
-[node name="CountMargin" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2" unique_id=625170594]
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel/TextureRect" unique_id=592235519]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel" unique_id=175851921]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
 
-[node name="Count" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/CountMargin" unique_id=1343423168]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox2/PotionSlot2/InnerPanel/MarginContainer" unique_id=1302715586]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_krngk")
+label_settings = SubResource("LabelSettings_k43gh")
 horizontal_alignment = 2
 vertical_alignment = 2
 
@@ -531,24 +659,34 @@ texture = ExtResource("8_pot")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel" unique_id=1323274619]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel" unique_id=384539178 node_paths=PackedStringArray("_qtyLabel")]
 layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("10_e34f0")
+_qtyLabel = NodePath("../MarginContainer/Label")
+_itemSlotType = 1
 
-[node name="CountMargin" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3" unique_id=7994818]
+[node name="Panel" type="Panel" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel/TextureRect" unique_id=1886679521]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 58.0
+offset_bottom = 58.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel" unique_id=2051206690]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 1
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 0
 
-[node name="Count" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/CountMargin" unique_id=1219531554]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/QuickslotsContainer/SlotsRow/PotionVBox3/PotionSlot3/InnerPanel/MarginContainer" unique_id=1442575155]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "0"
-label_settings = SubResource("LabelSettings_krngk")
+label_settings = SubResource("LabelSettings_k43gh")
 horizontal_alignment = 2
 vertical_alignment = 2
 
