@@ -22,11 +22,43 @@ public partial class RoomTrigger : Area3D
     private void OnBodyEntered(Node3D body)
     {
         if (_isActive) return; // already triggered, ignore re-entries
-        _isActive = true;
+        if (!body.IsInGroup("player")) return; // siguruhing player ang pumasok bago i-lock ang trigger
 
-        GD.Print($"{body.Name} entered the room!");
+        _isActive = true;
         DoorControl(DoorState.Close);
-        StartWave();
+
+        // Kung Boss room ito, gisingin lang ang naka-spawn nang boss
+        if (SpawnManager.WaveType == WaveType.Boss)
+        {
+            StartBossFight();
+        }
+        else
+        {
+            StartWave();
+        }
+    }
+
+    private void StartBossFight()
+    {
+        Enemy boss = SpawnManager.ActivateBoss();
+        if (boss != null)
+        {
+            _aliveEnemies = 1;
+            boss.Died += OnBossDied;
+        }
+        else
+        {
+            GD.PrintErr("RoomTrigger: Walang nahanap na active boss sa SpawnManager!");
+            DoorControl(DoorState.Open);
+        }
+    }
+
+    private void OnBossDied()
+    {
+        _aliveEnemies = 0;
+        GD.Print("Boss defeated! Opening door.");
+        DoorControl(DoorState.Open);
+        GameManager.Instance.EmitSignal(GameManager.SignalName.DungeonComplete);
     }
 
     private void DoorControl(DoorState state)
