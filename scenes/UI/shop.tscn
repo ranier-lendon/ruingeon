@@ -379,12 +379,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="HealthVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=642692686 groups=["Health"]]
+[node name="Minor Health Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=642692686 groups=["Health"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial" unique_id=1987100888]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion" unique_id=1987100888]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -396,27 +396,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer" unique_id=1065903077]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer" unique_id=1065903077]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=1843489412]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer" unique_id=1843489412]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1945570961]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1945570961]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1206421606]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1206421606]
 layout_mode = 2
 texture = ExtResource("3_kme1j")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=148134949]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=148134949]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -425,24 +425,24 @@ text = "Health Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=294885963]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer" unique_id=294885963]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=713681485]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer" unique_id=713681485]
 layout_mode = 2
-text = "HP: +10"
+text = "HP: +25"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer" unique_id=749686829]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer" unique_id=749686829]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/CostContainer" unique_id=2026550188]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=2026550188]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -450,19 +450,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1736884249]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1736884249]
 layout_mode = 2
-text = "100"
+text = "15"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpeedVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=351370834 groups=["Speed"]]
+[node name="Minor Speed Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=351370834 groups=["Speed"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial" unique_id=421159246]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion" unique_id=421159246]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -474,27 +474,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer" unique_id=461119339]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer" unique_id=461119339]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1440683625]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer" unique_id=1440683625]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1091797714]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1091797714]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=55956927]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=55956927]
 layout_mode = 2
 texture = ExtResource("5_6570y")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=228552417]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=228552417]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -503,24 +503,24 @@ text = "Speed Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=133352532]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer" unique_id=133352532]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1591993141]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer" unique_id=1591993141]
 layout_mode = 2
-text = "SPD: +10"
+text = "SPD: +2"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer" unique_id=1054305354]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer" unique_id=1054305354]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/CostContainer" unique_id=124438832]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=124438832]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -528,19 +528,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1688372282]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1688372282]
 layout_mode = 2
-text = "100"
+text = "20"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DefenseVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=567771068 groups=["Defense"]]
+[node name="Minor Defense Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=567771068 groups=["Defense"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial" unique_id=1839835028]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion" unique_id=1839835028]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -552,27 +552,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer" unique_id=1184483668]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer" unique_id=1184483668]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1523529239]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer" unique_id=1523529239]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1447689711]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1447689711]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2060840762]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2060840762]
 layout_mode = 2
 texture = ExtResource("6_35m4p")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=793160534]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=793160534]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -581,24 +581,24 @@ text = "Defense Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1076741069]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer" unique_id=1076741069]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=1713996952]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer" unique_id=1713996952]
 layout_mode = 2
 text = "DEF: +10"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer" unique_id=977188359]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer" unique_id=977188359]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1268896827]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1268896827]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -606,19 +606,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1123856901]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1123856901]
 layout_mode = 2
-text = "100"
+text = "20"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DamageVial" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=519760704 groups=["Damage"]]
+[node name="Minor Damage Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=519760704 groups=["Damage"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial" unique_id=8282607]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion" unique_id=8282607]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -630,27 +630,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer" unique_id=1771219911]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer" unique_id=1771219911]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1279554190]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer" unique_id=1279554190]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=2099399347]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=2099399347]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1578214857]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1578214857]
 layout_mode = 2
 texture = ExtResource("7_eybr2")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/HBoxContainer" unique_id=960450402]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=960450402]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -659,24 +659,24 @@ text = "Damage Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1119182874]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer" unique_id=1119182874]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=650925006]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer" unique_id=650925006]
 layout_mode = 2
-text = "ATK: +10"
+text = "ATK: +8"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer" unique_id=1724998349]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer" unique_id=1724998349]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/CostContainer" unique_id=1646805217]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1646805217]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -684,19 +684,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageVial/MarginContainer/HBoxContainer/CostContainer" unique_id=958064685]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Minor Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=958064685]
 layout_mode = 2
-text = "100"
+text = "25"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HealthPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1428112211 groups=["Health"]]
+[node name="Greater Health Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1428112211 groups=["Health"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion" unique_id=1167114068]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion" unique_id=1167114068]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -708,27 +708,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer" unique_id=1900002039]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer" unique_id=1900002039]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=1590177613]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer" unique_id=1590177613]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=380872988]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=380872988]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1274800663]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1274800663]
 layout_mode = 2
 texture = ExtResource("8_jltju")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=381477861]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=381477861]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -737,24 +737,24 @@ text = "Health Potion"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=510288170]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer" unique_id=510288170]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=1564619672]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer" unique_id=1564619672]
 layout_mode = 2
-text = "HP: +10"
+text = "HP: +50"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer" unique_id=2061883907]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer" unique_id=2061883907]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1521549692]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1521549692]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -762,19 +762,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602630248]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602630248]
 layout_mode = 2
-text = "100"
+text = "35"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpeedPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=835796374 groups=["Speed"]]
+[node name="Greater Speed Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=835796374 groups=["Speed"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion" unique_id=131890322]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion" unique_id=131890322]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -786,27 +786,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer" unique_id=1917424963]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer" unique_id=1917424963]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=840954386]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer" unique_id=840954386]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=153701270]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=153701270]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2117051897]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=2117051897]
 layout_mode = 2
 texture = ExtResource("9_dlaes")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1025395596]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1025395596]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -815,24 +815,24 @@ text = "Speed Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=1318798433]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer" unique_id=1318798433]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=90201835]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer" unique_id=90201835]
 layout_mode = 2
-text = "SPD: +10"
+text = "SPD: +4"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer" unique_id=1137941011]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer" unique_id=1137941011]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=2029137896]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=2029137896]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -840,19 +840,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602932368]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1602932368]
 layout_mode = 2
-text = "100"
+text = "45"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DefensePotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1817352074 groups=["Defense"]]
+[node name="Greater Defense Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1817352074 groups=["Defense"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion" unique_id=41037635]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion" unique_id=41037635]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -864,27 +864,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer" unique_id=852177795]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer" unique_id=852177795]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=2003991974]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer" unique_id=2003991974]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=739107645]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=739107645]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=124349430]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=124349430]
 layout_mode = 2
 texture = ExtResource("10_88a86")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=17325227]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=17325227]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -893,24 +893,24 @@ text = "Defense Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=1166284962]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer" unique_id=1166284962]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=1111520424]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer" unique_id=1111520424]
 layout_mode = 2
-text = "DEF: +10"
+text = "DEF: +25"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer" unique_id=608170577]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer" unique_id=608170577]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1487443876]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1487443876]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -918,19 +918,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefensePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1876986954]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1876986954]
 layout_mode = 2
-text = "100"
+text = "45"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DamagePotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1800194939 groups=["Damage"]]
+[node name="Greater Damage Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1800194939 groups=["Damage"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion" unique_id=756022087]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion" unique_id=756022087]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -942,27 +942,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer" unique_id=2055842450]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer" unique_id=2055842450]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=1502318202]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer" unique_id=1502318202]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1258171948]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1258171948]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=205370917]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=205370917]
 layout_mode = 2
 texture = ExtResource("11_ykm3o")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1936012182]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1936012182]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -971,24 +971,24 @@ text = "Damage Vial"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=74695370]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer" unique_id=74695370]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=856994135]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer" unique_id=856994135]
 layout_mode = 2
-text = "ATK: +10"
+text = "ATK: +16"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer" unique_id=1864137255]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer" unique_id=1864137255]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1106050234]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1106050234]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -996,19 +996,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamagePotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1674529657]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Greater Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1674529657]
 layout_mode = 2
-text = "100"
+text = "55"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HealthGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=49504062 groups=["Health"]]
+[node name="Grand Health Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=49504062 groups=["Health"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion" unique_id=1425916844]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion" unique_id=1425916844]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1020,27 +1020,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer" unique_id=1421836737]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer" unique_id=1421836737]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=1304191856]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer" unique_id=1304191856]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1727419948]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1727419948]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1185587401]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1185587401]
 layout_mode = 2
 texture = ExtResource("12_28t5h")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1833508344]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1833508344]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1049,24 +1049,24 @@ text = "Health Grand Potion"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=1402617485]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer" unique_id=1402617485]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=411846791]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer" unique_id=411846791]
 layout_mode = 2
-text = "HP: +10"
+text = "HP: +100"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer" unique_id=2072954681]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer" unique_id=2072954681]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1711491510]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1711491510]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1074,19 +1074,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HealthGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=128010716]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Health Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=128010716]
 layout_mode = 2
-text = "100"
+text = "70"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpeedGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1972707720 groups=["Speed"]]
+[node name="Grand Speed Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1972707720 groups=["Speed"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion" unique_id=314238417]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion" unique_id=314238417]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1098,27 +1098,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer" unique_id=576066130]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer" unique_id=576066130]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=1436504554]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer" unique_id=1436504554]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=721882739]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=721882739]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=437735111]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=437735111]
 layout_mode = 2
 texture = ExtResource("13_kme1j")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1411623448]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1411623448]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1127,24 +1127,24 @@ text = "Speed Grand Potion"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=1211940626]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer" unique_id=1211940626]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=2093307666]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer" unique_id=2093307666]
 layout_mode = 2
-text = "SPD: +10"
+text = "SPD: +6"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer" unique_id=362066817]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer" unique_id=362066817]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=214378452]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=214378452]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1152,19 +1152,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/SpeedGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=511200379]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Speed Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=511200379]
 layout_mode = 2
-text = "100"
+text = "85"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DefenseGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1680393369 groups=["Defense"]]
+[node name="Grand Defense Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=1680393369 groups=["Defense"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion" unique_id=1960788373]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion" unique_id=1960788373]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1176,27 +1176,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer" unique_id=698231606]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer" unique_id=698231606]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=1021473201]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer" unique_id=1021473201]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1106034905]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1106034905]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1251571408]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1251571408]
 layout_mode = 2
 texture = ExtResource("14_1qofo")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1194442812]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1194442812]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1205,24 +1205,24 @@ text = "Defense Grand Potion"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=1499447319]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer" unique_id=1499447319]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=154330413]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer" unique_id=154330413]
 layout_mode = 2
-text = "DEF: +10"
+text = "DEF: +50"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer" unique_id=256673061]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer" unique_id=256673061]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=1827486476]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=1827486476]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1230,19 +1230,19 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DefenseGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=337714582]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Defense Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=337714582]
 layout_mode = 2
-text = "100"
+text = "85"
 label_settings = SubResource("LabelSettings_b047t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DamageGrandPotion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2105767008 groups=["Damage"]]
+[node name="Grand Damage Potion" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=2105767008 groups=["Damage"]]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 focus_mode = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion" unique_id=835953943]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion" unique_id=835953943]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1254,27 +1254,27 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer" unique_id=1652435046]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer" unique_id=1652435046]
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=2086622010]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer" unique_id=2086622010]
 layout_mode = 2
 theme_override_constants/separation = 19
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1794362364]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=1794362364]
 clip_children = 1
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qyjd6")
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1099619482]
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer/HBoxContainer/PanelContainer" unique_id=1099619482]
 layout_mode = 2
 texture = ExtResource("15_ishye")
 expand_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=297446671]
+[node name="Name" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer/HBoxContainer" unique_id=297446671]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -1283,24 +1283,24 @@ text = "Damage Grand Potion"
 label_settings = SubResource("LabelSettings_wh6lr")
 autowrap_mode = 2
 
-[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=893863745]
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer" unique_id=893863745]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_dc83e")
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=1388332443]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer" unique_id=1388332443]
 layout_mode = 2
-text = "ATK: +10"
+text = "ATK: +28"
 label_settings = SubResource("LabelSettings_ykm3o")
 
-[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer" unique_id=649268845]
+[node name="CostContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer" unique_id=649268845]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = -1
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=777436860]
+[node name="CoinIcon" type="TextureRect" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=777436860]
 custom_minimum_size = Vector2(30, 30)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -1308,7 +1308,7 @@ size_flags_vertical = 4
 texture = ExtResource("4_3gj0a")
 expand_mode = 2
 
-[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/DamageGrandPotion/MarginContainer/HBoxContainer/CostContainer" unique_id=165253223]
+[node name="Cost" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/Grand Damage Potion/MarginContainer/HBoxContainer/CostContainer" unique_id=165253223]
 layout_mode = 2
 text = "100"
 label_settings = SubResource("LabelSettings_b047t")
