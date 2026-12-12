@@ -2,196 +2,208 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using WeaponData;
+using PotionData;
 using GameGlobals;
 
 public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, IStats
 {
-    [Signal] public delegate void DiedEventHandler();
-    [Signal] public delegate void PlayerAttackEventHandler();
-    [Signal] public delegate void PlayerRangeAttackEventHandler(float chargeTimer);
-
     // IGravity implementation
     [Export] public float GravityScale { get; set; } = 1.0f;
 
-    // Stats
-    [Export] public float Health { get; private set; } = 100f;
-    [Export] public float MaxHealth { get; private set; } = 100f;
+    // Movement & Dash Exports
+    [Export] public float MoveSpeed { get; private set; } = 10f;
+    [Export] public float RotateSensitivity = 0.005f;
+    [Export] public float DashDistance = 8.0f;
+    [Export] public float DashDuration = 0.5f;
+    [Export] public float DashCooldown = 2.0f;
+    [Export] public float DashAnimationSpeed = 1.5f;
+
+    // Base Player Stats
     [Export] public float Damage { get; private set; } = 10f;
     [Export] public float CritChance { get; private set; } = 1f;
     [Export] public float CritDamage { get; private set; } = 2f;
     [Export] public float ArmorPenetration { get; private set; } = 0f;
     [Export] public float AttackSpeed { get; private set; } = 1f;
     [Export] public float Armor { get; private set; } = 0f;
-    [Export] public float MoveSpeed { get; private set; } = 10f;
     [Export] public float Luck { get; private set; } = 0f;
 
-    [Export] public float RotateSensitivity = 0.005f;
-
-    [Export] public float DashDistance = 8.0f;
-    [Export] public float DashDuration = 0.5f;
-    [Export] public float DashCooldown = 2.0f;
+    // Animations
     [Export] public string DashAnimation = "UAL1_Standard/Roll";
-    [Export] public string IdleAnimation = "UAL1_Idle";
-    [Export] public float DashAnimationSpeed = 1.5f;
+    [Export] public string IdleAnimation = "UAL1_Standard/Idle";
+    [Export] public string RunAnimation = "UAL1_Standard/Sprint";
+    [Export] public string AttackAnimation = "UAL1_Standard/Sword_Attack";
+    [Export] public string BowHoldAnimation = "BowHold";
+    [Export] public string BowReleaseAnimation = "BowRelease";
+    [Export] public string BowLoadAnimation = "BowLoad";
+    [Export] public string ConsumePotionAnimation = "UAL2_Standard/Consume";
+    [Export] public string BlockAnimation = "UAL2_Standard/Shield_OneShot";
+    [Export] public string DeathAnimation = "UAL1_Standard/Death01";
 
-    // Inventory UI
+    // UI & Combat
     [Export] public Control InventoryUI = null;
+    [Export] public Area3D MeleeHurtBox { get; private set; }
 
-    private Node3D _visuals;
+    // IStats Health bridged directly to PlayerRuntime
+    public float Health => _runtime?.CurrentHealth ?? 0f;
+    public float MaxHealth => _runtime?.MaxHealth ?? 100f;
+
+    public bool IsDashing => _isDashing;
     public Vector3 FacingDirection => _visuals != null ? _visuals.GlobalTransform.Basis.Z : GlobalTransform.Basis.Z;
-    private Camera3D _camera;
-    private bool _isRotating = false;
 
-    // Dash state
+    private PlayerRuntime _runtime;
+    private Node3D _visuals;
+    private Node3D _primaryAttachment;
+    private Node3D _secondaryAttachment;
+    private Node _meleeSocket;
+    private Node _rangeSocket;
+    private Camera3D _camera;
+    private AnimationPlayer _animationPlayer;
+    private Weapon _currentWeapon;
+    private readonly Dictionary<Node, string> _loadedWeaponModels = new();
+
+    // State flags
+    private bool _isRotating = false;
     private bool _isDashing = false;
+    private bool _isAttacking = false;
+    private bool _isChargingRange = false;
+    private bool _isBlocking = false;
+
     private float _dashTimer = 0f;
     private float _dashCooldownTimer = 0f;
+    private float _chargeTimer = 0f;
     private Vector3 _dashDirection = Vector3.Zero;
 
-    private bool _isHeld = false;
-    private float _chargeTimer = 0f;
-    private Weapon _weapon;
-
-    private AnimationPlayer _animationPlayer;
+    // Potion effects
+    private float _healthRegenRemaining = 0f;
+    private float _healthRegenRate = 5f;
+    private const float PotionBuffDuration = 10f;
+    private float _speedBuffTimer = 0f;
+    private float _speedBuffAmount = 0f;
+    private float _defenseBuffTimer = 0f;
+    private float _defenseBuffAmount = 0f;
+    private float _damageBuffTimer = 0f;
+    private float _damageBuffAmount = 0f;
 
     public override void _Ready()
     {
         _visuals = GetNode<Node3D>("Visuals");
+        _primaryAttachment = GetNodeOrNull<Node3D>("Visuals/Primary");
+        _secondaryAttachment = GetNodeOrNull<Node3D>("Visuals/Secondary");
+        _meleeSocket = GetNodeOrNull<Node>("Visuals/Primary/Melee") ?? GetNodeOrNull<Node>("Visuals/Melee");
+        _rangeSocket = GetNodeOrNull<Node>("Visuals/Secondary/Range") ?? GetNodeOrNull<Node>("Visuals/Range");
         _camera = GetViewport().GetCamera3D();
-        _weapon = GetNode<Node3D>("Visuals/Weapon").GetChild(0) as Weapon;
         _animationPlayer = GetNodeOrNull<AnimationPlayer>("Visuals/AnimationPlayer");
+
         if (_animationPlayer != null)
         {
             _animationPlayer.AnimationFinished += OnAnimationFinished;
-            if (!string.IsNullOrEmpty(IdleAnimation) && _animationPlayer.HasAnimation(IdleAnimation))
-            {
-                _animationPlayer.Play(IdleAnimation);
-            }
+            PlayAnimation(IdleAnimation);
         }
 
-        Damage = WeaponDatabase.WeaponList[_weapon.Id].Damage;
-        CritChance = WeaponDatabase.WeaponList[_weapon.Id].CritChance;
-        CritDamage = WeaponDatabase.WeaponList[_weapon.Id].CritDamage;
-        ArmorPenetration = WeaponDatabase.WeaponList[_weapon.Id].ArmorPenetration;
-        AttackSpeed = WeaponDatabase.WeaponList[_weapon.Id].AttackSpeed;
+        _runtime = GameManager.Instance.PlayerRuntime;
+        if (_runtime != null)
+        {
+            _runtime.Died += OnPlayerDied;
+            _runtime.WeaponSwapped += OnWeaponSwapped;
+            EquipWeapon(_runtime.EquippedWeapon);
+        }
+    }
+
+    public override void _ExitTree()
+    {
+        if (_runtime != null)
+        {
+            _runtime.Died -= OnPlayerDied;
+            _runtime.WeaponSwapped -= OnWeaponSwapped;
+        }
     }
 
     public override void _Input(InputEvent @event)
     {
-        // Track rotateCam press/release
-        if (@event.IsActionPressed("rotateCam"))
-        {
-            _isRotating = true;
-        }
-        else if (@event.IsActionReleased("rotateCam"))
-        {
-            _isRotating = false;
-        }
+        if (@event.IsActionPressed("rotateCam")) _isRotating = true;
+        else if (@event.IsActionReleased("rotateCam")) _isRotating = false;
 
-        // Rotate player Y while right-click dragging
         if (_isRotating && @event is InputEventMouseMotion motion)
         {
             RotateY(-motion.Relative.X * RotateSensitivity);
         }
 
-        // Start dash on "dash" action (mapped to Shift)
         if (@event.IsActionPressed("dash") && !_isDashing && _dashCooldownTimer <= 0f)
         {
-            // Use the direction the Visuals node is facing (toward the mouse)
-            // Visuals' +Z points toward mouse due to the RotateY(Pi) flip in _Process
-            _dashDirection = _visuals.GlobalTransform.Basis.Z;
-            _dashDirection.Y = 0f;
-            _dashDirection = _dashDirection.Normalized();
-
-            _isDashing = true;
-            _dashTimer = DashDuration;
-            _dashCooldownTimer = DashCooldown;
-
-            PlayDashAnimation();
+            StartDash();
         }
 
-        // Inventory UI
-        if (@event.IsActionPressed("inventory"))
+        if ((@event.IsActionPressed("swapWeapon") || @event.IsActionPressed("swapWeapon2")) && !_isAttacking && !_isChargingRange && !_isBlocking)
+        {
+            _runtime?.SwapWeapon();
+        }
+
+        if (@event.IsActionPressed("block") && !_isDashing && !_isAttacking && !_isChargingRange && !_isBlocking && IsShieldWeapon(_currentWeapon?.Id))
+        {
+            _isBlocking = true;
+            PlayAnimation(BlockAnimation, forceRestart: true);
+        }
+
+        if (@event.IsActionPressed("inventory") && InventoryUI != null)
         {
             InventoryUI.Visible = !InventoryUI.Visible;
         }
+
+        if (@event.IsActionPressed("potionSlot1")) UsePotion(0);
+        if (@event.IsActionPressed("potionSlot2")) UsePotion(1);
+        if (@event.IsActionPressed("potionSlot3")) UsePotion(2);
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsAction("attack"))
+        if (!@event.IsAction("attack") || _currentWeapon == null || _isDashing) return;
+
+        if (!WeaponDatabase.WeaponList.TryGetValue(_currentWeapon.Id, out var info)) return;
+
+        if (info.Type == WeaponType.Melee && @event.IsActionPressed("attack"))
         {
-            if (_weapon == null) return;
-            var weaponType = WeaponDatabase.WeaponList[_weapon.Id].Type;
-            
-            switch (weaponType)
+            _currentWeapon.TryAttack();
+        }
+        else if (info.Type == WeaponType.Range)
+        {
+            if (@event.IsActionPressed("attack"))
             {
-                case WeaponType.Melee:
-                    if (@event.IsActionPressed("attack"))
-                        EmitSignal(SignalName.PlayerAttack);
-                    break;
-                case WeaponType.Range:
-                    if (@event.IsActionPressed("attack"))
-                    {
-                        _isHeld = true;
-                    }
-                    else if (@event.IsActionReleased("attack"))
-                    {
-                        GD.Print(_chargeTimer);
-                        EmitSignal(SignalName.PlayerRangeAttack, _chargeTimer);
-                        _isHeld = false;
-                        _chargeTimer = 0f;
-                    }
-                    break;
-                default:
-                    GD.PushError("Invalid weapon type");
-                    break;
+                _isChargingRange = true;
+                _chargeTimer = 0f;
+                PlayAnimation(BowLoadAnimation, forceRestart: true);
+            }
+            else if (@event.IsActionReleased("attack") && _isChargingRange)
+            {
+                _currentWeapon.TryRangeAttack(_chargeTimer);
+                _isChargingRange = false;
+                _chargeTimer = 0f;
+                _isAttacking = true;
+                PlayAnimation(BowReleaseAnimation, forceRestart: true);
             }
         }
     }
 
     public override void _Process(double delta)
     {
-        Vector2 mousePos = GetViewport().GetMousePosition();
-        Vector3 rayOrigin = _camera.ProjectRayOrigin(mousePos);
-        Vector3 rayDir = _camera.ProjectRayNormal(mousePos);
+        AimAtMouse();
 
-        float planeY = GlobalPosition.Y;
-        if (!Mathf.IsZeroApprox(rayDir.Y))
-        {
-            float t = (planeY - rayOrigin.Y) / rayDir.Y;
-            if (t > 0f)
-            {
-                Vector3 worldMousePos = rayOrigin + rayDir * t;
-
-                Vector3 lookTarget = new Vector3(worldMousePos.X, GlobalPosition.Y, worldMousePos.Z);
-                if (lookTarget.DistanceTo(GlobalPosition) > 0.01f)
-                {
-                    _visuals.LookAt(lookTarget, Vector3.Up);
-                    _visuals.RotateY(Mathf.Pi);
-                }
-            }
-        }
-
-        // Charge Timer for Range Weapon
-        if (_isHeld)
+        if (_isChargingRange)
         {
             _chargeTimer += (float)delta;
         }
+
+        UpdatePotionEffects((float)delta);
     }
 
     public override void _PhysicsProcess(double delta)
     {
         float fDelta = (float)delta;
-
-        // Apply gravity via shared helper
         GravityComponent.ApplyGravity(this, delta);
 
-        Vector3 velocity = Velocity;
-
-        // Tick down cooldown regardless of dashing
         if (_dashCooldownTimer > 0f)
             _dashCooldownTimer -= fDelta;
+
+        Vector3 velocity = Velocity;
 
         if (_isDashing)
         {
@@ -215,11 +227,15 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
             {
                 velocity.X = direction.X * MoveSpeed;
                 velocity.Z = direction.Z * MoveSpeed;
+
+                if (!_isAttacking && !_isChargingRange && !_isBlocking) PlayAnimation(RunAnimation);
             }
             else
             {
                 velocity.X = Mathf.MoveToward(Velocity.X, 0, MoveSpeed);
                 velocity.Z = Mathf.MoveToward(Velocity.Z, 0, MoveSpeed);
+
+                if (!_isAttacking && !_isChargingRange && !_isBlocking) PlayAnimation(IdleAnimation);
             }
         }
 
@@ -227,38 +243,289 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
         MoveAndSlide();
     }
 
+    public void PlayAttackAnimation(string animName = null)
+    {
+        string targetAnim = string.IsNullOrEmpty(animName)
+            ? (IsShieldWeapon(_currentWeapon?.Id) ? BlockAnimation : AttackAnimation)
+            : animName;
+        if (string.IsNullOrEmpty(targetAnim)) return;
+
+        _isAttacking = true;
+        PlayAnimation(targetAnim, customSpeed: AttackSpeed, forceRestart: true);
+    }
+
     public void TakeDamage(float amount)
     {
-        Health -= amount;
-        if (Health <= 0)
-            Die();
+        _runtime?.TakeDamage(amount);
     }
 
     public void Die()
     {
-        EmitSignal(SignalName.Died);
         QueueFree();
     }
 
-    private void PlayDashAnimation()
+    private void OnPlayerDied()
     {
-        if (_animationPlayer == null || string.IsNullOrEmpty(DashAnimation)) return;
+        Die();
+    }
 
-        if (_animationPlayer.HasAnimation(DashAnimation))
+    private void OnWeaponSwapped(string newWeaponId)
+    {
+        _isAttacking = false;
+        _isChargingRange = false;
+        _isBlocking = false;
+        _chargeTimer = 0f;
+        EquipWeapon(newWeaponId);
+    }
+
+    private void EquipWeapon(string weaponId)
+    {
+        if (string.IsNullOrEmpty(weaponId) || !WeaponDatabase.WeaponList.TryGetValue(weaponId, out var info))
         {
-            _animationPlayer.Stop();
-            _animationPlayer.Play(DashAnimation, customSpeed: DashAnimationSpeed);
+            GD.PrintErr($"Weapon ID '{weaponId}' not found in WeaponDatabase!");
+            return;
+        }
+
+        Damage = info.Damage;
+        CritChance = info.CritChance;
+        CritDamage = info.CritDamage;
+        ArmorPenetration = info.ArmorPenetration;
+        AttackSpeed = info.AttackSpeed;
+
+        bool isRange = info.Type == WeaponType.Range;
+        Node targetSocket = isRange ? _rangeSocket : _meleeSocket;
+        if (targetSocket == null)
+        {
+            GD.PrintErr($"Socket for {info.Type} not found under Visuals!");
+            return;
+        }
+
+        LoadWeaponModel(targetSocket, info.Model);
+        SetSocketActive(_primaryAttachment, _meleeSocket, !isRange);
+        SetSocketActive(_secondaryAttachment, _rangeSocket, isRange);
+
+        _currentWeapon = targetSocket as Weapon ?? (targetSocket.GetChildCount() > 0 ? targetSocket.GetChild(0) as Weapon : null);
+        if (_currentWeapon != null)
+        {
+            _currentWeapon.Setup(this, weaponId);
+        }
+        else
+        {
+            GD.PrintErr($"No Weapon script found on socket '{targetSocket.Name}'!");
+        }
+    }
+
+    private void LoadWeaponModel(Node socket, string modelUid)
+    {
+        if (socket == null || string.IsNullOrEmpty(modelUid)) return;
+        if (_loadedWeaponModels.TryGetValue(socket, out string loadedUid) && loadedUid == modelUid) return;
+
+        PackedScene modelScene = GD.Load<PackedScene>(modelUid);
+        if (modelScene == null)
+        {
+            GD.PrintErr($"Failed to load weapon model '{modelUid}'!");
+            return;
+        }
+
+        Transform3D modelTransform = Transform3D.Identity;
+        if (socket.GetChildCount() > 0 && socket.GetChild(0) is Node3D existingModel)
+        {
+            modelTransform = existingModel.Transform;
+            socket.RemoveChild(existingModel);
+            existingModel.QueueFree();
+        }
+
+        Node3D newModel = modelScene.Instantiate<Node3D>();
+        newModel.Transform = modelTransform;
+        newModel.Visible = true;
+        socket.AddChild(newModel);
+        _loadedWeaponModels[socket] = modelUid;
+    }
+
+    private static void SetSocketActive(Node3D attachment, Node socket, bool active)
+    {
+        if (attachment != null)
+        {
+            attachment.Visible = active;
+        }
+
+        if (socket == null) return;
+
+        if (socket is Node3D socket3D)
+        {
+            socket3D.Visible = active;
+        }
+
+        foreach (Node child in socket.GetChildren())
+        {
+            if (child is Node3D child3D)
+            {
+                child3D.Visible = active;
+            }
+        }
+    }
+
+    private static bool IsShieldWeapon(string weaponId)
+    {
+        return !string.IsNullOrEmpty(weaponId) && weaponId.Contains("Shield", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void UsePotion(int slotIndex)
+    {
+        if (_runtime == null || _isDashing || _runtime.CurrentHealth <= 0f) return;
+        if (_runtime.Potions == null || slotIndex < 0 || slotIndex >= _runtime.Potions.Length) return;
+
+        string potionId = _runtime.Potions[slotIndex];
+        if (string.IsNullOrEmpty(potionId)) return;
+        if (!PotionDatabase.PotionList.TryGetValue(potionId, out PotionInfo potionInfo)) return;
+
+        switch (potionInfo.Type)
+        {
+            case PotionType.Health:
+                _healthRegenRemaining += potionInfo.StatIncrease;
+                _healthRegenRate = Mathf.Max(2f, _healthRegenRemaining / 4f);
+                break;
+            case PotionType.Speed:
+                if (_speedBuffTimer > 0f) MoveSpeed -= _speedBuffAmount;
+                _speedBuffAmount = potionInfo.StatIncrease;
+                _speedBuffTimer = PotionBuffDuration;
+                MoveSpeed += _speedBuffAmount;
+                break;
+            case PotionType.Defense:
+                if (_defenseBuffTimer > 0f) Armor -= _defenseBuffAmount;
+                _defenseBuffAmount = potionInfo.StatIncrease;
+                _defenseBuffTimer = PotionBuffDuration;
+                Armor += _defenseBuffAmount;
+                break;
+            case PotionType.Damage:
+                if (_damageBuffTimer > 0f) Damage -= _damageBuffAmount;
+                _damageBuffAmount = potionInfo.StatIncrease;
+                _damageBuffTimer = PotionBuffDuration;
+                Damage += _damageBuffAmount;
+                break;
+        }
+
+        _runtime.SetPotion(slotIndex, null);
+        PlayAnimation(ConsumePotionAnimation, forceRestart: true);
+    }
+
+    private void UpdatePotionEffects(float delta)
+    {
+        if (_healthRegenRemaining > 0f && _runtime != null && _runtime.CurrentHealth > 0f)
+        {
+            float healStep = Mathf.Min(_healthRegenRemaining, _healthRegenRate * delta);
+            _healthRegenRemaining -= healStep;
+            _runtime.Heal(healStep);
+        }
+
+        if (_speedBuffTimer > 0f)
+        {
+            _speedBuffTimer -= delta;
+            if (_speedBuffTimer <= 0f)
+            {
+                MoveSpeed -= _speedBuffAmount;
+                _speedBuffAmount = 0f;
+            }
+        }
+
+        if (_defenseBuffTimer > 0f)
+        {
+            _defenseBuffTimer -= delta;
+            if (_defenseBuffTimer <= 0f)
+            {
+                Armor -= _defenseBuffAmount;
+                _defenseBuffAmount = 0f;
+            }
+        }
+
+        if (_damageBuffTimer > 0f)
+        {
+            _damageBuffTimer -= delta;
+            if (_damageBuffTimer <= 0f)
+            {
+                Damage -= _damageBuffAmount;
+                _damageBuffAmount = 0f;
+            }
+        }
+    }
+
+    private void StartDash()
+    {
+        _isDashing = true;
+        _isAttacking = false;
+        _isChargingRange = false;
+        _dashTimer = DashDuration;
+        _dashCooldownTimer = DashCooldown;
+
+        _dashDirection = _visuals.GlobalTransform.Basis.Z;
+        _dashDirection.Y = 0f;
+        _dashDirection = _dashDirection.Normalized();
+
+        PlayAnimation(DashAnimation, customSpeed: DashAnimationSpeed, forceRestart: true);
+    }
+
+    private void AimAtMouse()
+    {
+        if (_camera == null) _camera = GetViewport().GetCamera3D();
+        if (_camera == null) return;
+
+        Vector2 mousePos = GetViewport().GetMousePosition();
+        Vector3 rayOrigin = _camera.ProjectRayOrigin(mousePos);
+        Vector3 rayDir = _camera.ProjectRayNormal(mousePos);
+
+        if (!Mathf.IsZeroApprox(rayDir.Y))
+        {
+            float t = (GlobalPosition.Y - rayOrigin.Y) / rayDir.Y;
+            if (t > 0f)
+            {
+                Vector3 worldMousePos = rayOrigin + rayDir * t;
+                Vector3 lookTarget = new Vector3(worldMousePos.X, GlobalPosition.Y, worldMousePos.Z);
+                if (lookTarget.DistanceTo(GlobalPosition) > 0.01f)
+                {
+                    _visuals.LookAt(lookTarget, Vector3.Up);
+                    _visuals.RotateY(Mathf.Pi);
+                }
+            }
+        }
+    }
+
+    public void PlayAnimation(string animName, float customSpeed = 1.0f, bool forceRestart = false)
+    {
+        if (_animationPlayer == null || string.IsNullOrEmpty(animName)) return;
+        if (!_animationPlayer.HasAnimation(animName)) return;
+
+        if (forceRestart || _animationPlayer.CurrentAnimation != animName)
+        {
+            _animationPlayer.Play(animName, customSpeed: customSpeed);
         }
     }
 
     private void OnAnimationFinished(StringName animName)
     {
+        if (animName == BowLoadAnimation && _isChargingRange)
+        {
+            PlayAnimation(BowHoldAnimation);
+            return;
+        }
+
+        if (animName == BlockAnimation && _isBlocking)
+        {
+            _isBlocking = false;
+            Vector2 inputDir = Input.GetVector("rightward", "leftward", "backward", "forward");
+            PlayAnimation(inputDir != Vector2.Zero ? RunAnimation : IdleAnimation);
+            return;
+        }
+
         if (animName == DashAnimation)
         {
-            if (_animationPlayer != null && !string.IsNullOrEmpty(IdleAnimation) && _animationPlayer.HasAnimation(IdleAnimation))
-            {
-                _animationPlayer.Play(IdleAnimation);
-            }
+            Vector2 inputDir = Input.GetVector("rightward", "leftward", "backward", "forward");
+            PlayAnimation(inputDir != Vector2.Zero ? RunAnimation : IdleAnimation);
+        }
+        else if (animName == AttackAnimation || animName == BowReleaseAnimation || _isAttacking)
+        {
+            _isAttacking = false;
+            Vector2 inputDir = Input.GetVector("rightward", "leftward", "backward", "forward");
+            PlayAnimation(inputDir != Vector2.Zero ? RunAnimation : IdleAnimation);
         }
     }
 }

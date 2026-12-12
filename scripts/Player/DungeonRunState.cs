@@ -32,6 +32,7 @@ public class DungeonRunState
     public void AddGold(int amount)
     {
         AcquiredGold += amount;
+        GD.Print("Dungeon Run: Gold: " + AcquiredGold);
     }
 
     public DungeonRewards GetRewards()
@@ -40,7 +41,7 @@ public class DungeonRunState
         {
             Items = AcquiredItems,
             Gold = AcquiredGold,
-            BonusExp = 0,
+            BonusExp = 50,
         };
     }
 }
