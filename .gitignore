@@ -6,3 +6,4 @@ save.json
 assets/
 assets.tscn
 *.meshlib
+addons/
