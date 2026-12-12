@@ -1,33 +1,40 @@
 using Godot;
 using System;
 using Godot.Collections;
+using GameGlobals;
 
 /*
     To-Do:
-    - Update Label
-    - Create tooltip
+- Create tooltip
 */
 
 public partial class DragAndDrop : TextureRect
 {
     private Texture2D _draggedTexture;
+    private bool _isDragging = false;
 
     public event Action<PanelContainer, PanelContainer> ItemSwapped;
+    public event Action SlotUpdated;
     
     [Export] public Texture2D _fallbackTexture = null;
     [Export] private string _name = "Test";
     [Export] private Label _qtyLabel;
+    [Export] public ItemSlotType _itemSlotType = ItemSlotType.Normal;
+
+    public bool IsEmpty => Texture == _fallbackTexture;
+    public string ItemName => IsEmpty ? string.Empty : _name;
 
     public override void _Notification(int what)
     {
-        if (what == NotificationDragEnd && !GetViewport().GuiIsDragSuccessful())
+        if (what == NotificationDragEnd && _isDragging)
         {
-            Texture = _draggedTexture;
-        }
-        
-        if (what == NotificationDragEnd && GetViewport().GuiIsDragSuccessful())
-        {
+            if (!GetViewport().GuiIsDragSuccessful())
+            {
+                Texture = _draggedTexture;
+            }
+            
             _draggedTexture = _fallbackTexture;
+            _isDragging = false;
         }
     }
 
@@ -47,9 +54,13 @@ public partial class DragAndDrop : TextureRect
             ["Sender"] = this
         };
 
+        // Get Transparent Texture for preview
+        var transUid = ItemLookup.GetTextureUid(_name, TextureType.Transparent);
+        var transTexture = GD.Load<Texture2D>(transUid);
+
         // Drag Preview
         var PreviewTexture = new TextureRect();
-        PreviewTexture.Texture = Texture;
+        PreviewTexture.Texture = transTexture;
         PreviewTexture.ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize;
         PreviewTexture.CustomMinimumSize = new Vector2(48, 48);
 
@@ -57,6 +68,7 @@ public partial class DragAndDrop : TextureRect
         Preview.AddChild(PreviewTexture);
 
         SetDragPreview(Preview);
+        _isDragging = true;
         _draggedTexture = Texture;
         Texture = _fallbackTexture;
 
@@ -71,7 +83,20 @@ public partial class DragAndDrop : TextureRect
         if (!dictData.ContainsKey("Sender")) return false;
 
         var sender = dictData["Sender"].As<DragAndDrop>();
-        return sender != null && sender != this;
+        if (sender == null || sender == this) return false;
+
+        string draggedItemName = dictData.ContainsKey("Name") ? dictData["Name"].As<string>() : string.Empty;
+        if (_itemSlotType != ItemSlotType.Normal && ItemLookup.GetSlotType(draggedItemName) != _itemSlotType)
+        {
+            return false;
+        }
+
+        if (!IsEmpty && sender._itemSlotType != ItemSlotType.Normal && ItemLookup.GetSlotType(_name) != sender._itemSlotType)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     public override void _DropData(Vector2 at, Variant data)
@@ -91,6 +116,8 @@ public partial class DragAndDrop : TextureRect
         _name = dictData["Name"].As<string>();
 
         ItemSwapped?.Invoke(GetParent() as PanelContainer, sender.GetParent() as PanelContainer);
+        sender.SlotUpdated?.Invoke();
+        SlotUpdated?.Invoke();
     }
 
     public void SetItem(Texture2D texture, string name, int qty)
@@ -98,12 +125,14 @@ public partial class DragAndDrop : TextureRect
         Texture = texture;
         _name = name;
         _qtyLabel.Text = qty.ToString();
+        _draggedTexture = texture;
     }
 
     public void ClearItem()
     {
         Texture = _fallbackTexture;
         _draggedTexture = _fallbackTexture;
+        _isDragging = false;
         _name = "";
         _qtyLabel.Text = "";
     }
