@@ -7,3 +7,5 @@ assets/
 assets.tscn
 *.meshlib
 addons/
+ignore/
+shaders/
