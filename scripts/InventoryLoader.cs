@@ -122,8 +122,13 @@ public partial class InventoryLoader : GridContainer
                 continue;
             }
 
-            string textureUid = ItemLookup.GetTextureUid(itemID, TextureType.Transparent);
-            Texture2D texture = GD.Load<Texture2D>(textureUid);
+            string textureUid = ItemLookup.GetTextureUid(itemID, TextureType.Background);
+            if (string.IsNullOrEmpty(textureUid))
+            {
+                textureUid = ItemLookup.GetTextureUid(itemID, TextureType.Transparent);
+            }
+
+            Texture2D texture = !string.IsNullOrEmpty(textureUid) ? GD.Load<Texture2D>(textureUid) : null;
 
             if (emptySlot.GetChild(0) is DragAndDrop slotScript)
             {
