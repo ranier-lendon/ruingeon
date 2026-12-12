@@ -1,36 +1,12 @@
 [gd_scene format=3 uid="uid://bg4v4vvsl24tf"]
 
 [ext_resource type="PackedScene" uid="uid://k073yrpgt2u3" path="res://scenes/player.tscn" id="1_jg2tp"]
-[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="2_odrja"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_u0s3e"]
-size = Vector3(20, 1, 20)
+[ext_resource type="PackedScene" uid="uid://cvoug6tjk7rbo" path="res://floor.tscn" id="2_odrja"]
 
 [node name="Start" type="CSGCombiner3D" unique_id=259429710]
 use_collision = true
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=480714104]
-visible = false
-size = Vector3(20, 1, 20)
-
-[node name="Label3D" type="Label3D" parent="Floor" unique_id=1783541295]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 1, 0)
-modulate = Color(1, 0, 0, 1)
-text = "Start"
-font_size = 512
-outline_size = 5
-
 [node name="Player" parent="." unique_id=1932986954 instance=ExtResource("1_jg2tp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.318605, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9560777, 0)
 
-[node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("2_odrja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1629304489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_u0s3e")
-
-[editable path="normal_floor"]
+[node name="floor" parent="." unique_id=1980942757 instance=ExtResource("2_odrja")]

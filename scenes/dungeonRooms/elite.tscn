@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://cepl43sjwvgnj"]
 
-[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="1_ka7ir"]
+[ext_resource type="PackedScene" uid="uid://cvoug6tjk7rbo" path="res://floor.tscn" id="1_ka7ir"]
 [ext_resource type="Script" uid="uid://c3hb10ucijp8j" path="res://scripts/Dungeon/RoomTrigger.cs" id="2_sax6n"]
 [ext_resource type="PackedScene" uid="uid://2sjsndytmtf8" path="res://assets/Owned/Dungeon/normal_gate.glb" id="3_pdbnd"]
 [ext_resource type="Script" uid="uid://blfkedyl0c8ek" path="res://scripts/Dungeon/SpawnManager.cs" id="4_fvdsj"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_tg24l"]
-size = Vector3(20, 1, 20)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fq8cg"]
 
@@ -16,27 +13,7 @@ size = Vector3(5, 3.75, 1)
 [node name="Elite" type="CSGCombiner3D" unique_id=118526844]
 use_collision = true
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=189015761]
-visible = false
-size = Vector3(20, 1, 20)
-
-[node name="Label3D" type="Label3D" parent="Floor" unique_id=1589142808]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 1, 0)
-modulate = Color(1, 0, 0, 1)
-text = "Elite
-"
-font_size = 512
-outline_size = 5
-
 [node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("1_ka7ir")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1532316077]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_tg24l")
 
 [node name="RoomTrigger" type="Area3D" parent="." unique_id=568651638 node_paths=PackedStringArray("Door", "SpawnManager")]
 script = ExtResource("2_sax6n")
@@ -116,6 +93,7 @@ shape = SubResource("BoxShape3D_cnqj7")
 script = ExtResource("4_fvdsj")
 CurrentDungeon = "Dungeon1"
 Floor = 3
+WaveType = 1
 
 [node name="Spawn1" type="Marker3D" parent="SpawnManager" unique_id=157025397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.6, 0)
@@ -129,7 +107,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -4.5)
 [node name="Spawn4" type="Marker3D" parent="SpawnManager" unique_id=197484198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 4.5)
 
-[editable path="normal_floor"]
 [editable path="Door/normal_gate"]
 [editable path="Door/normal_gate2"]
 [editable path="Door/normal_gate3"]

@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://dqtdwfst24l0b"]
 
-[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="1_6rmhc"]
 [ext_resource type="Script" uid="uid://c3hb10ucijp8j" path="res://scripts/Dungeon/RoomTrigger.cs" id="1_dfava"]
+[ext_resource type="PackedScene" uid="uid://cvoug6tjk7rbo" path="res://floor.tscn" id="1_vde5m"]
 [ext_resource type="Script" uid="uid://blfkedyl0c8ek" path="res://scripts/Dungeon/SpawnManager.cs" id="2_6rmhc"]
 [ext_resource type="PackedScene" uid="uid://2sjsndytmtf8" path="res://assets/Owned/Dungeon/normal_gate.glb" id="4_vde5m"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3i5k2"]
-size = Vector3(20, 1, 20)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qyjd6"]
 
@@ -16,26 +13,7 @@ size = Vector3(5, 3.75, 1)
 [node name="Normal" type="CSGCombiner3D" unique_id=118526844]
 use_collision = true
 
-[node name="normal_floor" parent="." unique_id=1618536557 instance=ExtResource("1_6rmhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1752956033]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_3i5k2")
-
-[node name="Floor" type="CSGBox3D" parent="." unique_id=983597166]
-visible = false
-size = Vector3(20, 1, 20)
-
-[node name="Label3D" type="Label3D" parent="Floor" unique_id=788550537]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 1, 0)
-modulate = Color(1, 0, 0, 1)
-text = "Normal"
-font_size = 512
-outline_size = 5
+[node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("1_vde5m")]
 
 [node name="RoomTrigger" type="Area3D" parent="." unique_id=74448864 node_paths=PackedStringArray("Door", "SpawnManager")]
 script = ExtResource("1_dfava")
@@ -127,7 +105,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -4.5)
 [node name="Spawn4" type="Marker3D" parent="SpawnManager" unique_id=1485255007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 4.5)
 
-[editable path="normal_floor"]
 [editable path="Door/normal_gate"]
 [editable path="Door/normal_gate2"]
 [editable path="Door/normal_gate3"]

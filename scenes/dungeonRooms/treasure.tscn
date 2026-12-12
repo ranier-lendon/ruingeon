@@ -1,32 +1,21 @@
 [gd_scene format=3 uid="uid://fpqpjltfeeyu"]
 
-[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="1_0qfit"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5o2cf"]
-size = Vector3(20, 1, 20)
+[ext_resource type="PackedScene" uid="uid://sj5f1w20tnyd" path="res://scenes/chest.tscn" id="2_5o2cf"]
+[ext_resource type="PackedScene" uid="uid://cvoug6tjk7rbo" path="res://floor.tscn" id="2_f8vf6"]
 
 [node name="Treasure" type="CSGCombiner3D" unique_id=118526844]
 use_collision = true
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=1340153779]
-visible = false
-size = Vector3(20, 1, 20)
+[node name="Chest" parent="." unique_id=938298443 instance=ExtResource("2_5o2cf")]
+transform = Transform3D(0.69238484, 0, -0.7215284, 0, 1, 0, 0.7215284, 0, 0.69238484, 3.9137578, 0.6908902, -3.0115628)
 
-[node name="Label3D" type="Label3D" parent="Floor" unique_id=1166606512]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 1, 0)
-modulate = Color(1, 0, 0, 1)
-text = "Treasure"
-font_size = 512
-outline_size = 5
+[node name="Chest2" parent="." unique_id=1135405156 instance=ExtResource("2_5o2cf")]
+transform = Transform3D(0.7162825, 0, 0.6978104, 0, 1, 0, -0.6978104, 0, 0.7162825, -3.9330506, 0.6908902, -3.0115628)
 
-[node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("1_0qfit")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+[node name="Chest3" parent="." unique_id=866617633 instance=ExtResource("2_5o2cf")]
+transform = Transform3D(-0.68780553, 0, -0.7258949, 0, 1, 0, 0.7258949, 0, -0.68780553, 3.9137578, 0.6908902, 4.2298446)
 
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Chest4" parent="." unique_id=1229162657 instance=ExtResource("2_5o2cf")]
+transform = Transform3D(-0.7009066, 0, 0.7132531, 0, 1, 0, -0.7132531, 0, -0.7009066, -3.9330506, 0.6908902, 4.2298446)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1048355526]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_5o2cf")
-
-[editable path="normal_floor"]
+[node name="floor" parent="." unique_id=1980942757 instance=ExtResource("2_f8vf6")]

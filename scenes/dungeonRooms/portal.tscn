@@ -1,18 +1,17 @@
 [gd_scene format=3 uid="uid://cdhe7okwono55"]
 
-[ext_resource type="PackedScene" uid="uid://bpx21rsiomyma" path="res://assets/Owned/Dungeon/normal_floor.glb" id="1_q814h"]
 [ext_resource type="Script" uid="uid://b0y8b3jrl1qtb" path="res://scripts/dungeon_portal.gd" id="1_vav23"]
+[ext_resource type="PackedScene" uid="uid://cvoug6tjk7rbo" path="res://floor.tscn" id="2_18g10"]
 [ext_resource type="Texture2D" uid="uid://bouwsihn1caks" path="res://assets/dungeon_portal.png" id="2_afj6g"]
 [ext_resource type="PackedScene" uid="uid://ccbr2ry78i6gt" path="res://scenes/portal_ui.tscn" id="4_18g10"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vav23"]
 size = Vector3(3, 5, 3)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_afj6g"]
-size = Vector3(20, 1, 20)
-
 [node name="Portal" type="Node3D" unique_id=1905733933]
 script = ExtResource("1_vav23")
+
+[node name="floor" parent="." unique_id=1980942757 instance=ExtResource("2_18g10")]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1063340864]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
@@ -38,17 +37,5 @@ text = "Portal
 font_size = 512
 outline_size = 5
 
-[node name="normal_floor" parent="." unique_id=1980942757 instance=ExtResource("1_q814h")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-
-[node name="Modular_Floor_Normal" parent="normal_floor" index="0" unique_id=54744456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="normal_floor" unique_id=1484200058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_afj6g")
-
 [node name="PortalUI" parent="." unique_id=355387498 instance=ExtResource("4_18g10")]
 visible = false
-
-[editable path="normal_floor"]
