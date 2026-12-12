@@ -12,6 +12,7 @@ public partial class Portal : Area3D
 
     private void PortalBodyEntered(Node3D body)
     {
-        GetTree().ChangeSceneToFile(Path);
+        if(body.IsInGroup("player"))
+            GetTree().ChangeSceneToFile(Path);
     }
 }
