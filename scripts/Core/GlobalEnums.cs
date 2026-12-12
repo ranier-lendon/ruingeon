@@ -49,4 +49,19 @@ namespace GameGlobals
         CriticalHitDamage,          // Increased area of effect
         Knockback,   // Increased status effect duration
     }
+
+    public enum ItemSlotType
+    {
+        Weapon,
+        Potion,
+        Normal
+    }
+
+    public enum PotionType
+    {
+        Health,
+        Speed,
+        Defense,
+        Damage
+    }
 }
