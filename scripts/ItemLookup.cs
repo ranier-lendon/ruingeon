@@ -1,5 +1,6 @@
 using ItemData;
 using WeaponData;
+using PotionData;
 using GameGlobals;
 using System.Collections.Generic;
 using Godot;
@@ -53,6 +54,11 @@ public static class ItemLookup
                 {
                     return weaponTransData.PathTrans;
                 }
+
+                if (PotionDatabase.PotionList.TryGetValue(name, out PotionInfo potionTransData))
+                {
+                    return potionTransData.PathTrans;
+                }
                 break;
             case TextureType.Background:
                 if (ItemDatabase.ItemList.TryGetValue(name, out ItemInfo itemBGData))
@@ -64,11 +70,41 @@ public static class ItemLookup
                 {
                     return weaponBGData.PathBG;
                 }
+
+                if (PotionDatabase.PotionList.TryGetValue(name, out PotionInfo potionBGData))
+                {
+                    return potionBGData.PathBG;
+                }
                 break;
             default:
                 return "";
         }
 
         return null;
+    }
+
+    public static ItemSlotType GetSlotType(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            return ItemSlotType.Normal;
+        }
+
+        if (ItemDatabase.ItemList.ContainsKey(name))
+        {
+            return ItemSlotType.Normal;
+        }
+
+        if (WeaponDatabase.WeaponList.ContainsKey(name))
+        {
+            return ItemSlotType.Weapon;
+        }
+
+        if (PotionDatabase.PotionList.ContainsKey(name))
+        {
+            return ItemSlotType.Potion;
+        }
+
+        return ItemSlotType.Normal;
     }
 }
