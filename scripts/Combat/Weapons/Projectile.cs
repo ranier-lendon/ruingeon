@@ -16,6 +16,7 @@ public partial class Projectile : Area3D
     private float _penetrationScaling = 100f;
 
     private ProjectileManager _projectileManager;
+    private bool _isReturned = true;
 
     public void Setup(
         Vector3 position, 
@@ -36,9 +37,13 @@ public partial class Projectile : Area3D
         _maxDistance = maxDistance;
         _distanceTraveled = 0f;
 
+        _isReturned = false;
         LookAt(GlobalPosition + _velocity);
         Visible = true;
+        SetProcess(true);
+        Monitoring = true;
 
+        BodyEntered -= OnBodyEntered;
         BodyEntered += OnBodyEntered;
     }
 
@@ -56,21 +61,27 @@ public partial class Projectile : Area3D
 
     private void OnBodyEntered(Node3D body)
     {
-        if (body is IDamageable damageable && body is not PlayerControl)
+        if (_isReturned || body is PlayerControl) return;
+
+        if (body is IDamageable damageable)
         {
             float finalDamage = DamageCalculator.CalculateDamage(
                 _damage, _armorPenetration, _critChance, _critDamage, damageable);
             damageable.TakeDamage(finalDamage);
         }
-        if (body is not CollisionObject3D)
-        {
-            ReturnToPool();
-        }
+
+        ReturnToPool();
     }
 
     private void ReturnToPool()
     {
+        if (_isReturned) return;
+        _isReturned = true;
+
+        BodyEntered -= OnBodyEntered;
         Visible = false;
-        ProjectileManager.Instance.ReturnProjectile(this);
+        SetProcess(false);
+        SetDeferred(Area3D.PropertyName.Monitoring, false);
+        ProjectileManager.Instance?.ReturnProjectile(this);
     }
 }

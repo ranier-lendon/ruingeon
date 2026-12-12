@@ -26,6 +26,9 @@ public partial class ProjectileManager : Node
         for (int i = 0; i < _poolSize; i++)
         {
             var instance = _projectile.Instantiate<Projectile>();
+            instance.Visible = false;
+            instance.SetProcess(false);
+            instance.Monitoring = false;
             AddChild(instance);
             _pool.Add(instance);
         }
