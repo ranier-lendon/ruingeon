@@ -13,14 +13,14 @@ namespace CraftData
         public static Dictionary<string, CraftInfo> CraftList = new Dictionary<string, CraftInfo>
         {
             {
-                "WoodenSword", new CraftInfo 
+                "Wooden Sword", new CraftInfo 
                 {
                     Name = "Wooden Sword",
                     Materials = new Dictionary<string, int> {},
                 }
             },
             {
-                "SteelSword", new CraftInfo
+                "Steel Sword", new CraftInfo
                 {
                     Name = "Steel Sword",
                     Materials = new Dictionary<string, int>
@@ -42,7 +42,7 @@ namespace CraftData
                 }
             },
             {
-                "IcedWoodenSword", new CraftInfo 
+                "Iced Wooden Sword", new CraftInfo 
                 {
                     Name = "Iced Wooden Sword",
                     Materials = new Dictionary<string, int>
@@ -52,7 +52,7 @@ namespace CraftData
                 }
             },
             {
-                "IcedSteelSword", new CraftInfo
+                "Iced Steel Sword", new CraftInfo
                 {
                     Name = "Iced Steel Sword",
                     Materials = new Dictionary<string, int>
@@ -63,7 +63,7 @@ namespace CraftData
                 }
             },
             {
-                "IcedLongsword", new CraftInfo
+                "Iced Longsword", new CraftInfo
                 {
                     Name = "Iced Longsword",
                     Materials = new Dictionary<string, int>
@@ -74,7 +74,7 @@ namespace CraftData
                 }
             },
             {
-                "BurnedWoodenSword", new CraftInfo 
+                "Burned Wooden Sword", new CraftInfo 
                 {
                     Name = "Burned Wooden Sword",
                     Materials = new Dictionary<string, int>
@@ -84,7 +84,7 @@ namespace CraftData
                 }
             },
             {
-                "BurnedSteelSword", new CraftInfo
+                "Burned Steel Sword", new CraftInfo
                 {
                     Name = "Burned Steel Sword",
                     Materials = new Dictionary<string, int>
@@ -95,7 +95,7 @@ namespace CraftData
                 }
             },
             {
-                "BurnedLongsword", new CraftInfo
+                "Burned Longsword", new CraftInfo
                 {
                     Name = "Burned Longsword",
                     Materials = new Dictionary<string, int>
@@ -106,100 +106,7 @@ namespace CraftData
                 }
             },
             {
-                "WoodenShield", new CraftInfo 
-                {
-                    Name = "Wooden Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Wood", 40 },
-                    },
-                }
-            },
-            {
-                "KnightsShield", new CraftInfo
-                {
-                    Name = "Knights Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Steel", 15 },
-                    },
-                }
-            },
-            {
-                "SpikeShield", new CraftInfo
-                {
-                    Name = "Spike Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Wood", 30 },
-                        { "Steel", 30 }
-                    }
-                }
-            },
-            {
-                "IcedWoodenShield", new CraftInfo 
-                {
-                    Name = "Iced Wooden Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Iced Wood", 40 },
-                    },
-                }
-            },
-            {
-                "IcedKnightsShield", new CraftInfo
-                {
-                    Name = "Iced Knights Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Iced Steel", 15 },
-                    },
-                }
-            },
-            {
-                "IcedSpikeShield", new CraftInfo
-                {
-                    Name = "Iced Spike Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Iced Wood", 30 },
-                        { "Iced Steel", 30 }
-                    }
-                }
-            },
-            {
-                "BurnedWoodenShield", new CraftInfo 
-                {
-                    Name = "Burned Wooden Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Burned Wood", 40 },
-                    },
-                }
-            },
-            {
-                "BurnedKnightsShield", new CraftInfo
-                {
-                    Name = "Burned Knights Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Burned Steel", 15 },
-                    },
-                }
-            },
-            {
-                "BurnedSpikeShield", new CraftInfo
-                {
-                    Name = "Burned Spike Shield",
-                    Materials = new Dictionary<string, int>
-                    {
-                        { "Burned Wood", 30 },
-                        { "Burned Steel", 30 }
-                    }
-                }
-            },
-            {
-                "WoodenBow", new CraftInfo 
+                "Wooden Bow", new CraftInfo 
                 {
                     Name = "Wooden Bow",
                     Materials = new Dictionary<string, int>
@@ -210,7 +117,7 @@ namespace CraftData
                 }
             },
             {
-                "ReinforcedBow", new CraftInfo 
+                "Reinforced Bow", new CraftInfo 
                 {
                     Name = "Reinforced Bow",
                     Materials = new Dictionary<string, int>
@@ -221,7 +128,7 @@ namespace CraftData
                 }
             },
             {
-                "IcedWoodenBow", new CraftInfo 
+                "Iced Wooden Bow", new CraftInfo 
                 {
                     Name = "Iced Wooden Bow",
                     Materials = new Dictionary<string, int>
@@ -232,7 +139,7 @@ namespace CraftData
                 }
             },
             {
-                "IcedReinforcedBow", new CraftInfo 
+                "Iced Reinforced Bow", new CraftInfo 
                 {
                     Name = "Iced Reinforced Bow",
                     Materials = new Dictionary<string, int>
@@ -243,7 +150,7 @@ namespace CraftData
                 }
             },
             {
-                "BurnedWoodenBow", new CraftInfo 
+                "Burned Wooden Bow", new CraftInfo 
                 {
                     Name = "Burned Wooden Bow",
                     Materials = new Dictionary<string, int>
@@ -254,7 +161,7 @@ namespace CraftData
                 }
             },
             {
-                "BurnedReinforcedBow", new CraftInfo 
+                "Burned Reinforced Bow", new CraftInfo 
                 {
                     Name = "Burned Reinforced Bow",
                     Materials = new Dictionary<string, int>

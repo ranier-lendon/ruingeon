@@ -3,7 +3,6 @@ extends Control
 @onready var items_container: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer
 @onready var filter_all: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/All
 @onready var filter_sword: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/Sword
-@onready var filter_shield: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/Shield
 @onready var filter_bow: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Filters/Bow
 @onready var close_button: Button = $PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CloseButton
 
@@ -11,11 +10,10 @@ var current_filter: String = "All"
 var filter_buttons: Array[Button] = []
 
 func _ready() -> void:
-	filter_buttons = [filter_all, filter_sword, filter_shield, filter_bow]
+	filter_buttons = [filter_all, filter_sword, filter_bow]
 	
 	filter_all.pressed.connect(func(): set_filter("All"))
 	filter_sword.pressed.connect(func(): set_filter("Sword"))
-	filter_shield.pressed.connect(func(): set_filter("Shield"))
 	filter_bow.pressed.connect(func(): set_filter("Bow"))
 	
 	close_button.pressed.connect(close)
