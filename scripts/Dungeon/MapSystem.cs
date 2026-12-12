@@ -52,7 +52,7 @@ public static class MapSystem
     private static char[,] map = new char[size, size];
     private static List<int[]> baseRooms = new List<int[]>();
 
-    public static void Initialize()
+    public static void Initialize(int floor)
     {
         // Put ' ' in every coordinate
         for (int y = 0; y < size; y++)
@@ -69,12 +69,17 @@ public static class MapSystem
         int half = size/2;
         map[half, half] = 's';
         Direction randomDir = getRandomDirection(half, half);
-        addRoom(new int[]{half, half}, randomDir, getRandomNeighborRoom('s'));
+
+        if (floor != 4)
+            addRoom(new int[]{half, half}, randomDir, 'x');
+        else
+            addRoom(new int[]{half, half}, randomDir, 'b');
     }
 
     public static char[,] GenerateMap(int floor)
     {
-        Initialize();
+        Initialize(floor);
+        if (floor == 4) return map;
 
         for (int i = 0; i < roomCount; i++)
         {
@@ -86,13 +91,6 @@ public static class MapSystem
             if (i == roomCount-1)
             {
                 addRoom(randomRoom, randomDir, 'p');
-
-                if (floor == 4)
-                {
-                    randomRoom = getRandomBaseRoom();
-                    randomDir = getRandomDirection(randomRoom[0], randomRoom[1]);
-                    addRoom(randomRoom, randomDir, 'b');
-                }
                 
                 break;
             }
@@ -273,12 +271,12 @@ public static class MapSystem
         char randomRoom = ' ';
         bool canBeChill = baseRoom is 'x' or 'e';
 
-        // 80% chance to choose fight room
-        // 20% chance for chill room
+        // 70% chance to choose fight room
+        // 30% chance for chill room
         if (canBeChill)
         {
             float rng = (float)GD.RandRange(0.0f, 1.0f);
-            if (rng < 0.8f)
+            if (rng < 0.7f)
             {
                 randomRoom = pickRandomFight();
             }
@@ -316,11 +314,7 @@ public static class MapSystem
     {
         float number = (float)GD.RandRange(0.0f, 1.0f);
         char room = ' ';
-        if (number < 0.3333f)
-        {
-            room = 'z';
-        }
-        else if (number < 0.6667f)
+        if (number < 0.5f)
         {
             room = 'h';
         }
