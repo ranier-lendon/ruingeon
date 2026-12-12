@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d3k8m2p7q4x9w"]
+
+[ext_resource type="PackedScene" uid="uid://dxn5vsu32up0s" path="res://assets/Models/Environment/Fantasy Props MegaKit[Standard]/Exports/glTF/Lantern_Wall.gltf" id="1_lantern"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.22, 0.15, 0.1, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_post"]
+material = SubResource("StandardMaterial3D_wood")
+top_radius = 0.085
+bottom_radius = 0.1
+height = 2.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+metallic = 0.25
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+material = SubResource("StandardMaterial3D_base")
+top_radius = 0.16
+bottom_radius = 0.2
+height = 0.25
+
+[node name="StreetLight" type="Node3D"]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+mesh = SubResource("CylinderMesh_post")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="Lantern_Wall" parent="." instance=ExtResource("1_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.05)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.29, 0.87)
+light_color = Color(1, 0.62, 0.22, 1)
+light_energy = 3.2
+omni_range = 12.0
+omni_attenuation = 1.2
