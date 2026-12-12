@@ -123,7 +123,7 @@ namespace ItemData
                 "Burned String", new ItemInfo
                 {
                     Name = "Burned String",
-                    PathBG = "uid://dm6vicnptld5e",
+                    PathBG = "uid://dpy2mst28qxin",
                     PathTrans = "uid://dm6vicnptld5e",
                 }
             }
