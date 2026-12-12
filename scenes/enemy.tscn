@@ -9,6 +9,28 @@
 radius = 0.32470703
 height = 1.185791
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.08, 0.08, 0.1, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.2, 0.24, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.88, 0.18, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_hp"]
+viewport_path = NodePath("HealthViewport")
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1932986954 groups=["enemy"]]
 script = ExtResource("1_7p1mj")
 
@@ -41,3 +63,26 @@ libraries/UAL2_Standard = ExtResource("7_nenq2")
 
 [node name="DropSpawn" type="Marker3D" parent="." unique_id=87069185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1202734, 0)
+
+[node name="HealthViewport" type="SubViewport" parent="." unique_id=1948273610]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(120, 14)
+render_target_update_mode = 4
+
+[node name="HealthBar" type="ProgressBar" parent="HealthViewport" unique_id=1948273611]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthBarSprite" type="Sprite3D" parent="." unique_id=1948273612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+pixel_size = 0.012
+billboard = 1
+texture = SubResource("ViewportTexture_hp")
