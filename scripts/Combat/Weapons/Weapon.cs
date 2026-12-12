@@ -6,26 +6,36 @@ using WeaponData;
 
 public abstract partial class Weapon : Node
 {
-    // Constants
-    private const float penetrationScaling = 100f;
-    private const float armorScaling = 100f;
-
     private float _attackTimer = 0f;
 
     public abstract string Id { get; set; }
-    protected WeaponInfo Info;
-
+    protected WeaponInfo Info { get; set; }
+    protected PlayerControl Player { get; set; }
     protected virtual List<IDamageable> Targets { get; set; }
-    protected abstract PlayerControl Player { get; set; }
 
     public override void _Process(double delta)
     {
-        if (_attackTimer > 0)
+        if (_attackTimer > 0f)
             _attackTimer -= (float)delta;
+    }
+
+    public virtual void Setup(PlayerControl player, string weaponId)
+    {
+        Player = player;
+        if (!string.IsNullOrEmpty(weaponId))
+            Id = weaponId;
+
+        if (!string.IsNullOrEmpty(Id) && WeaponDatabase.WeaponList.TryGetValue(Id, out var info))
+        {
+            Info = info;
+        }
     }
 
     public virtual void Init(WeaponType type)
     {
+        if (string.IsNullOrEmpty(Id) || !WeaponDatabase.WeaponList.ContainsKey(Id))
+            return;
+
         Info = WeaponDatabase.WeaponList[Id];
 
         if (type != Info.Type)
@@ -34,33 +44,32 @@ public abstract partial class Weapon : Node
             return;
         }
 
-        Player = GetNode<PlayerControl>("../../..");
-        Player.PlayerAttack += TryAttackMelee;
-        Player.PlayerRangeAttack += TryAttackRange;
+        Player ??= GetNodeOrNull<PlayerControl>("../../Player");
     }
 
-    private void TryAttackMelee()
+    public virtual void TryAttack()
     {
-        if (_attackTimer > 0f) return;
-        _attackTimer = 1f / Player.AttackSpeed;
-
+        if (Player == null || _attackTimer > 0f) return;
+        _attackTimer = 1f / Mathf.Max(0.01f, Player.AttackSpeed);
         OnPlayerAttack();
     }
 
-    private void TryAttackRange(float chargeTimer)
+    public virtual void TryRangeAttack(float chargeTimer)
     {
-        if (_attackTimer > 0f) return;
-        _attackTimer = 1f / Player.AttackSpeed;
-
+        if (Player == null || _attackTimer > 0f) return;
+        _attackTimer = 1f / Mathf.Max(0.01f, Player.AttackSpeed);
         OnPlayerAttack(chargeTimer);
     }
 
-    protected virtual void OnPlayerAttack() {}
-    protected virtual void OnPlayerAttack(float chargeTimer) {}
-    
+    protected virtual void OnPlayerAttack() { }
+    protected virtual void OnPlayerAttack(float chargeTimer) { }
+
     protected virtual void AttackMelee()
     {
-        // Player Stats
+        if (Player == null || Targets == null) return;
+
+        Targets.RemoveAll(t => t == null || (t is GodotObject go && !GodotObject.IsInstanceValid(go)));
+
         float damage = Player.Damage;
         float critChance = Player.CritChance;
         float critDamage = Player.CritDamage;
@@ -77,23 +86,26 @@ public abstract partial class Weapon : Node
 
     protected virtual void AttackRange(float chargeTimer)
     {
+        if (Player == null || Info is not RangeInfo rangeInfo) return;
+
         Projectile arrow = ProjectileManager.Instance.GetProjectile();
 
-        float chargePercent = Mathf.Clamp(chargeTimer / ((RangeInfo)Info).MaxChargeTime, 0f, 1f);
+        float chargePercent = Mathf.Clamp(chargeTimer / rangeInfo.MaxChargeTime, 0f, 1f);
 
-        float damage = Mathf.Lerp(Info.Damage, ((RangeInfo)Info).MaxDamage, chargePercent);
-        float maxDistance = Mathf.Lerp(3f, ((RangeInfo)Info).MaxProjectileDistance, chargePercent);
-        float spread = Mathf.Lerp(((RangeInfo)Info).MaxSpread, ((RangeInfo)Info).MinSpread, chargePercent);
+        float damage = Mathf.Lerp(Info.Damage, rangeInfo.MaxDamage, chargePercent);
+        float maxDistance = Mathf.Lerp(3f, rangeInfo.MaxProjectileDistance, chargePercent);
+        float spread = Mathf.Lerp(rangeInfo.MaxSpread, rangeInfo.MinSpread, chargePercent);
         float spreadOffset = Mathf.DegToRad((float)GD.RandRange(-spread, spread));
         Vector3 direction = Player.FacingDirection.Rotated(Vector3.Up, spreadOffset);
 
         arrow.Setup(
-            Player.GlobalPosition + new Vector3(0f, 2f, 0f), 
-            direction,  
+            Player.GlobalPosition + new Vector3(0f, 2f, 0f),
+            direction,
             damage,
-            Player.CritChance, 
-            Player.CritDamage, 
+            Player.CritChance,
+            Player.CritDamage,
             Player.ArmorPenetration,
-            maxDistance);
+            maxDistance
+        );
     }
 }
