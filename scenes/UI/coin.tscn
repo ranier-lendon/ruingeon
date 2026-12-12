@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://2u27uc4j3uji"]
+
+[ext_resource type="Script" uid="uid://lnbm60cr5jv8" path="res://goldUI.cs" id="1_f34t5"]
+[ext_resource type="Texture2D" uid="uid://qsiuyus438s0" path="res://assets/coin.png" id="2_t0iis"]
+[ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="3_m67cq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pdq0q"]
+font = ExtResource("3_m67cq")
+font_size = 20
+font_color = Color(0.95, 0.75, 0.3, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.75)
+
+[node name="Coin" type="Control" unique_id=425494811 node_paths=PackedStringArray("GoldLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f34t5")
+GoldLabel = NodePath("Cost")
+
+[node name="CoinIcon" type="TextureRect" parent="." unique_id=743964823]
+custom_minimum_size = Vector2(20, 20)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 6.0
+offset_right = 21.0
+offset_bottom = 26.0
+size_flags_vertical = 4
+texture = ExtResource("2_t0iis")
+expand_mode = 2
+
+[node name="Cost" type="Label" parent="." unique_id=1123693599]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 46.0
+offset_bottom = 25.0
+text = "0"
+label_settings = SubResource("LabelSettings_pdq0q")
+horizontal_alignment = 1
+vertical_alignment = 1
