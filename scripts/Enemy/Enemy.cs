@@ -6,6 +6,7 @@ using ItemData;
 public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 {
     [Signal] public delegate void DiedEventHandler();
+    [Signal] public delegate void HealthChangedEventHandler(float currentHealth, float maxHealth);
 
     [Export] public float MoveSpeed = 4.0f;
     [Export] public float StopDistance = 1.2f;
@@ -105,10 +106,13 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 
     private void UpdateHealthBar()
     {
-        if (_healthBar == null) return;
+        if (_healthBar != null)
+        {
+            _healthBar.MaxValue = Mathf.Max(1f, _maxHealth);
+            _healthBar.Value = Mathf.Clamp(_health, 0f, _healthBar.MaxValue);
+        }
 
-        _healthBar.MaxValue = Mathf.Max(1f, _maxHealth);
-        _healthBar.Value = Mathf.Clamp(_health, 0f, _healthBar.MaxValue);
+        EmitSignal(SignalName.HealthChanged, Mathf.Max(0f, _health), _maxHealth);
     }
 
     public override void _PhysicsProcess(double delta)
@@ -174,6 +178,11 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
 
         StartDormant = true;
         _isAwake = false;
+
+        if (_healthBarSprite != null)
+        {
+            _healthBarSprite.Visible = false;
+        }
     }
 
     private void ApplyScaleMultiplier(float multiplier)

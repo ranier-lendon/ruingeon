@@ -8,6 +8,7 @@ public partial class RoomTrigger : Area3D
     [Export] public int MaxWave;
     [Export] public SpawnManager SpawnManager;
     [Export] public int MobsPerWave;
+    [Export] public BossStatUI BossStatUI;
 
     private int _wave = 1;
     private int _aliveEnemies = 0;
@@ -45,6 +46,7 @@ public partial class RoomTrigger : Area3D
         {
             _aliveEnemies = 1;
             boss.Died += OnBossDied;
+            BossStatUI?.BindBoss(boss);
         }
         else
         {

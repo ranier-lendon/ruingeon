@@ -35,6 +35,7 @@ public partial class GameManager : Node
         DropCollect += OnDropCollect;
         Craft += OnCraft;
         BossDied += OnBossDied;
+        DungeonComplete += OnDungeonComplete;
         Shop += OnShop;
 
         LoadGame();
@@ -164,6 +165,22 @@ public partial class GameManager : Node
     private void OnBossDied()
     {
         EmitSignal(SignalName.DungeonComplete);
+    }
+
+    private void OnDungeonComplete()
+    {
+        string nextDungeon = DungeonRun?.CurrentDungeon switch
+        {
+            "Dungeon1" => "Dungeon2",
+            "Dungeon2" => "Dungeon3",
+            _ => null
+        };
+
+        if (!string.IsNullOrEmpty(nextDungeon))
+        {
+            PlayerProfile?.UnlockDungeon(nextDungeon);
+            SaveGame();
+        }
     }
 
     public void ResetHealth()

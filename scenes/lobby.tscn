@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://b8uumg5foftye" path="res://scenes/NPC/blacksmith.tscn" id="5_4pkyx"]
 [ext_resource type="Script" uid="uid://ugj67t8q017f" path="res://scripts/proximity_prompt.gd" id="6_olier"]
 [ext_resource type="PackedScene" uid="uid://pwnbuu27gba" path="res://scenes/NPC/shop.tscn" id="7_5jb2g"]
+[ext_resource type="Texture2D" uid="uid://okvxikfq4brh" path="res://assets/DungeonTextures/Dungeon1.png" id="7_l7nca"]
 [ext_resource type="PackedScene" uid="uid://bl54qvujg3c32" path="res://assets/Owned/Stash/stash.blend" id="8_s0n6j"]
+[ext_resource type="Texture2D" uid="uid://2lt1e81ta67n" path="res://assets/DungeonTextures/Dungeon2.png" id="8_vfec7"]
+[ext_resource type="Texture2D" uid="uid://rm1rr151ecf4" path="res://assets/DungeonTextures/Dungeon3.png" id="9_yf42k"]
 [ext_resource type="Texture2D" uid="uid://ndgujjdqdsp5" path="res://assets/TerrainTexture/Ground086_1K-JPG/Ground086_1K-JPG_Displacement.jpg" id="48_gd4oi"]
 [ext_resource type="PackedScene" uid="uid://bvv8vcm43j451" path="res://player_stats_ui.tscn" id="64_5jb2g"]
 [ext_resource type="PackedScene" uid="uid://cwq4ri8gqc5lc" path="res://scenes/UI/main_ui.tscn" id="65_4pkyx"]
@@ -16,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://dc7blo0tfu1j" path="res://assets/TerrainTexture/Grass002_1K-JPG/Grass002_1K-JPG_Color.jpg" id="68_agxrn"]
 [ext_resource type="PackedScene" uid="uid://654b00nml1q0" path="res://scenes/houses/house_1.tscn" id="69_5jb2g"]
 [ext_resource type="Texture2D" uid="uid://cpy0noc37j7fl" path="res://assets/TerrainTexture/Grass002_1K-JPG/Grass002_1K-JPG_AmbientOcclusion.jpg" id="69_l7nca"]
-[ext_resource type="PackedScene" uid="uid://yu36446qbxpx" path="res://scenes/houses/house_2.tscn" id="69_s0n6j"]
+[ext_resource type="PackedScene" uid="uid://yu36446qbxpx" path="res://house_2.tscn" id="69_s0n6j"]
 [ext_resource type="Texture2D" uid="uid://djcbgmfdt05vu" path="res://assets/TerrainTexture/Grass002_1K-JPG/Grass002_1K-JPG_NormalGL.jpg" id="71_vfec7"]
 [ext_resource type="Texture2D" uid="uid://ceg1vsj4rvg0v" path="res://assets/TerrainTexture/Grass002_1K-JPG/Grass002_1K-JPG_Roughness.jpg" id="72_yf42k"]
 [ext_resource type="PackedScene" uid="uid://cjhyp1dutw378" path="res://assets/Models/Environment/Fantasy Props MegaKit[Standard]/Exports/glTF/Anvil.gltf" id="env_anvil"]
@@ -205,6 +208,114 @@ albedo_texture = ExtResource("65_oysm8")
 cull_mode = 2
 albedo_texture = ExtResource("65_oysm8")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_panel"]
+bg_color = Color(0.0705882, 0.0784314, 0.101961, 0.968627)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.678431, 0.552941, 0.352941, 0.85098)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.705882)
+shadow_size = 16
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dungeon_title"]
+font = ExtResource("67_rievh")
+font_size = 26
+font_color = Color(0.960784, 0.878431, 0.717647, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_btn_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.121569, 0.137255, 0.176471, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.678431, 0.552941, 0.352941, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_btn_pressed"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.258824, 0.219608, 0.160784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.921569, 0.780392, 0.478431, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_btn_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.196078, 0.219608, 0.278431, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.819608, 0.701961, 0.45098, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dungeon_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_card"]
+bg_color = Color(0.0980392, 0.109804, 0.145098, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.352941, 0.321569, 0.278431, 0.75)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_dungeon_name"]
+font = ExtResource("67_rievh")
+font_size = 20
+font_color = Color(0.921569, 0.858824, 0.737255, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dungeon_btn_disabled"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.085, 0.1, 0.7)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.24, 0.22, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qyjd6"]
 radius = 1.5
 
@@ -363,7 +474,6 @@ shadow_blur = 1.8
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1384940003]
 stream = ExtResource("3_q60fs")
-volume_db = -80.0
 autoplay = true
 playback_type = 1
 parameters/looping = true
@@ -430,9 +540,14 @@ size = Vector3(13, 8, 10)
 [node name="Player" parent="." unique_id=1932986954 instance=ExtResource("1_o1atq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.845831, 0.5, 0)
 
-[node name="Portal" type="Area3D" parent="." unique_id=1748840146]
+[node name="Portal" type="Area3D" parent="." unique_id=1748840146 node_paths=PackedStringArray("ChooseDungeonUI", "Dungeon1Button", "Dungeon2Button", "Dungeon3Button", "CloseButton")]
 transform = Transform3D(-0.013371646, 0, 0.99991065, 0, 1, 0, -0.99991065, 0, -0.013371646, -16.998, -0.5, -0.655)
 script = ExtResource("1_5gu6x")
+ChooseDungeonUI = NodePath("ChooseDungeon")
+Dungeon1Button = NodePath("ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Button")
+Dungeon2Button = NodePath("ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Button")
+Dungeon3Button = NodePath("ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/Button")
+CloseButton = NodePath("ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HeaderRow/CloseButton")
 
 [node name="Detector" type="CollisionShape3D" parent="Portal" unique_id=1123893546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025024414, 2.2625275, 4.66934)
@@ -447,6 +562,168 @@ mesh = SubResource("ArrayMesh_v07fu")
 surface_material_override/0 = SubResource("StandardMaterial3D_qb43n")
 surface_material_override/1 = SubResource("StandardMaterial3D_krrua")
 surface_material_override/2 = SubResource("StandardMaterial3D_e4si7")
+
+[node name="ChooseDungeon" type="Control" parent="Portal" unique_id=815289787]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Portal/ChooseDungeon" unique_id=1544839479]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -175.0
+offset_right = 380.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dungeon_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="Portal/ChooseDungeon/PanelContainer" unique_id=1928374610]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer" unique_id=1928374611]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer" unique_id=1928374612]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HeaderRow" unique_id=1928374613]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "CHOOSE DUNGEON"
+label_settings = SubResource("LabelSettings_dungeon_title")
+
+[node name="CloseButton" type="Button" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HeaderRow" unique_id=1928374614]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_dungeon_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dungeon_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dungeon_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dungeon_focus")
+text = "✕"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer" unique_id=1817287947]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=293584238]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Card" type="PanelContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1928374615]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dungeon_card")
+
+[node name="TextureRect" type="TextureRect" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Card" unique_id=1809481839]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+texture = ExtResource("7_l7nca")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=786153896]
+layout_mode = 2
+text = "Normal"
+label_settings = SubResource("LabelSettings_dungeon_name")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=187306723]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("67_rievh")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_dungeon_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dungeon_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dungeon_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dungeon_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dungeon_focus")
+text = "Enter"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=873371705]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Card" type="PanelContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1928374616]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dungeon_card")
+
+[node name="TextureRect" type="TextureRect" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Card" unique_id=1152789982]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+texture = ExtResource("8_vfec7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1801090273]
+layout_mode = 2
+text = "Iced"
+label_settings = SubResource("LabelSettings_dungeon_name")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=514875279]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("67_rievh")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_dungeon_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dungeon_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dungeon_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dungeon_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dungeon_focus")
+text = "Locked"
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1322589025]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Card" type="PanelContainer" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1928374617]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dungeon_card")
+
+[node name="TextureRect" type="TextureRect" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3/Card" unique_id=1337570251]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+texture = ExtResource("9_yf42k")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=736623067]
+layout_mode = 2
+text = "Burned"
+label_settings = SubResource("LabelSettings_dungeon_name")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Portal/ChooseDungeon/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=2045475786]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("67_rievh")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_dungeon_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dungeon_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dungeon_btn_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_dungeon_btn_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dungeon_focus")
+text = "Locked"
 
 [node name="Blacksmith" parent="." unique_id=2088466620 instance=ExtResource("5_4pkyx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.603, 0, -13.821)

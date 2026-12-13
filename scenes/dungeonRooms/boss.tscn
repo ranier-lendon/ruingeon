@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bindcn80md81u" path="res://scripts/bossportal.gd" id="5_1ha77"]
 [ext_resource type="Texture2D" uid="uid://bouwsihn1caks" path="res://assets/dungeon_portal.png" id="5_11wur"]
 [ext_resource type="PackedScene" uid="uid://d2s5ybbv5y1gi" path="res://scenes/UI/dungeon_complete.tscn" id="7_xwe3m"]
+[ext_resource type="Script" uid="uid://dh3isw4wllvpb" path="res://scripts/UI/BossStatUI.cs" id="8_boss_ui"]
+[ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="9_font_bold"]
+[ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="10_font_semibold"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ha77"]
 
@@ -15,6 +18,41 @@ size = Vector3(5, 3.75, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_nt25p"]
 size = Vector3(3, 5, 3)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2vfu2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_boss_title"]
+font = ExtResource("9_font_bold")
+font_size = 22
+font_color = Color(0.960784, 0.878431, 0.717647, 1)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_boss_hp"]
+font = ExtResource("10_font_semibold")
+font_color = Color(0.819608, 0.8, 0.741176, 1)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_hp_bg"]
+bg_color = Color(0.0470588, 0.0509804, 0.0666667, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.341176, 0.282353, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_hp_fill"]
+bg_color = Color(0.68, 0.11, 0.14, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Boss" type="CSGCombiner3D" unique_id=118526844]
 use_collision = true
@@ -42,12 +80,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 4.5)
 
 [node name="BossSpawn" type="Marker3D" parent="." unique_id=1602955420]
 
-[node name="RoomTrigger" type="Area3D" parent="." unique_id=1974153439 node_paths=PackedStringArray("Door", "SpawnManager")]
+[node name="RoomTrigger" type="Area3D" parent="." unique_id=1974153439 node_paths=PackedStringArray("Door", "SpawnManager", "BossStatUI")]
 script = ExtResource("3_du3vf")
 Door = NodePath("../Door")
 MaxWave = 1
 SpawnManager = NodePath("../SpawnManager")
 MobsPerWave = 1
+BossStatUI = NodePath("../BossStatUI")
 
 [node name="Detector" type="CollisionShape3D" parent="RoomTrigger" unique_id=1526955193]
 transform = Transform3D(17.9, 0, 0, 0, 17.9, 0, 0, 0, 17.9, 0, 9.6, 0)
@@ -113,6 +152,77 @@ debug_color = Color(0.9888875, 0, 0.30216813, 0.41960785)
 
 [node name="DungeonComplete" parent="." unique_id=355387498 instance=ExtResource("7_xwe3m")]
 visible = false
+
+[node name="BossStatUI" type="Control" parent="." unique_id=1061262296 node_paths=PackedStringArray("_healthBar", "_nameLabel", "_hpLabel")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_boss_ui")
+_healthBar = NodePath("PanelContainer/MarginContainer/VBoxContainer/HealthBar")
+_nameLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HeaderRow/NameLabel")
+_hpLabel = NodePath("PanelContainer/MarginContainer/VBoxContainer/HeaderRow/HpValueLabel")
+
+[node name="PanelContainer" type="PanelContainer" parent="BossStatUI" unique_id=1074919210]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -340.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_2vfu2")
+
+[node name="MarginContainer" type="MarginContainer" parent="BossStatUI/PanelContainer" unique_id=1074919212]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BossStatUI/PanelContainer/MarginContainer" unique_id=1074919213]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="BossStatUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=1074919214]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="BossStatUI/PanelContainer/MarginContainer/VBoxContainer/HeaderRow" unique_id=862852656]
+layout_mode = 2
+text = "BEHEMOTH"
+label_settings = SubResource("LabelSettings_boss_title")
+
+[node name="Spacer" type="Control" parent="BossStatUI/PanelContainer/MarginContainer/VBoxContainer/HeaderRow" unique_id=1074919215]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="HpValueLabel" type="Label" parent="BossStatUI/PanelContainer/MarginContainer/VBoxContainer/HeaderRow" unique_id=1074919216]
+layout_mode = 2
+text = "320 / 320"
+label_settings = SubResource("LabelSettings_boss_hp")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="BossStatUI/PanelContainer/MarginContainer/VBoxContainer" unique_id=1074919211]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_boss_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_hp_fill")
+value = 100.0
+show_percentage = false
 
 [editable path="Door/normal_gate"]
 [editable path="Door/normal_gate2"]

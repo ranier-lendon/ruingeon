@@ -15,6 +15,7 @@ public class PlayerProfile : ISaveable
     public int BasicCoin { get; set; }
     public Dictionary<string, int> Inventory { get; set; } = new Dictionary<string, int>();
     public string[] Equipments { get; set; } = new string[4];
+    public List<string> UnlockedDungeon { get; set; } = new List<string> { "Dungeon1" };
 
     public PlayerProfile(
         string name,
@@ -36,7 +37,8 @@ public class PlayerProfile : ISaveable
             {"level", Level},
             {"experience", Experience},
             {"basic_coin", BasicCoin},
-            {"inventory", Inventory}
+            {"inventory", Inventory},
+            {"unlocked_dungeon", UnlockedDungeon}
         };
     }
 
@@ -49,7 +51,26 @@ public class PlayerProfile : ISaveable
         Experience = data["experience"].GetInt32();
         BasicCoin = data["basic_coin"].GetInt32();
         Inventory = JsonSerializer.Deserialize<Dictionary<string, int>>(data["inventory"].GetRawText());
+        if (data.TryGetValue("unlocked_dungeon", out JsonElement unlockedElement))
+        {
+            UnlockedDungeon = JsonSerializer.Deserialize<List<string>>(unlockedElement.GetRawText()) ?? new List<string> { "Dungeon1" };
+        }
+        else
+        {
+            UnlockedDungeon = new List<string> { "Dungeon1" };
+        }
         ExperienceChanged?.Invoke(Experience);
+    }
+
+    public void UnlockDungeon(string dungeonId)
+    {
+        if (string.IsNullOrEmpty(dungeonId)) return;
+        if (UnlockedDungeon == null) UnlockedDungeon = new List<string> { "Dungeon1" };
+
+        if (!UnlockedDungeon.Contains(dungeonId))
+        {
+            UnlockedDungeon.Add(dungeonId);
+        }
     }
 
     public void AddExp(int amount)
