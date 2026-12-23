@@ -65,8 +65,18 @@ public partial class BossIntroDirector : Node
 
         _bossController?.EmitSignal(BossController.SignalName.IntroStarted);
 
-        Vector3 bossTargetPos = boss.GlobalPosition + BossLookOffset;
-        Vector3 camFocusPos = boss.GlobalPosition + BossCameraOffset;
+        Vector3 forward = boss.Visuals != null && IsInstanceValid(boss.Visuals)
+            ? boss.Visuals.GlobalTransform.Basis.Z
+            : boss.GlobalTransform.Basis.Z;
+        forward.Y = 0f;
+        forward = forward.LengthSquared() > 0.0001f ? forward.Normalized() : Vector3.Back;
+
+        float camDistance = new Vector2(BossCameraOffset.X, BossCameraOffset.Z).Length();
+        if (camDistance < 0.01f)
+            camDistance = 8.5f;
+
+        Vector3 bossTargetPos = boss.GlobalPosition + Vector3.Up * 1.6f;
+        Vector3 camFocusPos = boss.GlobalPosition + forward * camDistance + Vector3.Up * BossCameraOffset.Y;
         Transform3D focusTransform = new Transform3D(Basis.Identity, camFocusPos)
             .LookingAt(bossTargetPos, Vector3.Up);
 
