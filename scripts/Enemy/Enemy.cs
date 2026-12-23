@@ -69,7 +69,23 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
     private Marker3D _lootSpawnPoint;
     private PackedScene _itemDropScene;
 
-    private void EnsureReferences()
+    public bool IsAwake
+    {
+        get => _isAwake;
+        set => _isAwake = value;
+    }
+
+    public bool IsAttacking
+    {
+        get => _isAttacking;
+        set => _isAttacking = value;
+    }
+
+    public CharacterBody3D Player => _player;
+    public Node3D Visuals => _visuals;
+    public AnimationPlayer AnimPlayer => _animationPlayer;
+
+    public void EnsureReferences()
     {
         _visuals ??= GetNodeOrNull<Node3D>("Visuals");
         _animationPlayer ??= GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
@@ -150,11 +166,20 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         UpdateAnimation();
     }
 
+    public void SetHealthBarVisible(bool visible)
+    {
+        EnsureReferences();
+        if (_healthBarSprite != null)
+        {
+            _healthBarSprite.Visible = visible;
+        }
+    }
+
     public void WakeUp()
     {
         if (_isAwake) return;
         _isAwake = true;
-        GD.Print("Boss woke up!");
+        GD.Print("Enemy woke up!");
     }
 
     public void MakeElite()
@@ -168,24 +193,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         AttackCooldown *= 0.85f;
     }
 
-    public void MakeBoss()
-    {
-        EnsureReferences();
-        ApplyScaleMultiplier(2f);
-        MaxHealth *= 5f;
-        Health = MaxHealth;
-        Damage *= 2f;
-
-        StartDormant = true;
-        _isAwake = false;
-
-        if (_healthBarSprite != null)
-        {
-            _healthBarSprite.Visible = false;
-        }
-    }
-
-    private void ApplyScaleMultiplier(float multiplier)
+    public void ApplyScaleMultiplier(float multiplier)
     {
         if (_visuals != null)
         {
@@ -346,7 +354,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         FacePlayer();
     }
 
-    private void BrakeHorizontal()
+    public void BrakeHorizontal()
     {
         Vector3 vel = Velocity;
         vel.X = 0f;
@@ -354,7 +362,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         Velocity = vel;
     }
 
-    private void FacePlayer()
+    public void FacePlayer()
     {
         if (!IsInstanceValid(_visuals) || !IsInstanceValid(_player))
             return;
@@ -387,7 +395,7 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         }
     }
 
-    private void PlayAnimation(string animName, float customSpeed = 1.0f, bool loop = true)
+    public void PlayAnimation(string animName, float customSpeed = 1.0f, bool loop = true)
     {
         if (_animationPlayer == null) return;
 

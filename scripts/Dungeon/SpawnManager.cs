@@ -14,6 +14,7 @@ public partial class SpawnManager : Node3D
     private DungeonSpawnData _spawnData;
     private Array<string> _mobList;
     private Enemy? _spawnedBoss;
+    private BossController? _spawnedBossController;
 
     public override void _Ready()
     {
@@ -134,7 +135,11 @@ public partial class SpawnManager : Node3D
             return;
         }
 
+        var bossController = new BossController { Name = "BossController" };
+        boss.AddChild(bossController);
+
         _spawnedBoss = boss;
+        _spawnedBossController = bossController;
 
         // Gamitin ang CallDeferred para safe mag-AddChild habang naglo-load pa ang parent scene
         GetParent().CallDeferred(Node.MethodName.AddChild, boss);
@@ -145,7 +150,7 @@ public partial class SpawnManager : Node3D
             if (IsInstanceValid(boss))
             {
                 boss.GlobalPosition = _bossSpawnPoint.GlobalPosition;
-                boss.MakeBoss();
+                bossController.ApplyBossSetup();
                 GD.Print($"Boss spawned (dormant) at {boss.GlobalPosition}");
             }
         }).CallDeferred();
@@ -156,7 +161,14 @@ public partial class SpawnManager : Node3D
     {
         if (IsInstanceValid(_spawnedBoss))
         {
-            _spawnedBoss.WakeUp();
+            if (IsInstanceValid(_spawnedBossController))
+            {
+                _spawnedBossController.WakeUp();
+            }
+            else
+            {
+                _spawnedBoss.WakeUp();
+            }
             return _spawnedBoss;
         }
         return null;

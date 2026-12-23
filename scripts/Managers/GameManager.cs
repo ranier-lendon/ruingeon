@@ -52,7 +52,7 @@ public partial class GameManager : Node
             new string[]{"Wooden Sword", "Wooden Bow"},
             new string[]{null, null, null}
         );
-        DungeonRun = new DungeonRunState("Dungeon1", 1);
+        DungeonRun = new DungeonRunState("Dungeon1", 4);
     }
 
     private void SaveGame()
