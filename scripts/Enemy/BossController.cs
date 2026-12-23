@@ -40,6 +40,7 @@ public partial class BossController : Node
 
     private Enemy _enemy;
     private bool _bossSetupApplied = false;
+    private bool _hasFacedInitialPlayer = false;
 
     private BossState _state = BossState.Idle;
     private BossAttackData _currentAttack;
@@ -57,15 +58,6 @@ public partial class BossController : Node
         ProcessPhysicsPriority = -1;
         EnsureDefaultAttacks();
         BindParentEnemy();
-        if (!_hasFacedInitialPlayer && _enemy != null && GodotObject.IsInstanceValid(_enemy))
-        {
-            var player = _enemy.Player;
-            if (player != null && GodotObject.IsInstanceValid(player))
-            {
-                FaceWorldPosition(player.GlobalPosition);
-                _hasFacedInitialPlayer = true;
-            }
-        }
     }
 
     public override void _ExitTree()
@@ -75,7 +67,12 @@ public partial class BossController : Node
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_enemy == null || !GodotObject.IsInstanceValid(_enemy) || !_enemy.IsAwake)
+        if (_enemy == null || !GodotObject.IsInstanceValid(_enemy))
+            return;
+
+        TryFaceInitialPlayer();
+
+        if (!_enemy.IsAwake)
             return;
 
         float fDelta = (float)delta;
@@ -124,6 +121,8 @@ public partial class BossController : Node
         _enemy.IsAwake = false;
         _enemy.ExternalCombatControl = true;
         _enemy.SetHealthBarVisible(false);
+
+        TryFaceInitialPlayer();
     }
 
     /// <summary>
@@ -529,6 +528,44 @@ public partial class BossController : Node
         }
 
         return Vector3.Forward;
+    }
+
+    private void TryFaceInitialPlayer()
+    {
+        if (_hasFacedInitialPlayer || _enemy == null || !IsInstanceValid(_enemy) || !_enemy.IsInsideTree())
+            return;
+
+        _enemy.EnsureReferences();
+        if (_enemy.Visuals == null || !IsInstanceValid(_enemy.Visuals) || !_enemy.Visuals.IsInsideTree())
+            return;
+
+        Node3D player = _enemy.Player;
+        if (player == null || !IsInstanceValid(player))
+            player = GetTree()?.GetFirstNodeInGroup("player") as Node3D;
+
+        if (player == null || !IsInstanceValid(player) || !player.IsInsideTree())
+            return;
+
+        FaceWorldPosition(player.GlobalPosition);
+        _hasFacedInitialPlayer = true;
+    }
+
+    private void FaceWorldPosition(Vector3 worldPos)
+    {
+        if (_enemy == null || !IsInstanceValid(_enemy) || _enemy.Visuals == null || !IsInstanceValid(_enemy.Visuals))
+            return;
+
+        Vector3 lookTarget = new Vector3(
+            worldPos.X,
+            _enemy.GlobalPosition.Y,
+            worldPos.Z
+        );
+
+        if (lookTarget.DistanceTo(_enemy.GlobalPosition) > 0.01f)
+        {
+            _enemy.Visuals.LookAt(lookTarget, Vector3.Up);
+            _enemy.Visuals.RotateY(Mathf.Pi);
+        }
     }
 
     private BossAttackData FindAttack(string attackId)
