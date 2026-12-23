@@ -81,6 +81,8 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
         set => _isAttacking = value;
     }
 
+    public bool ExternalCombatControl { get; set; } = false;
+
     public CharacterBody3D Player => _player;
     public Node3D Visuals => _visuals;
     public AnimationPlayer AnimPlayer => _animationPlayer;
@@ -142,6 +144,16 @@ public partial class Enemy : CharacterBody3D, IGravity, IDamageable
             BrakeHorizontal();
             MoveAndSlide();
             PlayAnimation(IdleAnimation, 1.0f, loop: true);
+            return;
+        }
+
+        if (ExternalCombatControl)
+        {
+            if (!IsInstanceValid(_player))
+                _player = FindPlayer();
+
+            MoveAndSlide();
+            UpdateAnimation();
             return;
         }
 

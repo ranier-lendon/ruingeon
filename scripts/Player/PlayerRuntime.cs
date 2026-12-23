@@ -24,6 +24,7 @@ public partial class PlayerRuntime : RefCounted
 
     public void TakeDamage(float amount)
     {
+        amount = 0f;
         if (CurrentHealth <= 0f) return;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);

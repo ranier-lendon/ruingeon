@@ -4,6 +4,7 @@ using System;
 public partial class Projectile : Area3D
 {
     private float _speed = 20f;
+    private const float DefaultSpeed = 20f;
     private float _maxDistance = 100f;
     private float _distanceTraveled = 0f;
     
@@ -17,6 +18,7 @@ public partial class Projectile : Area3D
 
     private ProjectileManager _projectileManager;
     private bool _isReturned = true;
+    private bool _targetPlayer = false;
 
     public void Setup(
         Vector3 position, 
@@ -25,7 +27,9 @@ public partial class Projectile : Area3D
         float critChance, 
         float critDamage, 
         float armorPenetration,
-        float maxDistance
+        float maxDistance,
+        bool targetPlayer = false,
+        float? speed = null
     )
     {
         GlobalPosition = position;
@@ -35,6 +39,8 @@ public partial class Projectile : Area3D
         _critDamage = critDamage;
         _armorPenetration = armorPenetration;
         _maxDistance = maxDistance;
+        _targetPlayer = targetPlayer;
+        _speed = speed ?? DefaultSpeed;
         _distanceTraveled = 0f;
 
         _isReturned = false;
@@ -61,7 +67,8 @@ public partial class Projectile : Area3D
 
     private void OnBodyEntered(Node3D body)
     {
-        if (_isReturned || body is PlayerControl) return;
+        if (_isReturned) return;
+        if (_targetPlayer ? body is Enemy : body is PlayerControl) return;
 
         if (body is IDamageable damageable)
         {
