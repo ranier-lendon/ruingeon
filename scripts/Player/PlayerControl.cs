@@ -48,7 +48,26 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
     public float MaxHealth => _runtime?.MaxHealth ?? 100f;
 
     public bool IsDashing => _isDashing;
+    public bool InputLocked { get; private set; } = false;
     public Vector3 FacingDirection => _visuals != null ? _visuals.GlobalTransform.Basis.Z : GlobalTransform.Basis.Z;
+
+    public void SetInputLocked(bool locked)
+    {
+        InputLocked = locked;
+        if (locked)
+        {
+            _isRotating = false;
+            _isChargingRange = false;
+            _chargeTimer = 0f;
+            _isBlocking = false;
+            Vector3 v = Velocity;
+            v.X = 0f;
+            v.Z = 0f;
+            Velocity = v;
+            if (!_isAttacking && !_isDashing)
+                PlayAnimation(IdleAnimation);
+        }
+    }
 
     private PlayerRuntime _runtime;
     private Node3D _visuals;
@@ -120,6 +139,8 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
 
     public override void _Input(InputEvent @event)
     {
+        if (InputLocked) return;
+
         if (@event.IsActionPressed("rotateCam")) _isRotating = true;
         else if (@event.IsActionReleased("rotateCam")) _isRotating = false;
 
@@ -156,6 +177,8 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (InputLocked) return;
+
         if (!@event.IsAction("attack") || _currentWeapon == null || _isDashing) return;
 
         if (!WeaponDatabase.WeaponList.TryGetValue(_currentWeapon.Id, out var info)) return;
@@ -185,7 +208,10 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
 
     public override void _Process(double delta)
     {
-        AimAtMouse();
+        if (!InputLocked)
+        {
+            AimAtMouse();
+        }
 
         if (_isChargingRange)
         {
@@ -205,7 +231,13 @@ public partial class PlayerControl : CharacterBody3D, IGravity, IDamageable, ISt
 
         Vector3 velocity = Velocity;
 
-        if (_isDashing)
+        if (InputLocked)
+        {
+            velocity.X = Mathf.MoveToward(Velocity.X, 0, MoveSpeed);
+            velocity.Z = Mathf.MoveToward(Velocity.Z, 0, MoveSpeed);
+            if (!_isAttacking && !_isDashing) PlayAnimation(IdleAnimation);
+        }
+        else if (_isDashing)
         {
             _dashTimer -= fDelta;
             float dashSpeed = DashDistance / DashDuration;

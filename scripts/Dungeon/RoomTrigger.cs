@@ -9,6 +9,7 @@ public partial class RoomTrigger : Area3D
     [Export] public SpawnManager SpawnManager;
     [Export] public int MobsPerWave;
     [Export] public BossStatUI BossStatUI;
+    [Export] public BossIntroDirector BossIntroDirector;
 
     private int _wave = 1;
     private int _aliveEnemies = 0;
@@ -42,16 +43,28 @@ public partial class RoomTrigger : Area3D
     private void StartBossFight()
     {
         Enemy boss = SpawnManager.ActivateBoss();
-        if (boss != null)
-        {
-            _aliveEnemies = 1;
-            boss.Died += OnBossDied;
-            BossStatUI?.BindBoss(boss);
-        }
-        else
+        if (boss == null)
         {
             GD.PrintErr("RoomTrigger: Walang nahanap na active boss sa SpawnManager!");
             DoorControl(DoorState.Open);
+            return;
+        }
+
+        _aliveEnemies = 1;
+        boss.Died += OnBossDied;
+
+        if (BossIntroDirector != null)
+        {
+            BossIntroDirector.PlayIntro(boss, BossStatUI, () =>
+            {
+                BossStatUI?.BindBoss(boss);
+                boss.WakeUp();
+            });
+        }
+        else
+        {
+            BossStatUI?.BindBoss(boss);
+            boss.WakeUp();
         }
     }
 

@@ -57,6 +57,15 @@ public partial class BossController : Node
         ProcessPhysicsPriority = -1;
         EnsureDefaultAttacks();
         BindParentEnemy();
+        if (!_hasFacedInitialPlayer && _enemy != null && GodotObject.IsInstanceValid(_enemy))
+        {
+            var player = _enemy.Player;
+            if (player != null && GodotObject.IsInstanceValid(player))
+            {
+                FaceWorldPosition(player.GlobalPosition);
+                _hasFacedInitialPlayer = true;
+            }
+        }
     }
 
     public override void _ExitTree()

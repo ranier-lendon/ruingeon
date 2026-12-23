@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dh3isw4wllvpb" path="res://scripts/UI/BossStatUI.cs" id="8_boss_ui"]
 [ext_resource type="FontFile" uid="uid://c3khjsw2edlef" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-Bold.ttf" id="9_font_bold"]
 [ext_resource type="FontFile" uid="uid://ddkv46py3oos6" path="res://assets/Cormorant_Garamond/static/CormorantGaramond-SemiBold.ttf" id="10_font_semibold"]
+[ext_resource type="Script" uid="uid://jdubskisdwn5" path="res://scripts/Dungeon/BossIntroDirector.cs" id="11_s7w86"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ha77"]
 
@@ -80,13 +81,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 4.5)
 
 [node name="BossSpawn" type="Marker3D" parent="." unique_id=1602955420]
 
-[node name="RoomTrigger" type="Area3D" parent="." unique_id=1974153439 node_paths=PackedStringArray("Door", "SpawnManager", "BossStatUI")]
+[node name="RoomTrigger" type="Area3D" parent="." unique_id=1974153439 node_paths=PackedStringArray("Door", "SpawnManager", "BossStatUI", "BossIntroDirector")]
 script = ExtResource("3_du3vf")
 Door = NodePath("../Door")
 MaxWave = 1
 SpawnManager = NodePath("../SpawnManager")
 MobsPerWave = 1
 BossStatUI = NodePath("../BossStatUI")
+BossIntroDirector = NodePath("../BossIntroDirector")
 
 [node name="Detector" type="CollisionShape3D" parent="RoomTrigger" unique_id=1526955193]
 transform = Transform3D(17.9, 0, 0, 0, 17.9, 0, 0, 0, 17.9, 0, 9.6, 0)
@@ -223,6 +225,9 @@ theme_override_styles/background = SubResource("StyleBoxFlat_boss_hp_bg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_boss_hp_fill")
 value = 100.0
 show_percentage = false
+
+[node name="BossIntroDirector" type="Node" parent="." unique_id=1061115587]
+script = ExtResource("11_s7w86")
 
 [editable path="Door/normal_gate"]
 [editable path="Door/normal_gate2"]
