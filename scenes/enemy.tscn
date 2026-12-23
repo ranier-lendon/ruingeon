@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://c0etbdtmbm3ty" path="res://scripts/Enemy/Enemy.cs" id="1_7p1mj"]
 [ext_resource type="PackedScene" uid="uid://b6jb2yfvkaifv" path="res://assets/Models/Enemy/Bestiary - Dungeon Monsters Kit[Source]/Exports/Puglin.glb" id="2_5uy6h"]
 [ext_resource type="Script" uid="uid://cst00jk66sufx" path="res://scripts/Enemy/BossVfxController.cs" id="5_c4w8v"]
+[ext_resource type="Script" uid="uid://dkn4d4b27xe10" path="res://scripts/Enemy/BossAudioController.cs" id="6_nenq2"]
 [ext_resource type="AnimationLibrary" uid="uid://36x0mkk2e1v7" path="res://assets/Animation/UAL/Unreal-Godot/UAL1_Standard.glb" id="6_xwavj"]
+[ext_resource type="AudioStream" uid="uid://cu8ccnsn00i5d" path="res://assets/Sounds/BullCharge.mp3" id="7_md484"]
 [ext_resource type="AnimationLibrary" uid="uid://ukt2q23lasuh" path="res://assets/Animation/UAL2/Unreal-Godot/UAL2_Standard.glb" id="7_nenq2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gtnjw"]
@@ -90,3 +92,7 @@ texture = SubResource("ViewportTexture_hp")
 
 [node name="VFX" type="Node3D" parent="." unique_id=1543770558]
 script = ExtResource("5_c4w8v")
+
+[node name="Audio" type="Node" parent="." unique_id=1272596535]
+script = ExtResource("6_nenq2")
+BullChargeWindUpSfx = ExtResource("7_md484")
